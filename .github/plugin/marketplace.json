@@ -1,0 +1,36 @@
+{
+  "name": "reins",
+  "owner": {
+    "name": "Kilian PAQUIER"
+  },
+  "metadata": {
+    "description": "A marketplace of agent rules and development workflow plugins",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "devkit",
+      "description": "AI-powered skills and agents for software development, code review, and documentation",
+      "version": "0.6.0",
+      "source": "./plugins/devkit"
+    },
+    {
+      "name": "exam-drill",
+      "description": "Endless certification drilling with real exam-format questions built from official documentation",
+      "version": "0.1.0",
+      "source": "./plugins/exam-drill"
+    },
+    {
+      "name": "rules",
+      "description": "Global AI agent behavior rules and per-language coding conventions",
+      "version": "0.2.0",
+      "source": "./plugins/rules"
+    },
+    {
+      "name": "schema-converter",
+      "description": "A skill suite to transform JSON schemas into their language equivalents",
+      "version": "0.2.0",
+      "source": "./plugins/schema-converter"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+    "$schema": "https://www.schemastore.org/claude-code-plugin-manifest.json",
+
+    "name": "schema-converter",
+    "description": "A skill suite to transform JSON schemas into their language equivalents",
+    "version": "0.2.0",
+    "license": "MIT",
+
+    "repository": "https://gitlab.com/kilianpaquier/reins",
+    "homepage": "https://gitlab.com/kilianpaquier/reins/-/tree/main/plugins/schema-converter"
+}

@@ -1,0 +1,56 @@
+{
+  "name": "reins",
+  "interface": {
+    "displayName": "reins"
+  },
+  "plugins": [
+    {
+      "name": "devkit",
+      "source": {
+        "source": "local",
+        "path": "./plugins/devkit"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "hybrid"
+    },
+    {
+      "name": "exam-drill",
+      "source": {
+        "source": "local",
+        "path": "./plugins/exam-drill"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "skills"
+    },
+    {
+      "name": "rules",
+      "source": {
+        "source": "local",
+        "path": "./plugins/rules"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "instructions"
+    },
+    {
+      "name": "schema-converter",
+      "source": {
+        "source": "local",
+        "path": "./plugins/schema-converter"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "skills"
+    }
+  ]
+}

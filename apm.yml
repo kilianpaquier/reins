@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=https://microsoft.github.io/apm/specs/schemas/manifest-v0.1.schema.json
+
+name: reins
+version: 0.1.0
+
+author: Kilian PAQUIER
+description: A marketplace of agent rules and development workflow plugins
+license: MIT
+
+# targets: [agent-skills, antigravity, claude, codex, copilot, cursor, gemini, grok-bot, grok-build, hermes, kiro, opencode, pi, windsurf]
+
+marketplace:
+  outputs:
+    claude: {}
+    codex: {}
+    copilot: {}
+
+  owner:
+    name: Kilian PAQUIER
+    url: https://kilianpaquier.dev
+
+  packages:
+    - category: hybrid
+      name: devkit
+      source: ./plugins/devkit
+
+    - category: skills
+      name: exam-drill
+      source: ./plugins/exam-drill
+
+    - category: instructions
+      name: rules
+      source: ./plugins/rules
+
+    - category: skills
+      name: schema-converter
+      source: ./plugins/schema-converter

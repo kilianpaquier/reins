@@ -1,0 +1,11 @@
+{
+    "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+
+    "name": "devkit",
+    "description": "AI-powered skills and agents for software development, code review, and documentation",
+    "version": "0.6.0",
+    "license": "MIT",
+
+    "repository": "https://gitlab.com/kilianpaquier/reins",
+    "homepage": "https://gitlab.com/kilianpaquier/reins/-/tree/main/plugins/devkit"
+}

@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=https://microsoft.github.io/apm/specs/schemas/manifest-v0.1.schema.json
+
+name: devkit
+version: 0.6.0
+
+author: Kilian PAQUIER
+description: AI-powered skills and agents for software development, code review, and documentation
+license: MIT
+
+dependencies:
+  apm:
+    - mattpocock/skills/skills/productivity/writing-for-agents
+
+# targets: [agent-skills, antigravity, claude, codex, copilot, cursor, gemini, grok-bot, grok-build, hermes, kiro, opencode, pi, windsurf]

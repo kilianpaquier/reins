@@ -1,0 +1,56 @@
+# rules
+
+Global AI agent behavior rules and per-language coding conventions, shipped as a plugin for several agent runtimes
+and as an [**Agent Package Manager**](https://microsoft.github.io/apm/producer/author-primitives/) package.
+
+## Instructions
+
+- Global AI agent behavior (precedence, request, investigation, design, dependencies, safety, plans, review, corrections, replies, git, files and environment)
+- Code and config (design, safety, testing, comments)
+- Agent docs (AGENTS.md, rule files, skills)
+- Docker
+- Docker Compose
+- GitLab CI
+- Go
+- Go Cobra CLI
+- Go tests
+- Markdown
+- Shell
+- Terraform / OpenTofu
+- TypeScript / JavaScript
+
+## Installation
+
+**Native plugin (limited compatibility)**:
+```sh
+my-agent plugin marketplace add kilianpaquier/reins
+my-agent plugin install rules@reins
+```
+
+**APM package (recommended)**:
+```sh
+apm install kilianpaquier/reins/plugins/rules -g --target <claude|copilot|...>
+```
+
+**APM plugin**:
+```sh
+apm marketplace add kilianpaquier/reins
+apm install rules@reins -g --target <claude|copilot|...>
+```
+
+## Compatibility table
+
+> [!note]
+> A plugin's `rules/` component is only defined in the **Cursor**, **Antigravity** and **Devin** formats.
+>
+> Use the **APM package** install for the other runtimes instead, it writes each runtime's own instruction file(s) in the right place.
+
+| Agent Runtime    | Manifest                     | Native `rules/` component             |
+| ---------------- | ---------------------------- | ------------------------------------- |
+| **APM**          | `apm.yml`                    | `.apm/instructions/*.instructions.md` |
+| **Antigravity**  | `plugin.json`                | `rules/*.md`                          |
+| **Claude Code**  | `.claude-plugin/plugin.json` | -                                     |
+| **Codex**        | `.claude-plugin/plugin.json` | -                                     |
+| **Copilot**      | `plugin.json`                | -                                     |
+| **Cursor**       | `.cursor-plugin/plugin.json` | `rules/*.mdc`                         |
+| **Devin**        | `.claude-plugin/plugin.json` | `rules/*.md`                          |

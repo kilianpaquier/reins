@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://microsoft.github.io/apm/specs/schemas/manifest-v0.1.schema.json
+
+name: rules
+version: 0.2.0
+type: instructions
+
+author: Kilian PAQUIER
+description: Global AI agent behavior rules and per-language coding conventions
+license: MIT
+
+# targets: [agent-skills, antigravity, claude, codex, copilot, cursor, gemini, grok-bot, grok-build, hermes, kiro, opencode, pi, windsurf]

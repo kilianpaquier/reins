@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=https://microsoft.github.io/apm/specs/schemas/manifest-v0.1.schema.json
+
+name: schema-converter
+version: 0.2.0
+type: skill
+
+author: Kilian PAQUIER
+description: A skill suite to transform JSON schemas into their language equivalents
+license: MIT
