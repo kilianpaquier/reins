@@ -1,6 +1,8 @@
 # Kickr configuration file (https://github.com/kickr-dev/kickr)
 # yaml-language-server: $schema=https://raw.githubusercontent.com/kickr-dev/kickr/main/.schemas/kickr.v1.schema.json
 version: 1
+exclude:
+  - security
 gitlab:
   options:
     - kickr
