@@ -17,6 +17,7 @@ Language-neutral rules for code and config files. A language rule file overrides
 - Handle the errors a signature can return, and trust the invariants its types and callers guarantee.
 - Make one bulk request where a request per item would do.
 - Order struct fields, interface methods, object keys and HCL blocks alphabetically, unless a language rule file or the file itself sets another order.
+- Start a log or error message lowercase, without an ending period, unless it opens on a proper name.
 - Break an embedded program (jq, awk, regex, pipeline) at its stages, one per line.
 - Silence a check (`//nolint`, `@ts-ignore`, `any`) only for a confirmed false positive that a language rule file allows or the user agreed to.
 
@@ -30,14 +31,15 @@ Language-neutral rules for code and config files. A language rule file overrides
 
 - Fix a bug test-first where the repository tests that kind of file, and watch the test fail for the reported reason. After 3 failed attempts, stop and report what each showed.
 - Test behaviour through the public entry points, one behaviour per test, and leave getters, constants and unreachable paths untested.
-- Mark the phases `Arrange`, `Act` and `Assert` in the file's comment syntax (`// Arrange`, `# Arrange`), and drop the marker of an empty phase.
+- Mark the phases `Arrange`, `Act` and `Assert`, capitalized and without a period, in the file's comment syntax (`// Arrange`, `# Arrange`), and drop the marker of an empty phase.
 - Build multi-line inputs (config, fixtures, mocks) in `Arrange`, and inline a short value in the `Act` call when it fits on one line (*e.g.* a context, a literal).
 
 ## Comments
 
 - Comment only a checked, non-obvious fact (a hidden constraint, a subtle invariant, a bug workaround), in one sentence above the block, once, at the definition, and outside any embedded program.
 - Put design rationale in the change request description, and describe the code as it is rather than what it replaced.
-- End an own-line comment with a period, unless it is a structural marker (`// Arrange`), and a trailing comment without one, one space after its code unless a formatter aligns it.
+- Write a statement comment lowercase, list items included, with periods only when it holds several sentences, and a trailing one a space after its code.
+- Write a doc comment, a config key's description included, capitalized unless the language opens it with its symbol's name, and end each of its sentences with a period.
 - Wrap a comment only past the formatter's limit, at a transition word.
 - Write every doc comment a language rule file requires, even for an obvious fact, with one bullet per case in an enumeration.
 - Prefer an if/else or a switch over a ternary when a branch needs its own comment, placed directly above that branch.
