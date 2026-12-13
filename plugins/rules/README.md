@@ -38,6 +38,12 @@ apm marketplace add kilianpaquier/reins
 apm install rules@reins -g --target <claude|copilot|...>
 ```
 
+**Local clone**:
+```sh
+git clone https://gitlab.com/kilianpaquier/reins
+apm install "$(pwd)/reins/plugins/rules" -g --target <claude|copilot|...> # install the plugin on a machine based on local changes
+```
+
 ## Compatibility table
 
 > [!note]

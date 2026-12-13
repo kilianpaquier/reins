@@ -43,7 +43,7 @@ A candidate becomes a finding only with a named wrong outcome and a failure scen
 - Report only a clear violation of a rule the repository's instruction files state, quoting the rule and its file.
 - Check test files against the test conventions of those files.
 - Check that every symbol the change adds or modifies has the doc comment its language mandates.
-- On a merge request, check each commit subject against [**Conventional Commits**](https://www.conventionalcommits.org/en/v1.0.0/), and the description for the problem and why the change fixes it.
+- On a change request, check each commit subject against [**Conventional Commits**](https://www.conventionalcommits.org/en/v1.0.0/), and the description for the problem and why the change fixes it.
 - Review config and CI files (pipelines, Dockerfiles, manifests) like code, version pinning included where the repository's rules require it.
 
 ## Efficiency

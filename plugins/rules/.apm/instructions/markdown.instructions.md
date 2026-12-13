@@ -58,7 +58,7 @@ Run devkit's `doc` skill when it is available, before every edit of a README, a 
 - Keep a heading in sentence case as a noun phrase, with no link, no skipped level, and no empty or one-sentence section under it.
 - Keep a table cell to one clause and a table header to a short noun phrase.
 - Use `-` for unordered lists and `1.`, `2.`, `3.` for ordered ones.
-- Align the `|` of a table vertically, padding cells and the separator row to the column width.
+- Align the `|` of a table vertically, padding cells and the separator row to the column width, and pad nothing else to a column, such as a trailing comment in a code block.
 
 | Column A     | Column B       |
 | ------------ | -------------- |

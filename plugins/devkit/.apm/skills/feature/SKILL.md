@@ -108,7 +108,7 @@ Done when each finding is fixed, asked about, reported or rejected with its reas
 
 - Report in a few lines what changed, the decisions taken and what is not verified.
 - Add a `Non-standard elements` list of the deviations outside the touched lines that you noticed or the review reported, left unedited outside Standards mode.
-- Leave committing and the merge request to the user.
+- Leave committing and the change request to the user.
 
 Done when the report names what changed, the decisions and what is not verified.
 

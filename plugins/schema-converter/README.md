@@ -27,6 +27,13 @@ apm marketplace add kilianpaquier/reins
 apm install schema-converter@reins -g
 ```
 
+**Local clone**:
+```sh
+git clone https://gitlab.com/kilianpaquier/reins
+my-agent --plugin-dir reins/plugins/schema-converter # load the plugin for a given session
+apm install "$(pwd)/reins/plugins/schema-converter" -g # install the plugin on a machine based on local changes
+```
+
 **Skills CLI**:
 
 ```sh

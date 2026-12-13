@@ -28,20 +28,31 @@ The `reins` plugin marketplace lists plugins for the major agent runtimes, and e
 
 ### Installation
 
+**Native plugin**:
 ```sh
 my-agent plugin marketplace add kilianpaquier/reins
 my-agent plugin install <plugin_name>@reins
 ```
 
+**APM plugin**:
 ```sh
 apm marketplace add kilianpaquier/reins
 apm install <plugin_name>@reins -g
 ```
 
+**APM package**:
 ```sh
 apm install kilianpaquier/reins/plugins/<plugin_path> -g
 ```
 
+**Local clone**:
+```sh
+git clone https://gitlab.com/kilianpaquier/reins
+my-agent --plugin-dir ai-integration/plugins/<plugin_path> # load a plugin for a given session
+apm install "$(pwd)/ai-integration/plugins/<plugin_path>" -g # install a plugin on a machine based on local changes
+```
+
+**Skills CLI**:
 ```sh
 npx skills add kilianpaquier/reins -g
 ```

@@ -41,7 +41,7 @@ Each guard is lifted only with your approval, then restored once the deletes are
 
 ### `code-review`
 
-Point it at your diff, a merge request, a branch or a path and it reviews the change without touching it,
+Point it at your diff, a merge or pull request, a branch or a path and it reviews the change without touching it,
 and since Claude Code has its own built-in `/code-review`, you reach this one through `/devkit:code-review`.
 On any agent runtime, it writes each finding as a [Conventional Comment](https://conventionalcomments.org/) backed by a failure scenario, from the most critical to the least critical.
 
@@ -89,6 +89,13 @@ apm install kilianpaquier/reins/plugins/devkit -g
 ```sh
 apm marketplace add kilianpaquier/reins
 apm install devkit@reins -g
+```
+
+**Local clone**:
+```sh
+git clone https://gitlab.com/kilianpaquier/reins
+my-agent --plugin-dir reins/plugins/devkit # load the plugin for a given session
+apm install "$(pwd)/reins/plugins/devkit" -g # install the plugin on a machine based on local changes
 ```
 
 **Skills CLI**:

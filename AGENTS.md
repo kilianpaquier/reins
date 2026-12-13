@@ -14,11 +14,11 @@ Defaults for AI agents, each piece reusable on its own, such as the `reins` plug
 - The `version` of `hooks/cursor.json` and `com.github.copilot/hooks/hooks.json` is the hook schema version, `1`.
 - A hook executable is a `.js` file in `plugins/<plugin>/scripts/`, tested in `plugins/<plugin>/tests/*.test.js` with `node --test`.
 - An MCP server has two mirrors, `mcp.json` and `mcp_config.json`.
-- Bump each plugin whose files the branch changes by running `scripts/sh/bump.sh` once per branch, after the plugin edits and before any commit.
+- Bump each plugin whose behaviour the branch changes, docs and formatting aside, by running `scripts/sh/bump.sh` once per branch, after the plugin edits and before any commit.
 - A new plugin starts at `0.1.0` and keeps it on the branch that creates it, as does a plugin the branch already bumped, and plan-only work keeps its version.
 - Since `scripts/sh/bump.sh` bumps every plugin with uncommitted changes, set a new or already bumped plugin back to its version after it runs, then run `apm pack` again.
 
-Done when every mirror carries the change and every manifest of the changed plugin carries the bumped version.
+Done when every mirror carries the change and every manifest of a bumped plugin carries the bumped version.
 
 ## Rule files
 

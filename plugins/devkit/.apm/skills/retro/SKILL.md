@@ -53,7 +53,7 @@ Trace the user's corrections in past sessions to their causes, and plan the fixe
 - Pick the prompts that correct the agent:
   - Swearing, in any language.
   - A prompt that's mostly uppercase.
-  - A correction phrase ("I said", "why did you", "not what I asked", "j'ai dit").
+  - A correction phrase in any language (*e.g.* "I said", "why did you", "not what I asked").
   - A rejected tool call with feedback, or an interrupt followed by a complaint.
 - Done when each picked prompt has its session, time and text.
 
