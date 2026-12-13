@@ -85,7 +85,7 @@ Done when every edit traces to a gate result or the request.
 ## 6. Check and report
 
 - Re-check every path, command and symbol in the edited files.
-- Read each edited file top to bottom, and fix a broken list, an orphan line and a rule stated twice.
+- Read each edited file top to bottom, and fix a broken list, an orphan line, a rule stated twice and a sibling or Done line the edit contradicts.
 - With a subagent available, give a fresh one the edited file and one realistic task touching the changed rules, ask for a plan only, and when the plan breaks a rule, reword it and test once more.
 - Without one, list the test as not verified.
 - Report the changes beyond the request with their reason, the deletions awaiting approval, the checks and moves proposed instead of applied, the personal facts, and what is not verified.

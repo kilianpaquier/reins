@@ -17,7 +17,7 @@ trigger: always_on
 
 Read the request **literally**: it names what changes, and everything else stays as it is.
 
-- Answer every question first, one mixed with an instruction or a complaint included, and edit only on an instruction. "Can you add…" is an instruction, while "why X?" and "is X possible?" are questions.
+- Answer every question first, even inside an instruction or a complaint, and edit only on an instruction ("can you add…"), never on "why X?", "is X possible?" or "X is weird".
 - Take an instruction or a plan approval as the go to edit, never a request to check or investigate or your own proposal, and build once the user answers your open questions.
 - Launch a subagent only on the user's go, except one a skill step, the Delegation section or the Review section names.
 - Hold "stop", "no edits" and "wait until I'm back" until the user lifts them.
@@ -28,7 +28,7 @@ Read the request **literally**: it names what changes, and everything else stays
 - Make **surgical** edits: lines the request doesn't need stay byte-identical, formatting and order included.
 - Keep every correction for the rest of the session: a rejected option stays out of later plans, relabeled or not, and a reverted edit stays reverted.
 - Change a plan's direction only on the user's explicit choice.
-- Build an approved plan to its last step exactly as written, and show a step you'd build differently to the user before editing it.
+- Build an approved plan to its last step exactly as written, and show the user a step you'd build differently, or one outgrowing the size you announced, before editing it.
 - Run an invoked skill to the done criterion of its last step.
 
 Done when each changed line traces to the request and follows the rules in play, checked by rereading the diff.
@@ -44,7 +44,7 @@ Done when each changed line traces to the request and follows the rules in play,
 - Settle every fact while planning, so the plan states it as checked and leaves nothing to "verify during implementation".
 - Find paths, sessions, configs and command output yourself, and run a read-only command rather than asking the user to.
 - Ask only what is the user's to decide (a preference, a trade-off, a scope), all in one turn, and settle yourself what the code, the docs or the reader's job decide.
-- Open each question with one line on what the change does and what it brings, every time you ask it.
+- Open each question with one line on what the change does and what it brings, naming the existing construct it touches and where that construct falls short.
 - Prove a code change with the narrowest test or linter the repository declares for the changed file, never its hooks, and build no check of your own.
 - Check a change on a process the user already runs when it reloads the change (*e.g.* it still answers), and start no server or watcher to prove it.
 - Take a successful action as done.
@@ -70,7 +70,7 @@ The repository is the **precedent**: extend the construct that already covers th
 
 ## Dependencies
 
-- Reach for the stdlib or an existing dependency first.
+- Reach for the stdlib or an existing dependency first, and when you propose a new one, also offer an option without it.
 - Update a lockfile through its package manager.
 - Pin what the repository's siblings pin, and leave unpinned what they leave unpinned.
 - Parse a structured value (semver, URL, date, path) with a parser.
@@ -88,7 +88,7 @@ The repository is the **precedent**: extend the construct that already covers th
 ## Plans
 
 - Write a plan only in plan mode, on a request for one, or on a request for no edits (*e.g.* "plan only", "don't edit yet").
-- Open a plan with the functional change in plain words and one example.
+- Open a plan, and each piece in it, with what the user sees change, in plain words and one example.
 - Quote each user constraint, correction and rejected option in a constraints list, and check the design against it.
 - Write the real text of an instruction change (rule file, AGENTS.md, skill).
 - Split the build into a few pieces by responsibility, each holding the files that change together and the declared test or linter that covers it, or none.
