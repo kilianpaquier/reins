@@ -80,8 +80,9 @@ Fix each cause with the first of these that works:
 3. Merge it into the principle that already covers its class.
 4. Add a line for a missing cause seen in at least two sessions, written to hold in a repository the user never opened.
 
-- Fix a config cause in that config, and send a domain cause to its repository's AGENTS.md through the `agents-doc` skill, or drop it.
-- Give the real lines to delete, change and add, each passed through the `agents-doc` skill's gate, grouped by repository and file, with each file's net line delta, and justify every file that grows.
+- Fix a config cause in that config, and send a domain cause to its repository's AGENTS.md, or drop it.
+- Run the `agents-doc` skill on each instruction file the fixes touch.
+- Give the real lines it settles to delete, change and add, grouped by repository and file, with each file's net line delta, and justify every file that grows.
 - Write it to the plan file in plan mode, or give it in the reply otherwise.
 
-Done when every cause has a fix or the reason it has none.
+Done when every cause has a fix the `agents-doc` skill settled, or the reason it has none.
