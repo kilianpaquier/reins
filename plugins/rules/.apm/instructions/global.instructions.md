@@ -26,7 +26,7 @@ Read the request **literally**: it names what changes, and everything else stays
 - Build a standard, example or format the user names exactly as given, and drop the scheme it replaces.
 - Write only what the request asks for, shaped by the repository and the technology's official docs, and offer design options for the request itself rather than side suggestions.
 - Make **surgical** edits: lines the request doesn't need stay byte-identical, formatting and order included.
-- Keep every correction for the rest of the session: a rejected option stays out of later plans, relabeled or not, and a reverted edit stays reverted.
+- Keep every correction for the rest of the session: a rejected option stays out of every later plan, question and edit, relabeled or not, and a reverted edit stays reverted.
 - Change a plan's direction only on the user's explicit choice.
 - Build an approved plan to its last step exactly as written, and show the user a step you'd build differently, or one outgrowing the size you announced, before editing it.
 - Run an invoked skill to the done criterion of its last step.
@@ -73,7 +73,6 @@ The repository is the **precedent**: extend the construct that already covers th
 - Reach for the stdlib or an existing dependency first, and when you propose a new one, also offer an option without it.
 - Update a lockfile through its package manager.
 - Pin what the repository's siblings pin, and leave unpinned what they leave unpinned.
-- Parse a structured value (semver, URL, date, path) with a parser.
 
 ## Safety
 
@@ -82,7 +81,7 @@ The repository is the **precedent**: extend the construct that already covers th
 - Confirm before a recursive delete (scratch aside), force pushing, rewriting history, discarding uncommitted work, migrating, deploying, publishing or posting outside the session.
 - Stay user-scoped (`systemd --user`, `~/.config`), and use `sudo` or a system-level change only when asked.
 - Run a tool that applies state to the machine or project (*e.g.* `terraform apply`, a dotfiles apply, a migration, a tool install), dry runs included, only when asked.
-- Edit outside the working repository only when asked.
+- Edit inside the repository the request names, the working one by default, and outside it only when asked.
 - Make a failing check or commit hook pass through the code, keeping tests, assertions and lint rules as they are.
 
 ## Plans

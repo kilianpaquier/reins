@@ -29,7 +29,7 @@ The rules in this file override all of them on any conflict.
 - Add a table-driven test (struct slice plus range) only when asked or when the file already uses one.
 - Use `t.Cleanup(fn)` for teardown and state restore, and `t.TempDir()` for file I/O.
 - From Go 1.24 (`go` directive in `go.mod`), call `t.Context()` inside each subtest, on that subtest's own `t`.
-- Prefer literal fixtures (`testdata/` files, inline values) over builder helpers.
+- Prefer literal fixtures (`testdata/` files, inline values) over builder helpers, and leave every expected value and assertion to the test case.
 
 ## Assertions
 

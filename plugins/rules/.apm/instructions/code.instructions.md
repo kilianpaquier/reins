@@ -19,6 +19,7 @@ Language-neutral rules for code and config files. A language rule file overrides
 - Order struct fields, interface methods, object keys and HCL blocks alphabetically, unless a language rule file or the file itself sets another order.
 - Start a log or error message lowercase, without an ending period, unless it opens on a proper name.
 - Break an embedded program (jq, awk, regex, pipeline) at its stages, one per line.
+- Parse a structured value (semver, URL, date, path) with its parser, and match other text with string functions, keeping a regex for a pattern they can't express.
 - Silence a check (`//nolint`, `@ts-ignore`, `any`) only for a confirmed false positive that a language rule file allows or the user agreed to.
 
 ## Safety

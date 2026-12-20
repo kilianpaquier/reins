@@ -22,7 +22,7 @@
     {
       "name": "rules",
       "description": "Global AI agent behavior rules and per-language coding conventions",
-      "version": "0.5.0",
+      "version": "0.6.0",
       "category": "instructions",
       "source": "./plugins/rules"
     },
