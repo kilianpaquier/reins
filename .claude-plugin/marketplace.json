@@ -15,7 +15,7 @@
     {
       "name": "exam-drill",
       "description": "Endless certification drilling with real exam-format questions built from official documentation",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "category": "skills",
       "source": "./plugins/exam-drill"
     },
