@@ -90,7 +90,7 @@ Only the following files and directories are required (everything else depends o
 ├── .cursor-plugin/
 │   ├── agents/                   # only when an agent needs its own frontmatter (e.g. model), else Cursor reads the root agents
 │   │   └── agent-name.agent.md   # copy of .apm/agents/*.agent.md with custom frontmatter
-│   └── plugin.json               # only with hooks or agents (Cursor)
+│   └── plugin.json               # only with hooks, agents or rules (Cursor)
 ├── .plugin/
 │   └── plugin.json               # only with hooks (VS Code Copilot agent host)
 ├── agents -> .apm/agents         # symlink
