@@ -116,5 +116,5 @@ or `agents-doc` runs with its own checks only.
 | **Claude Code** | `.claude-plugin/plugin.json` |
 | **Codex**       | `.claude-plugin/plugin.json` |
 | **Copilot**     | `plugin.json`                |
-| **Cursor**      | `plugin.json`                |
+| **Cursor**      | `.cursor-plugin/plugin.json` |
 | **Devin**       | `.claude-plugin/plugin.json` |
