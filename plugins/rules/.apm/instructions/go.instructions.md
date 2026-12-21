@@ -21,7 +21,8 @@ The rules in this file override all of them on any conflict.
 
 ## Comments
 
-- Write a GoDoc comment on every exported identifier (func, type, var, const), and the package docs in `doc.go`.
+- Write a GoDoc comment on every exported identifier (func, type, var, const) outside test files.
+- Write the package docs in `doc.go`, only for a package other modules can import (neither `main` nor under `internal/`).
 
 ### Example
 
@@ -70,9 +71,40 @@ package mypkg
 
 ## Declarations
 
-- Return unnamed values, and name a return only when a deferred call must set the returned error.
-- Write struct tags lowercase, with a snake_case field name and no spaces around `:` (*e.g.* `json:"created_at"`).
-- Keep a func unexported until non-test code outside its package calls it.
+- Name every variable and parameter with a word or a short lowercase acronym (*e.g.* `zr` for a `*zip.Reader`).
+- Keep a single letter only for a receiver, an index, a value `v`, a test's `t`, `b` or `m`, and a comparison func's `a, b`.
+- Name a variable differently from the imports and types its own file uses (*e.g.* `tmpl` next to `text/template`).
+- Name a return only when a deferred call must set the returned error.
+- Write struct tag names in snake_case (*e.g.* `json:"created_at"`), or verbatim when an external format (a schema, an API) sets them.
+- Keep a func unexported until non-test code outside its package calls it, unless the request asks for a public API.
+
+## Function bodies
+
+- Split a function or method body into **steps**, one action of its job each (*e.g.* validate the input, read the file, write the result), with one blank line between two steps.
+- Keep in one step a call with its `if err != nil` check and `defer`, as well as a variable with the loop or setup lines that fill it.
+- Put the guard clauses opening a body in one step of their own.
+- Leave no blank line right after `{`, right before `}` or between a call and its error check.
+- Attach the final `return` to the last step, and put a blank line before a `return` that spans several lines or uses what several steps produced (*e.g.* two files read in turn).
+
+A body split into a guard step, a marshal step and a write step:
+
+```go
+func writeJSON(path string, data any) error {
+	if path == "" {
+		return errors.New("missing path")
+	}
+
+	content, err := json.Marshal(data)
+	if err != nil {
+		return fmt.Errorf("marshal: %w", err)
+	}
+
+	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+		return fmt.Errorf("create directory: %w", err)
+	}
+	return os.WriteFile(path, content, 0o644)
+}
+```
 
 ## Errors
 

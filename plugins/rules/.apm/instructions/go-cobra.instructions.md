@@ -28,7 +28,7 @@ Follow the [**Cobra** user guide](https://github.com/spf13/cobra/blob/main/site/
 
 - Enforce flag constraints with `MarkFlagRequired()` and the related `MarkFlags*` methods.
 - Declare each flag name as a package-level constant in the file of the command that declares the flag, reused across files and tests.
-- Name in help text what a command or flag acts on as the user knows it (*e.g.* "project configuration"), rather than the file storing it (`config.yml`).
+- Name in help text what a command or flag acts on as the end user knows it (*e.g.* "project configuration"), rather than the file storing it (`config.yml`).
 - Read flag defaults from the environment through the package helpers `getenv()` and `coalesce()`, written in the CLI package when missing, in place of `viper`.
   - The `getenv` helper maps a kebab-case flag name to a `SCREAMING_SNAKE_CASE` env var.
   - The `coalesce` helper returns the first non-empty string, used as `coalesce(getenv(flagName), hardcodedDefault)` for a flag default.

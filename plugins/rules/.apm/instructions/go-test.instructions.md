@@ -24,12 +24,15 @@ The rules in this file override all of them on any conflict.
 
 ## Structure
 
-- Write one `t.Run("<name>", func(t *testing.T) { ... })` subtest per case, named snake_case with a `success_` or `error_` prefix (*e.g.* `success_empty_input`, `error_invalid_json`).
-- Match the subtest order and layout of a sibling `_test.go` in the package, and with none, put every `error_` subtest before the `success_` ones.
-- Add a table-driven test (struct slice plus range) only when asked or when the file already uses one.
-- Use `t.Cleanup(fn)` for teardown and state restore, and `t.TempDir()` for file I/O.
-- From Go 1.24 (`go` directive in `go.mod`), call `t.Context()` inside each subtest, on that subtest's own `t`.
-- Prefer literal fixtures (`testdata/` files, inline values) over builder helpers, and leave every expected value and assertion to the test case.
+- Write one `t.Run` subtest per case outside a table, named after the case in short snake_case.
+- Prefix that name with `error_` or `success_` when the tested function returns an error (*e.g.* `error_invalid_json`), and leave it plain otherwise (*e.g.* `empty_remote`).
+- Keep one naming scheme per test function, the one its subtests already share if any.
+- Match the subtest order and layout of a sibling `_test.go` in the package, and with none, put the error subtests first.
+- Name a result after what the tested function returns (*e.g.* `matches` for `Glob`), else `result` or `actual`, and compare it with `expected`.
+- Put one blank line between phases, and split a long `Arrange` into steps under its single marker.
+- Use `t.Cleanup(cleanup)` for teardown and state restore, and `t.TempDir()` for file I/O.
+- From Go 1.24 (`go` directive in `go.mod`), call `t.Context()` on each subtest's own `t`.
+- Prefer literal fixtures (`testdata/` files, inline values) over builder helpers, and write every expected value and assertion inline in its test case.
 
 ## Assertions
 
@@ -61,12 +64,12 @@ func TestReadJSON(t *testing.T) {
 		}
 
 		// Act
-		var result map[string]any
-		err := files.ReadJSON(path, &result)
+		var content map[string]any
+		err := files.ReadJSON(path, &content)
 
 		// Assert
 		if err == nil || !strings.Contains(err.Error(), "unmarshal") {
-			t.Errorf("got %v, want an error containing \"unmarshal\"", err)
+			t.Errorf("expected an error containing 'unmarshal', got %v", err)
 		}
 	})
 }
@@ -95,11 +98,56 @@ func TestReadJSON(t *testing.T) {
 		require.NoError(t, os.WriteFile(path, []byte("{invalid}"), 0o644))
 
 		// Act
-		var result map[string]any
-		err := files.ReadJSON(path, &result)
+		var content map[string]any
+		err := files.ReadJSON(path, &content)
 
 		// Assert
 		assert.ErrorContains(t, err, "unmarshal")
+	})
+}
+```
+
+### Tables
+
+- When a test function has error and success rows, nest them in `t.Run("error", ...)` then `t.Run("success", ...)`, unless the file splits them into `TestXxx_Errors` and `TestXxx`.
+- Range over the bare values when each case holds one (*e.g.* a path, a URL).
+- Otherwise, range over a `testcase` slice by `tc`, with one exported field per input named after what it holds, and `Expected` for a success.
+- Name the subtest after the value that tells the rows apart, unchanged, and add a snake_case `Name` field only when none does or one is empty.
+- Keep the field names, casing and case names of a table the file already has.
+
+```go
+func TestParseDuration(t *testing.T) {
+	t.Run("error", func(t *testing.T) {
+		for _, raw := range []string{"3", "3x"} {
+			t.Run(raw, func(t *testing.T) {
+				// Act
+				_, err := time.ParseDuration(raw)
+
+				// Assert
+				assert.Error(t, err)
+			})
+		}
+	})
+
+	t.Run("success", func(t *testing.T) {
+		type testcase struct {
+			Expected time.Duration
+			Raw      string
+		}
+		cases := []testcase{
+			{Raw: "3s", Expected: 3 * time.Second},
+			{Raw: "2m", Expected: 2 * time.Minute},
+		}
+		for _, tc := range cases {
+			t.Run(tc.Raw, func(t *testing.T) {
+				// Act
+				duration, err := time.ParseDuration(tc.Raw)
+
+				// Assert
+				require.NoError(t, err)
+				assert.Equal(t, tc.Expected, duration)
+			})
+		}
 	})
 }
 ```
