@@ -14,6 +14,8 @@ and as an [**Agent Package Manager**](https://microsoft.github.io/apm/producer/a
 - Go
 - Go Cobra CLI
 - Go tests
+- Java
+- Java tests
 - Markdown
 - Shell
 - Terraform / OpenTofu
