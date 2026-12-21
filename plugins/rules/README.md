@@ -18,6 +18,7 @@ and as an [**Agent Package Manager**](https://microsoft.github.io/apm/producer/a
 - Java tests
 - Markdown
 - Shell
+- Shell CLI
 - Terraform / OpenTofu
 - TypeScript / JavaScript
 
