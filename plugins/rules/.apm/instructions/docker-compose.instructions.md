@@ -18,7 +18,8 @@ The rules in this file override all of them on any conflict.
 
 ## File
 
-- Name the file `docker-compose.yml` (`compose.yml` is fine too), with no `version:` field, removed in [**Compose**](https://docs.docker.com/compose/) v2.
+- Name the file `compose.yaml`, the name the [**Compose** application model](https://docs.docker.com/compose/intro/compose-application-model/) prefers.
+- Leave out the `version:` field, obsolete since **Compose** v2.
 
 ## Services
 

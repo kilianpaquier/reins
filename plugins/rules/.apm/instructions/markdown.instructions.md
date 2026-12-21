@@ -13,12 +13,12 @@ Follow the default [**markdownlint** rules](https://github.com/DavidAnson/markdo
 
 ## Human docs
 
-Run devkit's `doc` skill when it is available, before every edit of a README, a CONTRIBUTING or a docs page, a one-word or grammar fix included.
+Run the `devkit:doc` skill when it is available, before every edit of a README, a CONTRIBUTING or a docs page, a one-word or grammar fix included.
 
 - Write paragraphs of connected sentences for an intro and for reasoning.
 - Put steps, requirements, limitations and technical facts (paths, limits, defaults, files) in lists, one sentence per item and one level deep.
 - Use a table for a lookup across two dimensions (option and platform, resource and condition), one per section at most, and give sibling sections the same form.
-- State no fact in the user's voice that the user didn't give.
+- Write as the author's view (*e.g.* "we recommend", "I prefer") only what the user stated.
 - Match the document's existing heading style and decoration.
 - Start no build, render or server for a page edit, since a page is prose rather than code.
 
@@ -29,7 +29,7 @@ Run devkit's `doc` skill when it is available, before every edit of a README, a 
 - Leave unlinked a platform every developer uses (an operating system, **git** and its hosts, a shell, an editor, **Docker**).
 - Write identifiers, flags, environment variables, config keys, paths and short commands in backticks, and a concept in plain words ("the config directory").
 - Name a value by the product it stands for (**Visual Studio Code**, not `vscode`) and an option by what it does, leaving its key to the page listing the options.
-- Bold a label over a block only, rather than on every bullet.
+- Bold a label that introduces a block (*e.g.* `**APM package**:` above a code block), and the term opening each item of a list that defines terms, never a label on other bullets.
 
 ## Blocks and links
 

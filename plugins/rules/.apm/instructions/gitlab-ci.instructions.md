@@ -16,7 +16,10 @@ and the [**GitLab** CI/CD variables](https://docs.gitlab.com/ci/variables/) alon
 
 When a job needs a tool or workflow, use a [**To Be Continuous**](https://gitlab.com/to-be-continuous) component:
 
-1. Pick the `{component}` among `ansible`, `aws`, `azure`, `bash`, `docker`, `gcloud`, `golang`, `gradle`, `helm`, `maven`, `node`, `pre-commit`, `python`, `renovate`, `rust`, `semantic-release`, `sonar`, `terraform`.
+1. Pick the `{component}` among these:
+   - Languages and builds: `bash`, `golang`, `gradle`, `maven`, `node`, `python`, `rust`.
+   - Clouds and infrastructure: `ansible`, `aws`, `azure`, `docker`, `gcloud`, `helm`, `terraform`.
+   - Workflows: `pre-commit`, `renovate`, `semantic-release`, `sonar`.
 2. Take its `{template}`, the component name except `semrel` for `semantic-release`.
 3. Read its `inputs` in `https://gitlab.com/to-be-continuous/{component}/-/raw/main/templates/gitlab-ci-{template}.yml`.
 4. Include it as `$CI_SERVER_FQDN/to-be-continuous/{component}/gitlab-ci-{template}@<tag>`.
@@ -35,7 +38,7 @@ When a job needs a tool or workflow, use a [**To Be Continuous**](https://gitlab
 
 ## Jobs
 
-Order the keys like this, omitting the ones you don't need:
+Order the keys like this, omitting the ones you don't need, then any other key alphabetically:
 
 1. `extends`
 2. `stage`

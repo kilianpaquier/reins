@@ -10,7 +10,7 @@ trigger: glob
 # Agent docs
 
 These rules cover the files an agent reads (AGENTS.md, CLAUDE.md, rule files, skills, agents, commands, prompts), and override the markdown rules where the two differ.
-Run the `agents-doc` skill on any of them, and `writing-for-agents` for the writing, when available.
+Run the `devkit:agents-doc` skill on any of them, and `writing-for-agents` for the writing, when available.
 
 - Write a line only when it changes the agent's behaviour against its default.
 - State the target behaviour, and keep a prohibition only as a guardrail beside it.
@@ -22,6 +22,6 @@ Run the `agents-doc` skill on any of them, and `writing-for-agents` for the writ
 - Fold a new fact into the line that already covers it, let the file grow only when the fact justifies it, and propose any deletion outside the request.
 - End each procedure step on a done criterion.
 - Test a changed rule or skill in a session started after the change, since a runtime loads them at launch.
-- Write a new bullet as one fact on one line, and number a procedure whose steps run in order.
+- Write each bullet as one fact, and number a procedure whose steps run in order.
 - Write a command exactly and runnable, and note the flag or quirk that would make an agent misread its result.
 - Reword the user's input to fit the file.
