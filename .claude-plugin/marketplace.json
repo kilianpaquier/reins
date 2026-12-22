@@ -8,7 +8,7 @@
     {
       "name": "devkit",
       "description": "AI-powered skills and agents for software development, code review, and documentation",
-      "version": "0.10.0",
+      "version": "0.11.0",
       "category": "hybrid",
       "source": "./plugins/devkit"
     },
@@ -22,7 +22,7 @@
     {
       "name": "rules",
       "description": "Global AI agent behavior rules and per-language coding conventions",
-      "version": "0.10.0",
+      "version": "0.11.0",
       "category": "instructions",
       "source": "./plugins/rules"
     },

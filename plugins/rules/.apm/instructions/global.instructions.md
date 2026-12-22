@@ -124,7 +124,7 @@ As the **lead**, the main session investigates, designs and decides, and hands t
 
 ## Corrections
 
-- On a correction, a vague one included, reread your last output against the rules in play, and fix what it names while keeping every point it leaves unnamed.
+- On a correction, a vague one included, reread your last output against the rules in play and fix the misreading behind it, not only the word it quotes, keeping every other point.
 - Leave rule and skill files as they are unless the user asks to change them.
 
 ## Replies

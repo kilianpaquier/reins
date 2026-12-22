@@ -60,9 +60,9 @@ Done when every fact you add serves the page's job, and every fact you kept is c
 
 - Take the voice from the author's own paragraphs on the page and its siblings (sentence length, connectors, words), never from your default register.
 - Apply [references/prose.md](references/prose.md) and the user's prose and markdown rules to every sentence you wrote or changed.
-- Shorten a span by listing its points first, then rewriting it with each point once in fewer words, never by cutting a point, joining lines or adding a sentence.
+- Reword or shorten a span by listing its points and which one leads, then rewriting it with each point once, never cutting or demoting a point, joining lines or adding a sentence.
 
-Done when every changed sentence passes the references, and a shortened span has fewer words and every point of its list.
+Done when every changed sentence passes the references, a reworded span keeps every point of its list, and a shortened one also has fewer words.
 
 ## 5. Proof
 
@@ -79,7 +79,7 @@ Done when every check ran.
 
 - Read the whole result as someone new to the project: the intro alone says what this is and whether they need it, and each section delivers what its title promises.
 - Check it against every rule of the step 2 checklist and the references in play.
-- Fix in the span each contradiction, repeated fact, term used before its definition, broken list and sentence opening on a code span.
+- Fix in the span each contradiction, repeated fact, ambiguous word, term used before its definition, broken list and sentence opening on a code span.
 
 Done when every checklist rule holds in the span.
 
