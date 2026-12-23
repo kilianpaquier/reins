@@ -31,7 +31,7 @@ Done when every mirror has the change and every manifest of a bumped plugin has 
 - Put a rule for every task in `global`, for every code or config file in `code`, for agent docs in `agent-docs`, and for one file type in a file of its own.
 - Start a language file with its sources, and say that its own rules win over them.
 - List the sources in order for a language that has a skill, first the skill (invoked, never read online), then the official guides.
-- Write one "Follow … alongside these rules" line for a language without a skill.
+- Write one "Follow ... alongside these rules" line for a language without a skill.
 - Give a rule file with globs all six frontmatter keys, since each runtime reads its own: `alwaysApply`, `applyTo`, `description`, `globs`, `paths`, `trigger`.
 - Write the same patterns in the three glob keys of a rule file, `applyTo` (a comma string), `globs` and `paths` (arrays).
 - Set `alwaysApply: false` and `trigger: glob` in a rule file with globs.

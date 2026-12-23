@@ -20,7 +20,7 @@ Read the reference for what you touch:
 ## 1. Scope
 
 - Take the **span**, the part of the text the request names (a word, a sentence, a section, a page), and for one that could be in several docs, pick and name the doc whose subject matches.
-- Answer a question ("how would you improve…") with the text you propose, and wait for the user's approval before you edit.
+- Answer a question ("how would you improve...") with the text you propose, and wait for the user's approval before you edit.
 - Treat a grammar fix, a shortening, a rewording or a merge of named sentences as a **line edit**, and run only steps 4 to 7 for it, on the span alone.
 - Fix grammar by changing only spelling, agreement, tense, articles and punctuation, then undo every other change in the diff (a word choice, the word order, a sentence break).
 - Apply each part of a request to its own target (*e.g.* fix the grammar and fill the bullets), and leave the rest as written.

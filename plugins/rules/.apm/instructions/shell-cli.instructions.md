@@ -10,8 +10,8 @@ trigger: glob
 # Shell CLI
 
 Follow the [**Google** Shell Style Guide](https://google.github.io/styleguide/shellguide.html) and the shell rule file alongside these rules, which win over both in a conflict.
-They cover a **CLI**, meaning any script that parses options, prints usage or runs subcommands, wherever the file is.
-Any other script in `bin/` (*e.g.* a wrapper that passes its arguments on) follows the shell rule file alone.
+They cover a **CLI**, any script that parses options, prints usage or runs subcommands, wherever it is,
+and leave any other script in `bin/` (*e.g.* a wrapper that passes its arguments on) to the shell rule file.
 
 ## Layout
 

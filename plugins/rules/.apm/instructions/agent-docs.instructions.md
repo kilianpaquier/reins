@@ -23,7 +23,7 @@ Run the `devkit:agents-doc` skill on any of these files, and the `writing-for-ag
 - Mark an example with *e.g.*, keep it free of any repository's details, and make clear that it isn't the full list.
 - Add a new fact to the line that already covers the subject, and let the file grow only for a fact that is worth it.
 - Propose a deletion that goes beyond the request, and wait for the user's approval.
-- End each step of a procedure by saying when the step is done (*e.g.* "Done when …").
+- End each step of a procedure by saying when the step is done (*e.g.* "Done when ...").
 - Test a changed rule or skill in a new session, since a runtime loads them at its start.
 - Write one idea per bullet, a rule and its exception together, and number the steps of a procedure that run in order.
 - Write a command so that it runs as is, and note any flag or odd behaviour that would make an agent misread its result.

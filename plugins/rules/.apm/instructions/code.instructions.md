@@ -55,6 +55,7 @@ These rules apply to code and config files in any language, and a language rule 
 - Write a statement comment lowercase, even in its list items, with periods between its sentences and none after the last.
 - Put a comment that follows code on the same line one space after it.
 - Write a doc comment, or a config key's description, capitalized unless the language starts it with its symbol's name, and end each sentence with a period.
+- Name the subject of each comment sentence, such as the symbol, a parameter or a case ("An empty path returns an error."), instead of adding facts with "It also ...".
 - Wrap a comment only past the formatter's limit, at a transition word.
 - Write every doc comment a language rule file requires, even for an obvious fact, with one bullet per case for a type that lists cases (*e.g.* enum values).
 - Prefer an if/else or a switch to a ternary for a branch with its own comment, and put the comment directly above that branch.

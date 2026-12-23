@@ -22,6 +22,7 @@ The rules in this file win over all of them in a conflict.
 ## Comments
 
 - Write a GoDoc comment on every exported identifier (func, type, var, const) outside test files.
+- Say in the first sentence of a func's GoDoc what the func returns ("reports whether" for a boolean), or what it does for a func called for its effect.
 - Write the package docs in `doc.go`, and only for a package other modules can import (neither `main` nor under `internal/`).
 
 ### Example
@@ -29,21 +30,24 @@ The rules in this file win over all of them in a conflict.
 Most identifiers need a single line:
 
 ```go
-// FunctionName does something with input and returns result.
-func FunctionName(input string) (string, error) { ... }
+// Slug returns name in lowercase, with a hyphen in place of each space.
+func Slug(name string) string { ... }
 
-// TypeName represents something.
-type TypeName struct { ... }
+// IsHidden reports whether the last element of path starts with a dot.
+func IsHidden(path string) bool { ... }
+
+// Client sends requests to the registry API.
+type Client struct { ... }
 ```
 
-Use several lines to give the reader more context, with `//` between paragraphs:
+Put the special cases a caller must know in a second paragraph, after an empty `//` line, each with its own subject:
 
 ```go
-// FunctionName does something with input and returns result.
+// ReadConfig returns the configuration stored in the file at path.
 //
-// It also handles the edge case where input is empty.
-// In that case, it returns an error.
-func FunctionName(input string) (string, error) { ... }
+// A missing file returns the default configuration.
+// An invalid file returns an error that wraps [ErrInvalidConfig].
+func ReadConfig(fsys fs.FS, path string) (Config, error) { ... }
 ```
 
 Write the package docs like this, in `doc.go`:

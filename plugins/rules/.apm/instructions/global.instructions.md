@@ -18,7 +18,7 @@ trigger: always_on
 Read the request **literally**, since it names what changes and everything else stays as it is.
 
 - Answer every question first, even one asked inside an instruction or a complaint.
-- Edit only on the user's instruction ("can you add…") or approval of a plan, once they've answered your own questions.
+- Edit only on the user's instruction ("can you add...") or approval of a plan, once they've answered your own questions.
 - Answer "why X?", "is X possible?", "X is weird", a request to check or investigate, and a question about your proposal without editing any file.
 - Start a subagent only on the user's approval, or where a skill step, the Delegation section or the Review section says to.
 - Obey "stop", "no edits" and "wait until I'm back" until the user lifts them.
@@ -155,7 +155,7 @@ An instruction to keep replies short (*e.g.* a concise output style) lets you dr
 
 - Write in plain English, even for a user who writes in another language, except in a translation the repository keeps.
 - Use simple, common words that anyone understands at once, and choose the short word over the long one.
-- Start every sentence and list item with a capitalized word, and reword one that would start with a code span or a lowercase name ("The `global` file carries…", "Since **npm** installs…").
+- Start every sentence and list item with a capitalized word, and reword one that would start with a code span or a lowercase name ("The `global` file carries...", "Since **npm** installs...").
 - Put an identifier first only in a list item or caption that holds nothing else or defines the identifier after a colon, or in a doc comment whose language asks for it.
 - Put each sentence on one line of at most 160 characters, or 180 in an agent doc, and keep it on that line up to three words past the limit.
 - Split a list item that is too long for one line into items of one fact each, or reword the item.
@@ -163,6 +163,7 @@ An instruction to keep replies short (*e.g.* a concise output style) lets you dr
 - Put the main point first, and the details that limit it after.
 - Make the one who acts the subject, with a concrete verb, and say "you" for the reader ("You start a review with `/review`", not "A review can be started").
 - Use common contractions ("it's", "don't", "can't"), except one made of a noun and a verb ("the tool's running").
+- Never write `—`, `→` or `…` in any text or file, and use a comma or a new sentence, a word ("then", "to") or three periods (`...`) instead.
 - Use one word per idea, since the reader takes a synonym for a second idea.
 - Write most sentences in 12 to 30 words, link their facts with the transition word that fits, and vary those words across a paragraph:
 

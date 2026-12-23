@@ -42,7 +42,7 @@ Follow the [**Google** TypeScript Style Guide](https://google.github.io/stylegui
 
 ## Comments
 
-- Write [**JSDoc**](https://jsdoc.app) on every exported function, starting with a verb in the third person ("Returns…", not "Return…").
+- Write [**JSDoc**](https://jsdoc.app) on every exported function, starting with a verb in the third person ("Returns...", not "Return...").
 - Add a `@param`, `@returns` or `@throws` tag only to say more than the signature and the name, and leave types in braces out of every tag, since TypeScript already has them.
 - Put a hyphen between a **JSDoc** tag's name and its description (`@param maxLength - Length past which the name is cut with an ellipsis.`).
 

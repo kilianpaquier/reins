@@ -9,8 +9,8 @@ trigger: glob
 
 # Shell
 
-Follow the [**Google** Shell Style Guide](https://google.github.io/styleguide/shellguide.html) alongside these rules, which win in a conflict.
-They cover a script that runs as its own process, and leave a sourced file (*e.g.* a **zsh** plugin, an rc file) to its own conventions.
+Follow the [**Google** Shell Style Guide](https://google.github.io/styleguide/shellguide.html) alongside these rules, which win in a conflict,
+except in a sourced file (*e.g.* a **zsh** plugin, an rc file), which keeps its own conventions.
 
 Read the `shell-cli` rule file, in the same directory as this one, before you write or edit a **CLI** (any script that parses options, prints usage or runs subcommands).
 

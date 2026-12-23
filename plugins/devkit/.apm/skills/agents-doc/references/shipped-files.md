@@ -24,5 +24,5 @@ These rules apply to a rule file or a skill shipped outside one repository (user
 - Copy the frontmatter keys of a sibling skill.
 - Write the `description` of a skill the model starts itself as the trigger, with the key words first and one trigger per kind of request it handles.
 - Write the `description` of a skill only the user starts (`disable-model-invocation: true`) as a one-line summary.
-- Keep in the body of a skill only the steps and what every run needs, and end each step by saying when the step is done (*e.g.* "Done when …").
+- Keep in the body of a skill only the steps and what every run needs, and end each step by saying when the step is done (*e.g.* "Done when ...").
 - Move what only some runs of a skill need to a linked `references/` file.

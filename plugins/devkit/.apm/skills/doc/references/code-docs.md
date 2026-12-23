@@ -19,6 +19,7 @@ Follow the earlier one in that list for a point where two of them disagree, and 
 - Make sure a caller who has never read the body understands the first sentence, and stop there for a symbol whose name and signature tell the rest.
 - Say after the first sentence what a caller can't guess, such as where the symbol does something other than what its name suggests.
 - Cover the defaults, special inputs, errors and concurrency guarantees that apply to the symbol.
+- Give each sentence a subject of its own, such as a parameter or a case ("An empty path returns an error."), instead of adding facts with "It also ...".
 - Tell the caller what they must do as an order ("Don't close it yourself"), and say what is not an error or not guaranteed.
 - Name the simpler choice next to a symbol that is rarely the right one.
 - Say how the symbol differs from a sibling symbol (*e.g.* "Unlike Load, a missing file returns the default configuration instead of an error").
