@@ -9,29 +9,29 @@ trigger: glob
 
 # Go Cobra CLI
 
-Follow the [**Cobra** user guide](https://github.com/spf13/cobra/blob/main/site/content/user_guide.md) alongside these rules, which override it on any conflict.
+Follow the [**Cobra** user guide](https://github.com/spf13/cobra/blob/main/site/content/user_guide.md) alongside these rules, which win in a conflict.
 
 ## Structure
 
-- Keep CLI code in its own package (*e.g.* `internal/cobra/`), one file per command plus its `_test.go`.
+- Keep CLI code in its own package (*e.g.* `internal/cobra/`), with one file per command and its `_test.go`.
 - Name constructors `{name}Cmd() *cobra.Command`, and pass shared state as parameters.
-- Wire subcommands in a single top-level `Execute()`.
+- Add all the subcommands in a single top-level `Execute()`.
 
 ## Commands
 
-- Use `RunE`.
+- Write the code of a command in `RunE` rather than in `Run`.
 - Set `SilenceErrors: true` and `SilenceUsage: true` on the root command.
-- Print the error from `Execute()`, with the usage only for an unknown flag or command (`usage` in the example).
-- Use `PersistentPreRunE` for cross-cutting setup (logger, working dir), and `PreRunE` for command-specific validation.
+- Print the error in `Execute()`, and add the usage only for an unknown flag or command (`usage` in the example).
+- Use `PersistentPreRunE` for setup that every command needs (logger, working dir), and `PreRunE` for the checks of one command.
 
 ## Flags
 
-- Enforce flag constraints with `MarkFlagRequired()` and the related `MarkFlags*` methods.
-- Declare each flag name as a package-level constant in the file of the command that declares the flag, reused across files and tests.
-- Name in help text what a command or flag acts on as the end user knows it (*e.g.* "project configuration"), rather than the file storing it (`config.yml`).
-- Read flag defaults from the environment through the package helpers `getenv()` and `coalesce()`, written in the CLI package when missing, in place of `viper`.
-  - The `getenv` helper maps a kebab-case flag name to a `SCREAMING_SNAKE_CASE` env var.
-  - The `coalesce` helper returns the first non-empty string, used as `coalesce(getenv(flagName), hardcodedDefault)` for a flag default.
+- Set flag constraints with `MarkFlagRequired()` and the other `MarkFlags*` methods.
+- Declare each flag name as a package-level constant, in the file of the command that declares the flag, and reuse it in other files and tests.
+- Name what a command or flag acts on in help text as the end user knows it (*e.g.* "project configuration"), not the file that stores it (`config.yml`).
+- Read flag defaults from the environment with the helpers `getenv()` and `coalesce()` instead of `viper`, and add these helpers to a CLI package that lacks them.
+  - The `getenv` helper turns a kebab-case flag name into a `SCREAMING_SNAKE_CASE` env var.
+  - The `coalesce` helper returns the first non-empty string, so that a flag default is `coalesce(getenv(flagName), hardcodedDefault)`.
 
 ## Example
 

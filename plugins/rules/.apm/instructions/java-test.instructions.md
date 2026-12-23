@@ -10,26 +10,27 @@ trigger: glob
 # Java tests
 
 Follow the [**JUnit** user guide](https://docs.junit.org/current/user-guide/)
-and the [**Google** Java Style Guide](https://google.github.io/styleguide/javaguide.html) alongside these rules, which override them on any conflict.
+and the [**Google** Java Style Guide](https://google.github.io/styleguide/javaguide.html) alongside these rules, which win in a conflict.
 
 ## Structure
 
-- Match the project's test framework, and use **JUnit** Jupiter (`org.junit.jupiter.api`) when it has none.
+- Use the project's test framework, or **JUnit** Jupiter (`org.junit.jupiter.api`) in a project without a test framework.
 - Name a test class after the class it tests with a `Test` suffix (*e.g.* `JsonReaderTest`), in the same package under `src/test/java/`.
-- Group the tests of each tested method in a `@Nested` inner class named after it in UpperCamelCase (*e.g.* `Parse` for `parse()`), even when the class has one method.
-- Name each test method in plain lowerCamelCase after the behaviour it checks (*e.g.* `throwsOnInvalidJson`, `returnsDefaultNameWhenUnset`), with no `test` prefix and no underscore.
-- Use `@TempDir` for file I/O, and `@AfterEach` for teardown and state restore.
-- Prefer literal fixtures (`src/test/resources/` files, inline values) over builder helpers, and write every expected value and assertion inline in its test method.
+- Group the tests of each method in a `@Nested` inner class named after it in UpperCamelCase (*e.g.* `Parse` for `parse()`), even for a class with one method.
+- Name each test method in lowerCamelCase after the behaviour it checks (*e.g.* `throwsOnInvalidJson`, `returnsDefaultNameWhenUnset`), with no `test` prefix and no underscore.
+- Use `@TempDir` to read or write files, and `@AfterEach` to clean up and restore state.
+- Prefer plain fixtures (`src/test/resources/` files, inline values) to helpers that build them.
+- Write every expected value and assertion directly in its test method.
 
 ## Assertions and mocks
 
-- Match the project's assertion library, and use **AssertJ** `assertThat` when it has none.
-- Catch an expected exception with `catchThrowable(() -> ...)` in `Act`, and assert it in `Assert` with `assertThat(thrown).isInstanceOf(...)`.
-- Mock with **Mockito** through `@ExtendWith(MockitoExtension.class)` and `@Mock` fields, whose default strict stubs fail a test that leaves a stub unused.
+- Use the project's assertion library, or **AssertJ** `assertThat` in a project without an assertion library.
+- Catch an expected exception with `catchThrowable(() -> ...)` in `Act`, and check it in `Assert` with `assertThat(thrown).isInstanceOf(...)`.
+- Mock with **Mockito**, using `@ExtendWith(MockitoExtension.class)` and `@Mock` fields, and use every stub you write, since an unused one fails the test by default.
 
 ### Example
 
-A file fixture:
+With a file fixture:
 
 ```java
 package com.example.files;
@@ -67,7 +68,7 @@ class JsonReaderTest {
 }
 ```
 
-A mocked dependency:
+With a mocked dependency:
 
 ```java
 package com.example.config;
@@ -107,8 +108,9 @@ class ConfigServiceTest {
 }
 ```
 
-A table test is a `@ParameterizedTest` fed by a `@ValueSource`, a `@CsvSource` or a `@MethodSource` of `argumentSet` rows, with the error rows and the success rows in separate methods.
-Each method parameter is named after what it holds, and `expected` for a success:
+Write a table test as a `@ParameterizedTest` with a `@ValueSource`, a `@CsvSource` or a `@MethodSource` of `argumentSet` rows.
+Put the error rows and the success rows in separate methods.
+Name each method parameter after what it holds, and the result of a success `expected`:
 
 ```java
 package com.example.time;

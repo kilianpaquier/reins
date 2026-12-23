@@ -4,24 +4,25 @@ These rules apply to a rule file or a skill shipped outside one repository (user
 
 ## Generality
 
-- Write what holds in a repository the reader never opened, naming the class of mistake rather than the incident, file or tool that showed it.
-- Name a repository's checks by role (its tests, its doc checks, its hooks), never by a tool some repositories lack, keeping only a tool the skill drives by design.
-- Keep each example neutral of any repository or session, mark it as an example (*e.g.*), and keep it from reading as the full list.
-- Name a runtime-only mechanism (a skill, plan mode) next to a neutral fallback.
-- Refer to another rule file by its role ("the language rule files"), since each runtime installs it under another name.
-- Record a task-specific exception in the rule it relaxes.
-- Keep a skill's method self-contained, and leave style to the rule files, naming them by role, so the skill still runs without them.
+- Write what is true in a repository you've never opened, and describe the kind of mistake, not the incident, file or tool that showed it.
+- Name a repository's checks by what they do (its tests, its doc checks, its hooks), since some repositories lack a given tool, and name a check's tool only in a skill made to run it.
+- Mark an example with *e.g.*, keep it free of any repository's or session's details, and make clear that it isn't the full list.
+- Say, next to a feature only some runtimes have (a skill, plan mode), what to do without that feature.
+- Call another rule file by its role ("the language rule files"), since each runtime installs it under another name.
+- Write an exception for one task in the rule it changes.
+- Leave the writing style of a skill to the rule files, named by their role, and make sure the skill still works in a runtime without those files.
 
 ## Rule files
 
-- Copy a sibling's frontmatter keys, since each runtime reads its own, and give the glob keys the same value in each.
-- Omit the glob keys on a rule that must always load, keeping the sibling's always-on keys (*e.g.* `alwaysApply`, `trigger: always_on`).
-- Put behaviour for every task in the always-loaded rule, a convention for one kind of file in a glob-scoped rule, and a procedure for one kind of task in a skill.
-- Check each section of an always-loaded rule: one that applies to every task stays, and one for one kind of task moves to a glob rule or a skill once the user agrees.
+- Copy the frontmatter keys of a sibling, since each runtime reads its own, and give all the glob keys the same value.
+- Leave the glob keys out of a rule that must always load, and keep the sibling's always-on keys (*e.g.* `alwaysApply`, `trigger: always_on`).
+- Put a rule for every task in the file that always loads, a convention for one kind of file in a rule with globs, and a procedure for one kind of task in a skill.
+- Check each section of a file that always loads, and move one about a single kind of task to a rule with globs or a skill, once the user agrees.
 
 ## Skills
 
-- Copy a sibling skill's frontmatter keys.
-- Write a model-invoked skill's `description` as its trigger, front-loaded, with one trigger per kind of request it handles.
-- Write a user-invoked skill's `description` (`disable-model-invocation: true`) as a one-line summary.
-- Keep the body to the steps and what every run needs, each step ending on a done criterion, and move reference that only some runs need to a linked `references/` file.
+- Copy the frontmatter keys of a sibling skill.
+- Write the `description` of a skill the model starts itself as the trigger, with the key words first and one trigger per kind of request it handles.
+- Write the `description` of a skill only the user starts (`disable-model-invocation: true`) as a one-line summary.
+- Keep in the body of a skill only the steps and what every run needs, and end each step by saying when the step is done (*e.g.* "Done when …").
+- Move what only some runs of a skill need to a linked `references/` file.

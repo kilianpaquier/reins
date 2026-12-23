@@ -9,43 +9,42 @@ trigger: glob
 
 # TypeScript / JavaScript
 
-Follow the [**Google** TypeScript Style Guide](https://google.github.io/styleguide/tsguide.html) alongside these rules, which override it on any conflict.
+Follow the [**Google** TypeScript Style Guide](https://google.github.io/styleguide/tsguide.html) alongside these rules, which win in a conflict.
 
 ## Functions and exports
 
-- Export functions as arrows: `export const parse = (...) => { }`.
-- Use named exports only.
-- Name files `kebab-case`, unless the framework's convention says otherwise ([**React**](https://react.dev) and [**Next.js**](https://nextjs.org) components).
+- Use named exports only, and export functions as arrow functions (`export const parse = (...) => { }`).
+- Name files in `kebab-case`, unless the framework has its own convention ([**React**](https://react.dev) and [**Next.js**](https://nextjs.org) components).
 
 ## Types
 
 - Write enum values as SCREAMING_SNAKE_CASE strings.
-- Type an unknown value as `unknown` and narrow it, rather than `any`.
-- Declare an object type with an `interface`, keeping `type` for unions, intersections, tuples and mapped types.
-- Narrow a value with a type guard, and use `as` or a non-null `!` only when the reason is obvious or stated in a comment above it.
-- Mark a class property that's never reassigned after the constructor `readonly`.
+- Give a value of unknown type the `unknown` type and narrow it, instead of using `any`.
+- Declare an object type with an `interface`, and use `type` only for unions, intersections, tuples and mapped types.
+- Narrow a value with a type guard, and use `as` or a non-null `!` only for a reason that is obvious or written in a comment above it.
+- Mark a class property `readonly` if nothing changes it after the constructor.
 
 ## Async
 
-- Await, return or deliberately `void` every promise.
+- Await or return every promise, or mark one you ignore on purpose with `void`.
 
 ## Expressions
 
-- Default a nullish value with `??` or `??=`, keeping `||` for a fallback that must also replace `0`, `""` or `false`.
+- Use `??` or `??=` to replace `null` or `undefined` with a default, and `||` only for a default that must also replace `0`, `""` or `false`.
 
 ## Style
 
 - Write no semicolons ([**ESLint**](https://eslint.org)/[**Prettier**](https://prettier.io) `semi: false`).
-- Brace every `if`, `else`, `for` and `while` body, a single statement included.
-- Write plain control flow, with no labeled statement, labeled `break`/`continue` or goto-style jump.
+- Put braces around every `if`, `else`, `for` and `while` body, even a single statement.
+- Write plain control flow, without labels, labeled `break`/`continue` or any other goto-style jump.
 - Sort imports alphabetically within each group (**ESLint** `sort-imports`).
-- Import a symbol used only as a type with `import type` (**ESLint** `consistent-type-imports`).
+- Import a symbol you use only as a type with `import type` (**ESLint** `consistent-type-imports`).
 
 ## Comments
 
-- Write [**JSDoc**](https://jsdoc.app) on every exported function, opening with a third-person verb phrase ("Returns…", not "Return…").
-- Add a `@param`, `@returns` or `@throws` tag only when it says more than the signature and the name, with no type in braces, since TypeScript carries the types.
-- Separate a tag's name from its description with a hyphen (`@param maxLength - Length past which the name is cut with an ellipsis.`).
+- Write [**JSDoc**](https://jsdoc.app) on every exported function, starting with a verb in the third person ("Returns…", not "Return…").
+- Add a `@param`, `@returns` or `@throws` tag only to say more than the signature and the name, and leave types in braces out of every tag, since TypeScript already has them.
+- Put a hyphen between a **JSDoc** tag's name and its description (`@param maxLength - Length past which the name is cut with an ellipsis.`).
 
 ### Example
 
@@ -64,13 +63,13 @@ export const formatName = (user: User, maxLength: number): string => { ... }
 
 ## Tests
 
-- Match the project's framework ([**Bun**](https://bun.sh) test, [**Jest**](https://jestjs.io), [**Vitest**](https://vitest.dev)).
-- Name test files `*.test.ts`, structured with `describe` and `test`.
-- Mock with `spyOn`, and put the framework's teardown in `afterEach` (*e.g.* `mock.restore()` **Bun**, `jest.restoreAllMocks()` **Jest**, `vi.restoreAllMocks()` **Vitest**).
+- Use the project's test framework ([**Bun**](https://bun.sh) test, [**Jest**](https://jestjs.io), [**Vitest**](https://vitest.dev)).
+- Name test files `*.test.ts`, and write the tests with `describe` and `test`.
+- Mock with `spyOn`, and restore the mocks in `afterEach` the way the framework does (*e.g.* `mock.restore()` **Bun**, `jest.restoreAllMocks()` **Jest**, `vi.restoreAllMocks()` **Vitest**).
 
 ### Example
 
-Synchronous code:
+For synchronous code:
 
 ```typescript
 describe("myFunction", () => {
@@ -89,7 +88,7 @@ describe("myFunction", () => {
 })
 ```
 
-Asynchronous code, awaited in an `async` test:
+For asynchronous code, `await` it in an `async` test:
 
 ```typescript
 describe("myFunction", () => {

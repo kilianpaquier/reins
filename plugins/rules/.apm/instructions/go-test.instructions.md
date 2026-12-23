@@ -9,39 +9,42 @@ trigger: glob
 
 # Go tests
 
-Follow these sources in order. A source that is missing, or too vague to settle the case, is completed by the next one for that point only:
+Follow these sources in order, and use the next one only for a point the one before it leaves out or leaves vague:
 
-1. The `go:go` skill (spf13), invoked, never consulted online
+1. The `go:go` skill (spf13), which you invoke and never read online
 2. [**Google** Go Style Guide](https://google.github.io/styleguide/go/guide)
 3. [**Uber** Go Style Guide](https://github.com/uber-go/guide/blob/master/style.md)
 
-The rules in this file override all of them on any conflict.
+The rules in this file win over all of them in a conflict.
 
 ## Package
 
-- Write tests in the external package `package foo_test`.
-- Use `package foo` where the project's existing tests do, matching the file you extend when a directory has both.
+- Write tests in the external package `package foo_test`, or in `package foo` where the project's existing tests do, and follow the file you extend in a directory that has both.
 
 ## Structure
 
 - Write one `t.Run` subtest per case outside a table, named after the case in short snake_case.
-- Prefix that name with `error_` or `success_` when the tested function returns an error (*e.g.* `error_invalid_json`), and leave it plain otherwise (*e.g.* `empty_remote`).
-- Keep one naming scheme per test function, the one its subtests already share if any.
-- Match the subtest order and layout of a sibling `_test.go` in the package, and with none, put the error subtests first.
-- Name a result after what the tested function returns (*e.g.* `matches` for `Glob`), else `result` or `actual`, and compare it with `expected`.
-- Put one blank line between phases, and split a long `Arrange` into steps under its single marker.
-- Use `t.Cleanup(cleanup)` for teardown and state restore, and `t.TempDir()` for file I/O.
-- From Go 1.24 (`go` directive in `go.mod`), call `t.Context()` on each subtest's own `t`.
-- Prefer literal fixtures (`testdata/` files, inline values) over builder helpers, and write every expected value and assertion inline in its test case.
+- Start a subtest name with `error_` or `success_` for a function that returns an error (*e.g.* `error_invalid_json`), and add no prefix for any other (*e.g.* `empty_remote`).
+- Name all the subtests of a test function the same way, and copy the way its existing subtests are named, if any.
+- Follow the subtest order and layout of a sibling `_test.go` in the package, or put the error subtests first in a package without a sibling.
+- Name a result after what the tested function returns (*e.g.* `matches` for `Glob`), or else `result` or `actual`, and compare it with `expected`.
+- Put one blank line between the phases of a test, and split a long `Arrange` into steps under a single `// Arrange` marker.
+- Give the tested function an `fstest.MapFS` for each `fs.FS` it takes, and keep `t.TempDir()` for functions that need a real directory (*e.g.* to write files).
+- Pass `""` for a directory the function leaves unread.
+- Use `t.Cleanup(cleanup)` to clean up and restore state.
+- Call `t.Context()` on each subtest's own `t`, from Go 1.24 (`go` directive in `go.mod`).
+- Prefer plain fixtures (`testdata/` files, inline values) to helpers that build them.
+- Write a test input of several lines as one string between backticks.
+- Write every expected value and assertion directly in its test case.
 
 ## Assertions
 
-- Match the project's test library, and use the stdlib `testing` when it has none.
-- Use `require.` (or an equivalent fail-fast) for preconditions, and `assert.` for the assertions themselves.
+- Use the project's test library, or the standard `testing` package in a project without a test library.
+- Use `require.` (or another check that stops the test at once) for what the test needs before it can run, and `assert.` for what it tests.
 
 ### Example
 
-Stdlib:
+With the standard library:
 
 ```go
 package files_test
@@ -75,7 +78,7 @@ func TestReadJSON(t *testing.T) {
 }
 ```
 
-[**Testify**](https://github.com/stretchr/testify):
+With [**Testify**](https://github.com/stretchr/testify):
 
 ```go
 package files_test
@@ -109,11 +112,11 @@ func TestReadJSON(t *testing.T) {
 
 ### Tables
 
-- When a test function has error and success rows, nest them in `t.Run("error", ...)` then `t.Run("success", ...)`, unless the file splits them into `TestXxx_Errors` and `TestXxx`.
-- Range over the bare values when each case holds one (*e.g.* a path, a URL).
-- Otherwise, range over a `testcase` slice by `tc`, with one exported field per input named after what it holds, and `Expected` for a success.
-- Name the subtest after the value that tells the rows apart, unchanged, and add a snake_case `Name` field only when none does or one is empty.
-- Keep the field names, casing and case names of a table the file already has.
+- Put error rows in `t.Run("error", ...)`, then success rows in `t.Run("success", ...)`, for a test function with both, unless the file already splits them into `TestXxx_Errors` and `TestXxx`.
+- Loop over the values themselves for table cases with a single value (*e.g.* a path, a URL), and over a `testcase` slice with `tc` for cases with several.
+- Give the `testcase` struct one exported field per input, named after what the field holds, and an `Expected` field for a success.
+- Name a table subtest after the value that is different in each row, unchanged, or after a snake_case `Name` field if no such value exists or one is empty.
+- Keep the field names, casing and case names of an existing table.
 
 ```go
 func TestParseDuration(t *testing.T) {

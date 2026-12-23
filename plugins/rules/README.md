@@ -5,7 +5,7 @@ and as an [**Agent Package Manager**](https://microsoft.github.io/apm/producer/a
 
 ## Instructions
 
-- Global AI agent behavior (precedence, request, investigation, design, dependencies, safety, plans, review, corrections, replies, git, files and environment)
+- Global AI agent behavior (precedence, request, investigation, design, dependencies, safety, plans, delegation, review, corrections, replies, prose, git, files and environment)
 - Code and config (design, safety, testing, comments)
 - Agent docs (AGENTS.md, rule files, skills)
 - Docker

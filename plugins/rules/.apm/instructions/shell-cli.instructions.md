@@ -9,38 +9,38 @@ trigger: glob
 
 # Shell CLI
 
-Follow the [**Google** Shell Style Guide](https://google.github.io/styleguide/shellguide.html) and the shell rule file alongside these rules, which override both on any conflict.
-They cover a **CLI**, a script that parses options, prints usage or dispatches actions to subcommands, wherever it lives.
-Any other script in `bin/` (*e.g.* a wrapper passing its arguments through) follows the shell rule file alone.
+Follow the [**Google** Shell Style Guide](https://google.github.io/styleguide/shellguide.html) and the shell rule file alongside these rules, which win over both in a conflict.
+They cover a **CLI**, meaning any script that parses options, prints usage or runs subcommands, wherever the file is.
+Any other script in `bin/` (*e.g.* a wrapper that passes its arguments on) follows the shell rule file alone.
 
 ## Layout
 
-- Split the CLI into banner-commented sections (see the example): `Logging`, one section per domain, `CLI arguments`, `Main`.
-- Declare each section's globals at its top.
-- Keep cleanup, traps, `required_command` and `main` in `Main`.
-- Write `main` as the steps of a run, one call per step.
-- Write one function per unit (a tool, a platform) with a `case` on the action, called as `<unit> <action> [args]` (*e.g.* `github release <repo> <tag>`), which keeps each unit in one function.
-- Document a unit's action contract once, above the dispatcher or the first unit function, and skip the header on the unit functions it covers.
+- Split the CLI into sections under a comment banner, as the example does: `Logging`, one section per domain, `CLI arguments`, `Main`.
+- Declare the globals of a section at the top of the section.
+- Keep cleanup, traps, `required_command` and `main` in the `Main` section.
+- Write `main` as the steps of a run, with one call per step.
+- Write a single function per unit (a tool, a platform) with a `case` on the action, called as `<unit> <action> [args]` (*e.g.* `github release <repo> <tag>`).
+- Document once what each action of the unit functions takes and returns, above the function that calls the units or above the first unit, and skip the header on each unit.
 
 ## Arguments
 
 - Parse arguments with a `while`/`case` loop, since `getopts` has no `--long-option`.
-- Make `-h` print usage and succeed, and a parse error print usage and return 2.
-- Check an option has a value before `shift 2`, since shifting past the last argument aborts a POSIX sh.
-- Check external commands with `required_command` in `main`, right after argument parsing (see the example).
-- Offer `-n, --dry-run` on a command that changes remote or shared state (*e.g.* a registry, a release, a deployment), running every read step and skipping only the writes.
-- Stop parsing options at `--`, taking the arguments after it as positional ones even when they start with `-`, as the example does for its `file`.
+- Make `-h` print the usage and succeed, and make a parse error print the usage and return 2.
+- Check that an option has a value before `shift 2`, since shifting past the last argument stops a POSIX sh.
+- Check external commands with `required_command` in `main`, right after you parse the arguments (see the example).
+- Offer `-n, --dry-run` on a command that changes remote or shared state (*e.g.* a registry, a release, a deployment), to run every read step and skip only the writes.
+- Stop parsing options at `--`, and take every argument after it as a positional one, even one that starts with `-`, as the example does for its `file`.
 
 ## Usage
 
-- Write the usage for the end user, saying what the command does for them.
-- Order it `Usage:` line, one or two lines on what the command does, `Arguments:`, `Examples:`, `Options:`, `Requirements:`.
-- Keep an option description to one short clause, its default and environment variable included in that clause.
+- Write the usage for the end user, and say what the command does for them.
+- Write the usage in this order: `Usage:` line, one or two lines on what the command does, `Arguments:`, `Examples:`, `Options:`, `Requirements:`.
+- Describe an option in one short clause that includes its default and its environment variable.
 - List each command `main` checks on its own `Requirements:` line, as `- '<command>' command for <purpose>`.
 
 ## Example
 
-A CLI adds the banner sections, `main`, argument parsing and usage text, like this one writing a greeting into a file.
+A CLI has the banner sections, `main`, argument parsing and usage text, like this one, which writes a greeting into a file.
 
 ```sh
 #!/bin/sh

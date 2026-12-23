@@ -9,16 +9,16 @@ trigger: glob
 
 # Dockerfile
 
-Follow these sources in order. A source that is missing, or too vague to settle the case, is completed by the next one for that point only:
+Follow these sources in order, and use the next one only for a point the one before it leaves out or leaves vague:
 
-1. The `docker-skills:docker-build-strategies` skill, invoked, never consulted online
+1. The `docker-skills:docker-build-strategies` skill, which you invoke and never read online
 2. **Docker** [building best practices](https://docs.docker.com/build/building/best-practices/)
 
-The rules in this file override all of them on any conflict.
+The rules in this file win over all of them in a conflict.
 
 ## Stages
 
-- Write a multi-stage build, each stage under a comment banner with a named `AS <stage>`:
+- Write a multi-stage build, with a comment banner above each stage and a name for it (`AS <stage>`):
 
 ```dockerfile
 #############################
@@ -27,24 +27,24 @@ The rules in this file override all of them on any conflict.
 FROM golang:1.23.4 AS build
 ```
 
-- Build on a language-specific image.
-- Run on the smallest viable image, picked in this order:
-  1. `scratch`: static binary needing no shared libs or CA certs.
-  2. `gcr.io/distroless/static-debian12:nonroot`: needs CA certs or minimal libc (*e.g.* a static binary making HTTPS calls).
-  3. `alpine`: fallback when a runtime environment is needed (*e.g.* a JRE for Java).
+- Build on the image of the language.
+- Run on the smallest image that works, the first that fits in this order:
+  1. `scratch`: a static binary that needs no shared libs or CA certs.
+  2. `gcr.io/distroless/static-debian12:nonroot`: a binary that needs CA certs or a minimal libc (*e.g.* a static binary making HTTPS calls).
+  3. `alpine`: a program that needs a runtime environment (*e.g.* a JRE for Java).
 
 ## Instructions
 
 - Set `WORKDIR /app` in every stage.
 - Declare `ARG` before its first use.
-- Write a multi-file `COPY` with one path per line and a `\` continuation.
-- Write `ENTRYPOINT` in JSON array syntax (`ENTRYPOINT [ "/app/binary" ]`), preferred over `CMD` for binaries.
-- Set a non-root `USER` in the run stage, numeric on `scratch` (`USER 65534`), and skip it on `distroless:nonroot`, already non-root.
-- Leave `WORKDIR`, `ENTRYPOINT`, `CMD` and `USER` out of an image meant to be layered onto another (*e.g.* a sandbox kit mixin).
+- Write a multi-file `COPY` with one path per line, each line ending with `\`.
+- Write `ENTRYPOINT` as a JSON array (`ENTRYPOINT [ "/app/binary" ]`), and prefer it to `CMD` for a binary.
+- Set a non-root `USER` in the run stage, as a number on `scratch` (`USER 65534`), and skip it on `distroless:nonroot`, which is already non-root.
+- Leave `WORKDIR`, `ENTRYPOINT`, `CMD` and `USER` out of an image made to be added on top of another (*e.g.* a sandbox kit mixin).
 
 ## Labels
 
-Use the [**OCI**](https://opencontainers.org) image spec labels, `authors` and `vendor` first, then the rest alphabetically:
+Use the [**OCI**](https://opencontainers.org) image spec labels, with `authors` and `vendor` first, then the others alphabetically:
 
 ```dockerfile
 LABEL org.opencontainers.image.authors="name <email>"
@@ -60,7 +60,7 @@ LABEL org.opencontainers.image.url="..."
 
 ## Build args
 
-Declare the standard build args in the build stage, plus `ARG CGO_ENABLED=0` on a Go project:
+Declare these build args in the build stage, and add `ARG CGO_ENABLED=0` in a Go project:
 
 ```dockerfile
 ARG GIT_COMMIT

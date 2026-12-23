@@ -9,20 +9,19 @@ trigger: glob
 
 # Terraform / OpenTofu
 
-Follow the [**Terraform** style guide](https://developer.hashicorp.com/terraform/language/style) alongside these rules, which override it on any conflict.
+Follow the [**Terraform** style guide](https://developer.hashicorp.com/terraform/language/style) alongside these rules, which win in a conflict.
 
 ## Module file layout
 
-- Give a root module `versions.tf`, `providers.tf`, `variables.tf`, `main.tf` and `outputs.tf`.
-- Give a child module the same set minus `providers.tf`, since it inherits provider config from its caller.
-- Declare `required_providers` in a child module's `versions.tf`.
-- Add `data_and_locals.tf` (not `locals.tf`) only when data sources and locals together take more lines than the resources in `main.tf`, and keep them in `main.tf` otherwise.
+- Write a root module in `versions.tf`, `providers.tf`, `variables.tf`, `main.tf` and `outputs.tf`.
+- Write a child module in the same files as a root module, except `providers.tf`, since its caller passes the provider config, and declare `required_providers` in its `versions.tf`.
+- Keep data sources and locals in `main.tf`, and move them to `data_and_locals.tf` (not `locals.tf`) once they take more lines together than the resources.
 - Put import blocks in `imports.tf`.
 
 ## Naming and order
 
-- Label the single resource of a type in a module `"default"`.
-- Put `count` or `for_each` first in every block, then `source` in a module block, then the remaining args alphabetically.
+- Label the only resource of a type in a module `"default"`.
+- Put `count` or `for_each` first in every block, then `source` in a module block, then the other args alphabetically.
 
 ## Providers
 
@@ -33,12 +32,12 @@ Follow the [**Terraform** style guide](https://developer.hashicorp.com/terraform
 
 - Give every `variable` a `type` and a `description`, in the order `type`, `default`, `description`, then the optional `nullable`, `sensitive`, `validation`.
 - Give every `output` a `description`.
-- Mark sensitive inputs `sensitive = true`.
-- Take account IDs, regions, CIDR blocks and domain names from variables.
+- Mark sensitive inputs with `sensitive = true`.
+- Read account IDs, regions, CIDR blocks and domain names from variables.
 
 ## Example
 
-A root module, split across the standard files.
+This root module is split into the files above.
 
 `versions.tf`:
 

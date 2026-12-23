@@ -10,23 +10,23 @@ trigger: glob
 # GitLab CI
 
 Follow the [**GitLab** CI/CD YAML reference](https://docs.gitlab.com/ci/yaml/)
-and the [**GitLab** CI/CD variables](https://docs.gitlab.com/ci/variables/) alongside these rules, which override them on any conflict.
+and the [**GitLab** CI/CD variables](https://docs.gitlab.com/ci/variables/) alongside these rules, which win in a conflict.
 
 ## To Be Continuous
 
-When a job needs a tool or workflow, use a [**To Be Continuous**](https://gitlab.com/to-be-continuous) component:
+Use a [**To Be Continuous**](https://gitlab.com/to-be-continuous) component for a job that needs a tool or workflow:
 
-1. Pick the `{component}` among these:
+1. Pick the `{component}` in this list:
    - Languages and builds: `bash`, `golang`, `gradle`, `maven`, `node`, `python`, `rust`.
    - Clouds and infrastructure: `ansible`, `aws`, `azure`, `docker`, `gcloud`, `helm`, `terraform`.
    - Workflows: `pre-commit`, `renovate`, `semantic-release`, `sonar`.
-2. Take its `{template}`, the component name except `semrel` for `semantic-release`.
-3. Read its `inputs` in `https://gitlab.com/to-be-continuous/{component}/-/raw/main/templates/gitlab-ci-{template}.yml`.
-4. Include it as `$CI_SERVER_FQDN/to-be-continuous/{component}/gitlab-ci-{template}@<tag>`.
+2. Take the `{template}` of the component, which is the component name, or `semrel` for `semantic-release`.
+3. Read the `inputs` of the component in `https://gitlab.com/to-be-continuous/{component}/-/raw/main/templates/gitlab-ci-{template}.yml`.
+4. Include the component as `$CI_SERVER_FQDN/to-be-continuous/{component}/gitlab-ci-{template}@<tag>`.
 
 ## Includes
 
-- Include external templates with `include: - component:`, over `project:`, `remote:` and `template:`, passing params through `inputs:` and pinning the ref to a tag:
+- Include an external template with `include: - component:` instead of `project:`, `remote:` or `template:`, with its parameters in `inputs:` and its ref pinned to a tag:
 
 ```yaml
 - component: gitlab.com/org/template/job@1.5.0
@@ -38,7 +38,7 @@ When a job needs a tool or workflow, use a [**To Be Continuous**](https://gitlab
 
 ## Jobs
 
-Order the keys like this, omitting the ones you don't need, then any other key alphabetically:
+Write the keys you need in this order, then any other key alphabetically:
 
 1. `extends`
 2. `stage`
@@ -56,17 +56,17 @@ Order the keys like this, omitting the ones you don't need, then any other key a
 14. `allow_failure`
 15. `interruptible`
 
-- Name jobs `kebab-case`, with `:` as the namespace separator (*e.g.* `semantic-release:dry-run`).
-- Set `interruptible: true` globally through `default:`, and `interruptible: false` on release jobs.
-- Name variables `SCREAMING_SNAKE_CASE`, and keep secrets in masked or protected CI/CD variables.
+- Name jobs in `kebab-case`, with `:` between a job's group and its name (*e.g.* `semantic-release:dry-run`).
+- Set `interruptible: true` for all jobs through `default:`, and `interruptible: false` on release jobs.
+- Name variables in `SCREAMING_SNAKE_CASE`, and keep secrets in masked or protected CI/CD variables.
 
 ## Rules
 
-- Write `rules:` with `if`/`when` pairs, over `only:`/`except:`.
-- Block a case with an explicit `when: never`.
-- End with `when: on_success` only when the job should run in every remaining context, and with `when: never` for an opt-in job (deploy, release), so it stays off in unmatched pipelines.
+- Write `rules:` with `if`/`when` pairs, instead of `only:`/`except:`.
+- Block a job in one case with an explicit `when: never`.
+- End the `rules:` with `when: on_success` for a job that should run in every case you don't block, or with `when: never` for one that runs only in the cases you list (deploy, release).
 
-Always-on job, blocked on merge requests:
+This job always runs, except on merge requests:
 
 ```yaml
 rules:
@@ -75,7 +75,7 @@ rules:
   - when: on_success
 ```
 
-Opt-in job, running only on the default branch:
+This job runs only on the default branch:
 
 ```yaml
 rules:

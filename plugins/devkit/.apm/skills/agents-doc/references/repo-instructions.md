@@ -4,25 +4,24 @@ These rules apply to AGENTS.md, CLAUDE.md, GEMINI.md, copilot-instructions.md an
 
 ## Placement
 
-- The root file holds what applies to every change.
-- A nested instruction file holds a rule about one subtree, in the lowest directory shared by every file it applies to, when the runtimes in use load nested files.
-- A doc of its own holds a long procedure or a format spec, linked from the root file with a pointer saying when to read it ("Read it before ...").
-- Ask before creating a nested instruction file, a doc, a rule file or a skill, since it changes what every session loads.
-- A recurring task the user triggers belongs in a skill rather than in a doc.
+- Put what applies to every change in the root file.
+- Put a rule about one part of the tree in a nested file, in the lowest directory that contains every file it applies to, but only for runtimes that load nested files.
+- Put a long procedure or a format spec in a doc of its own, linked from the root file with a line that says when to read it ("Read it before ...").
+- Ask before you create a nested instruction file, a doc, a rule file or a skill, since each of them changes what every session loads.
+- Put a task the user starts again and again in a skill rather than in a doc.
 
 ## Size
 
 Check each section of the root file instead of counting lines.
 
-- A section that applies to every task stays, however long it is.
-- A section that applies to one kind of task (*e.g.* releases, migrations, one subtree) moves to its narrower home.
-- Propose the move in the report, and apply it only once the user agrees.
+- Keep in the root file a section that applies to every task, even a long one.
+- Propose in the report to move a section about one kind of task (*e.g.* releases, migrations, one part of the tree) to a more specific file, and move it only once the user agrees.
 
 ## AGENTS.md and CLAUDE.md
 
-When the repository has both with overlapping content:
+Follow these steps for a repository that has both, with repeated content:
 
-- Move the content into AGENTS.md.
-- Delete CLAUDE.md once the user agrees, since [**Claude Code**](https://code.claude.com) reads AGENTS.md natively.
-- When the user declines the deletion, keep CLAUDE.md as it is and say that **Claude Code** may not read the moved content.
-- Never replace it with an `@AGENTS.md` import or a symlink.
+- Move the content of CLAUDE.md into AGENTS.md.
+- Delete CLAUDE.md once the user agrees, since [**Claude Code**](https://code.claude.com) reads AGENTS.md itself.
+- Keep CLAUDE.md for a user who refuses the deletion, and tell them that **Claude Code** may not read the moved content.
+- Never replace CLAUDE.md with an `@AGENTS.md` import or a symlink.

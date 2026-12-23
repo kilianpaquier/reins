@@ -1,30 +1,29 @@
 # README, CONTRIBUTING and docs pages
 
 Badges, the title and a generated table of contents are layout, so leave them alone and work on the content.
-Keep a hand-written table of contents in step with the sections.
+Keep a table of contents written by hand in step with the sections.
 
 ## Reader path
 
 The repository decides the structure.
 
-- Keep the existing structure as long as a reader can follow it in this order.
-- The order is what the project is and whether they need it, how to start, how to use it for their tasks, then the reference.
-- Propose a restructure of the part that breaks that path and ask before doing it.
-- Ask before renaming a section, since other docs and sites may link to its anchor.
+- Lead the reader from what the project is and whether they need it, to how to start, how to use it for their tasks, then the reference.
+- Keep an existing structure that already leads the reader from the intro to the reference.
+- Propose a new structure for a part that breaks the reader path, and ask before you change that part.
+- Put the default way and the common tasks before the configuration and the rare cases.
+- Ask before you rename a section, since other docs and sites may link to it.
 
-For the content you write, these hold.
+Follow these rules for the content you write.
 
-- The intro says in one to three sentences what the project is and why the reader would use it, before anything else in the content.
-- Getting started ends on something the reader can see working.
-- Getting started uses numbered steps when they must run in order.
-- Name a new section after what the reader wants to do or know, such as "Running behind a reverse proxy" or "Rotating credentials".
-- Prefer that over a generic name such as "Usage" or "Advanced".
-- Document a limitation only when the code or an issue shows it, and add no section for it otherwise.
+- Start the content with an intro of one to three sentences that says what the project is and why the reader would use it.
+- End the getting started section on something the reader can see working, and number its steps if they must run in order.
+- Name a new section after what the reader wants to do or know (*e.g.* "Rotating credentials"), rather than with a general name such as "Usage" or "Advanced".
+- Write about a limitation only if the code or an issue shows it, and leave out a section for a limitation nothing shows.
 - Order the columns of a new options table name, required, default, description, and keep the order of an existing one.
 
 ## Kinds of content
 
-A README may hold every kind of content, but each section stays one kind.
+A README may hold every kind of content, but each section holds only one.
 
 | Kind        | Serves                | Holds                                        |
 | ----------- | --------------------- | -------------------------------------------- |
@@ -33,33 +32,31 @@ A README may hold every kind of content, but each section stays one kind.
 | Reference   | someone looking it up | complete, dry facts, often a table           |
 | Explanation | someone asking why    | the reasoning, the tradeoffs, the background |
 
-A how-to that grows a parameter table, or setup steps that turn into design rationale, is drift.
+A how-to that grows a parameter table, or setup steps that start to explain the design, mix two kinds.
 
-- Propose moving the foreign part to a section of its kind with a one-sentence link left behind, and ask before doing it.
-- Keep the why as one sentence next to the rule instead, only when that sentence is all the foreign part adds.
-- When a README grows into several long guides, propose splitting them into the docs site or separate files linked from the README.
-- Ask before doing that split.
+- Propose moving a part that doesn't fit its section to a section of its kind, with a one-sentence link in its place, and ask before you move the part.
+- Keep a single sentence that says why next to the rule it explains.
+- Propose splitting a README that grows into several long guides, into the docs site or into separate files linked from the README, and ask before you split it.
 
 ## Sets of items
 
-A set is a group of parallel items such as skills, commands or options.
+A set is a group of similar items such as skills, commands or options.
 
-- Give each item its own heading when it needs a paragraph, so the reader can scan, link and jump to it.
-- Give each item a one-sentence bullet that names it inside the sentence ("The `--verbose` flag prints every request"), when it needs only one sentence.
-- Name the heading after the item.
-- Cover the same points under every item (what it does, when you reach for it, how you start it), in wording that varies from one item to the next.
-- Treat every item of the set the same way, in the form that the longest item needs.
+- Give an item of a set that needs a paragraph a heading of its own, named after the item, so that the reader can find it, link to it and jump to it.
+- Write an item of a set that needs one sentence as a bullet that names the item inside the sentence ("The `--verbose` flag prints every request").
+- Cover the same points for every item of a set (what it does, when you use it, how you start it), and vary the wording from one item to the next.
+- Give every item of the set the same form, the one the longest item needs.
 
 ## CONTRIBUTING
 
-It serves contributors, so it holds what a first change needs and nothing a user needs.
+It is for contributors, so write only what a first change needs, and leave out what a user needs.
 
-- How to set up the project.
-- How to run the checks and regenerate files.
-- How changes get versioned and released.
-- Where each kind of file goes.
+- Say how to set up the project.
+- Say how to run the checks and regenerate files.
+- Say how a change gets its version and its release.
+- Say where each kind of file goes.
 
 ## Docs site pages
 
-- Follow the frontmatter and the shortcodes of the sibling pages.
-- Translate rather than paraphrase when updating the other languages of a page.
+- Use the frontmatter and the shortcodes of the sibling pages.
+- Translate the text, instead of paraphrasing it, to update the other languages of a page.

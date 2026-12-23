@@ -2,16 +2,16 @@
 
 These rules apply to every human doc.
 
-- The project's own writing rules (instruction files, style guide) win where they differ.
-- The language conventions of [code-docs.md](code-docs.md) win for doc comments.
+- Follow first the project's own writing rules (instruction files, style guide) and, for doc comments, the language conventions of [code-docs.md](code-docs.md).
 
 ## Sentences
 
-- Keep the author's phrasing when it is correct and clear, and replace only what the prose rules list, when they're loaded.
-- State a caveat where it applies, or in the doc's caveat section when it applies to the whole tool.
-- Link external concepts to their upstream docs instead of explaining them.
+- Write with simple, common words that are easy to read and understand, in doc comments too.
+- Keep the author's words that are correct and clear, and replace only what the prose rules list, where they're loaded.
+- Write a caveat where it applies, or in the doc's caveat section for one about the whole tool.
+- Link to the official docs of an outside idea instead of explaining it.
 
-Shortening a span cuts words, never points.
+Shorten a span by cutting words and keeping every point.
 For example, this one holds five points (hourly, on a command, in the background, used by the next run, no wait) in 39 words:
 
 ```md
@@ -27,24 +27,25 @@ Once an hour, any command you run downloads the latest release in the background
 
 ## Level of detail
 
-A doc for people covers the outcome the reader sees and the steps they take, never how the tool works inside.
+A doc for people says what the reader sees and the steps they take, and leaves out how the tool works inside.
 
-- Name a thing and describe an outcome as the reader sees them ("uploads are retried"), never by the mechanism ("a backoff loop wraps the transport").
+- Name a thing or a result as the reader sees it ("uploads are retried") rather than by how it works ("a backoff loop wraps the transport").
 - Leave out internals the reader never touches (libraries, protocols, sockets, config keys, internal paths, flags).
-- Keep them when the reader must act or choose because of them, or when the doc's job is to explain them.
-- Drop a detail the reader would act the same without, and one the heading, another page or the tool's own docs already give.
-- Keep a section you write no longer than its sibling sections, and propose moving the cases beyond the reader's job to a reference section or page.
-- Keep a caveat that ordinary use runs into, and leave out a rare edge case.
-- Ask before leaving out an edge case that weakens a guarantee the doc makes.
-- Say in the caveat's sentence what the reader can do about it, when they can do something.
+- Keep the internals the reader must act on or choose from, and the internals the doc's job is to explain.
+- Drop a detail that changes nothing for the reader, or that the heading, another page or the tool's own docs already give.
+- Give a new feature one sentence and one example, and keep its section no longer than its siblings.
+- Propose moving cases beyond the reader's job to a reference section or page.
+- Keep a caveat that readers meet in ordinary use, leave out a rare edge case, and ask first about one that weakens a guarantee the doc makes.
+- Say in the sentence of a caveat what the reader can do about it, if anything.
 
 ## Examples, lists and tables
 
-- Introduce an example, a list or a table with a sentence only when it adds something the heading and the content don't, never one that restates them.
-- Never nest a list in a list, and turn the inner items into the sentences of a paragraph.
+- Introduce an example, a list or a table only with a sentence that adds something to the heading and the content.
+- Keep a list to a single level, and write inner items as the sentences of a paragraph.
 - Use a callout (note, warning) only for a caveat that blocks the reader, in the syntax of the sibling docs.
-- Keep each example runnable and minimal.
-- Show the call right after the sentence that states it, and explain only what the code doesn't show.
-- Use real names from the code for branches, flags and paths, and placeholders the reader can spot for versions, hosts and secrets (`X.Y.Z`, `registry.example.com`).
+- Keep each example short, and make sure it runs.
+- Show a configuration example with its parent keys, so that the reader can paste the example as it is.
+- Show a call right after the sentence that talks about it, and explain only what the code leaves out.
+- Use real names from the code for branches, flags and paths, and obvious placeholders for versions, hosts and secrets (`X.Y.Z`, `registry.example.com`).
 
-For example, an introducing sentence that earns its place reads "This config keeps nightly backups for 30 days:" or "Here the service waits for its database, then starts:".
+These two introducing sentences add something: "This config keeps nightly backups for 30 days:" and "Here the service waits for its database, then starts:".

@@ -1,43 +1,46 @@
 # reins
 
-Defaults for AI agents, each piece reusable on its own, such as the `reins` plugin marketplace under `plugins/`.
+Defaults for AI agents, each usable on its own, such as the `reins` plugin marketplace under `plugins/`.
 
 ## Changing a plugin
 
-- Read [CONTRIBUTING.md](CONTRIBUTING.md) before adding a plugin or moving a file inside one, since it holds the plugin layout and the per-runtime compatibility table.
-- Read the plugin's README compatibility table before changing a manifest or a frontmatter key, since it says which manifest and format each runtime reads.
-- A plugin keeps one source under `plugins/<plugin>/.apm/`, and a **mirror** per runtime format that changes with it.
+- Read [CONTRIBUTING.md](CONTRIBUTING.md) before you add a plugin or move a file inside one, for the plugin layout and the compatibility table of each runtime.
+- Read the compatibility table in the plugin's README before you change a manifest or a frontmatter key, since it says what each runtime reads.
+- Edit a plugin's source under `plugins/<plugin>/.apm/`, then make the same change in its **mirrors**, the copies in each runtime's own format.
 - The root `skills` and `agents` entries and `com.github.copilot/agents/` are symlinks to `.apm/`.
-- An agent with its own frontmatter (*e.g.* `model`) gets a copy in `com.github.copilot/agents/` for **Copilot** and `.cursor-plugin/agents/` for **Cursor**.
+- Copy an agent that needs its own frontmatter (*e.g.* `model`) to `com.github.copilot/agents/` for **Copilot** and `.cursor-plugin/agents/` for **Cursor**.
 - A hook has four mirrors: `.apm/hooks/hooks.json`, `hooks/claude.json`, `hooks/cursor.json` and `com.github.copilot/hooks/hooks.json`.
-- **Copilot**'s `hooks.json` keeps its own event format with Claude-style matchers, and **VS Code**'s **Copilot** agent host fires hooks only through `.plugin/plugin.json`.
+- The `hooks.json` of **Copilot** keeps its own event format, with matchers written like those of **Claude Code**.
+- The **Copilot** agent host of **VS Code** runs hooks only through `.plugin/plugin.json`.
 - The `version` of `hooks/cursor.json` and `com.github.copilot/hooks/hooks.json` is the hook schema version, `1`.
-- A hook executable is a `.js` file in `plugins/<plugin>/scripts/`, tested in `plugins/<plugin>/tests/*.test.js` with `node --test`.
+- Write a hook executable as a `.js` file in `plugins/<plugin>/scripts/`, with its tests in `plugins/<plugin>/tests/*.test.js`, run by `node --test`.
 - An MCP server has two mirrors, `mcp.json` and `mcp_config.json`.
-- Bump each plugin whose behaviour the branch changes, docs and formatting aside, by running `scripts/sh/bump.sh` once per branch, after the plugin edits and before any commit.
-- A new plugin starts at `0.1.0` and keeps it on the branch that creates it, as does a plugin the branch already bumped, and plan-only work keeps its version.
-- Since `scripts/sh/bump.sh` bumps every plugin with uncommitted changes, set a new or already bumped plugin back to its version after it runs, then run `apm pack` again.
+- Bump each plugin whose behaviour the branch changes, docs and formatting aside, with `scripts/sh/bump.sh`, once per branch, after the plugin edits and before any commit.
+- Start a new plugin at `0.1.0`, and keep that version on the branch that creates it.
+- Keep the version of a plugin the branch already bumped, and keep every version while you only write a plan.
+- Set a new or already bumped plugin back to the version it had before `scripts/sh/bump.sh`, which bumps every plugin with uncommitted changes, then run `apm pack` again.
 
-Done when every mirror carries the change and every manifest of a bumped plugin carries the bumped version.
+Done when every mirror has the change and every manifest of a bumped plugin has the new version.
 
 ## Rule files
 
-- Edit `plugins/rules/.apm/instructions/<name>.instructions.md`, the one source.
-- Its `plugins/rules/rules/<name>.md` ([**Antigravity**](https://antigravity.google), [**Devin**](https://devin.ai)) and `<name>.mdc` ([**Cursor**](https://cursor.com)) are relative symlinks to it.
-- A new rule file gets both symlinks and a line in the "Instructions" list of `plugins/rules/README.md`.
-- Place behaviour for every task in `global`, a rule for every code or config file in `code`, a rule for agent docs in `agent-docs`, and a file-type rule in its own file.
-- Open a language file with its sources, and say that its rules override them.
-- List the sources in order when a skill covers the language, the skill first (invoked and never read online), then the official guides.
-- Otherwise, write one "Follow … alongside these rules" line.
-- Each runtime reads its own frontmatter keys, so a glob-scoped rule file carries all six: `alwaysApply`, `applyTo`, `description`, `globs`, `paths`, `trigger`.
-- The glob keys of a glob-scoped file **mirror** each other, with the same patterns in `applyTo` (a comma string), `globs` and `paths` (arrays).
-- A glob-scoped file sets `alwaysApply: false` and `trigger: glob`.
-- The `global` file carries `alwaysApply: true` and `trigger: always_on` and no glob key, since their absence is what loads it at launch.
-- Keep `trigger` on every file, since **Antigravity** silently drops a rule whose `trigger` is missing or unknown.
+- Edit only `plugins/rules/.apm/instructions/<name>.instructions.md`, the source of the rule.
+- Link `plugins/rules/rules/<name>.md` to the source of the rule with a relative symlink, for [**Antigravity**](https://antigravity.google) and [**Devin**](https://devin.ai).
+- Link `plugins/rules/rules/<name>.mdc` to the source of the rule with a relative symlink, for [**Cursor**](https://cursor.com).
+- Give a new rule file its `.md` and `.mdc` symlinks and a line in the "Instructions" list of `plugins/rules/README.md`.
+- Put a rule for every task in `global`, for every code or config file in `code`, for agent docs in `agent-docs`, and for one file type in a file of its own.
+- Start a language file with its sources, and say that its own rules win over them.
+- List the sources in order for a language that has a skill, first the skill (invoked, never read online), then the official guides.
+- Write one "Follow … alongside these rules" line for a language without a skill.
+- Give a rule file with globs all six frontmatter keys, since each runtime reads its own: `alwaysApply`, `applyTo`, `description`, `globs`, `paths`, `trigger`.
+- Write the same patterns in the three glob keys of a rule file, `applyTo` (a comma string), `globs` and `paths` (arrays).
+- Set `alwaysApply: false` and `trigger: glob` in a rule file with globs.
+- Set `alwaysApply: true` and `trigger: always_on` in the `global` file, with no glob key, since a glob key would stop the file from loading at launch.
+- Keep `trigger` in every rule file, since **Antigravity** silently ignores a rule whose `trigger` is missing or unknown.
 
-Done when the file carries the keys of its kind, both symlinks and its README line.
+Done when the file has the keys of its kind, both symlinks and its README line.
 
 ## Generated files
 
-- Running `apm pack` writes the `marketplace.json` of `.claude-plugin/`, `.agents/plugins/` and `.github/plugin/` from the root `apm.yml`, which is the file to edit.
+- Edit the root `apm.yml` and run `apm pack`, which writes the `marketplace.json` of `.claude-plugin/`, `.agents/plugins/` and `.github/plugin/`.
 - The [**kickr**](https://gitlab.com/kickr-dev/kickr) generator owns the files marked `Code generated by kickr` and every `BEGIN_KICKR_*` block.

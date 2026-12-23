@@ -48,8 +48,8 @@ apm install kilianpaquier/reins/plugins/<plugin_path> -g
 **Local clone**:
 ```sh
 git clone https://gitlab.com/kilianpaquier/reins
-my-agent --plugin-dir ai-integration/plugins/<plugin_path> # load a plugin for a given session
-apm install "$(pwd)/ai-integration/plugins/<plugin_path>" -g # install a plugin on a machine based on local changes
+my-agent --plugin-dir reins/plugins/<plugin_path> # load a plugin for a given session
+apm install "$(pwd)/reins/plugins/<plugin_path>" -g # install a plugin on a machine based on local changes
 ```
 
 **Skills CLI**:

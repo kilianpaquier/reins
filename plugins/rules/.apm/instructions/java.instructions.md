@@ -9,18 +9,18 @@ trigger: glob
 
 # Java
 
-Follow the [**Google** Java Style Guide](https://google.github.io/styleguide/javaguide.html) alongside these rules, which override it on any conflict.
+Follow the [**Google** Java Style Guide](https://google.github.io/styleguide/javaguide.html) alongside these rules, which win in a conflict.
 
 ## Formatting
 
-- Indent each block by 4 spaces in place of the guide's 2, and each continuation line by 4 as the guide does, unless the project's formatter config sets other widths.
-- Put each annotation of a class, method or field on its own line above the declaration (*e.g.* `@Mock` above `private ConfigStore store;`), keeping parameter annotations inline.
+- Indent a block by 4 spaces (not the guide's 2) and a continuation line by 4 (as in the guide), unless the project's formatter config sets other widths.
+- Put each annotation of a class, method or field on its own line above it (*e.g.* `@Mock` above `private ConfigStore store;`), and keep a parameter's annotation inline.
 
 ## Comments
 
-- Write Javadoc on every public or protected class, member and record component, skipping only a getter with nothing more to say and an `@Override` method.
-- Open it with a summary fragment, a third-person verb phrase for a method ("Returns the customer ID."), capitalized and ending with a period.
-- Add a `@param`, `@return` or `@throws` tag only when it says more than the signature and the name, and never with an empty description.
+- Write Javadoc on every public or protected class, member and record component, except an `@Override` method and a getter whose name says it all.
+- Start a Javadoc comment with a short summary, capitalized and ending with a period, and start a method's summary with a third-person verb ("Returns the customer ID.").
+- Add a `@param`, `@return` or `@throws` tag only to say more than the signature and the name, and always give it a description.
 
 ### Example
 

@@ -9,42 +9,42 @@ user-invocable: true
 
 # Remote cleanup
 
-Delete remote refs through the **guards** that protect them, lifting each only with the user's approval and restoring it after.
+Delete branches, tags and releases on a remote, and turn off each **guard** that protects them only with the user's approval, then turn it back on.
 
 - A **change request** is a merge request on **GitLab** and a pull request on **GitHub**.
-- Read the forge from `git remote get-url origin` and use its section, [**GitLab**](#gitlab) or [**GitHub**](#github), or ask when the host is unknown.
-- Keep the default branch and each branch with an open change request out of the targets.
+- Find the forge with `git remote get-url origin` and use its section, [**GitLab**](#gitlab) or [**GitHub**](#github), or ask the user about an unknown host.
+- Never delete the default branch or a branch with an open change request.
 
 ## 1. Inventory
 
-- List the targets: the refs the user names with the release of each named tag, else the remote branches merged into the default branch.
-- Read the merged branches with `git branch -r --merged origin/<default>` after `git fetch --prune`, leaving out `origin/HEAD`.
-- List every guard on them as the forge section states, [**GitLab**](#gitlab) or [**GitHub**](#github), and record each guard's current value for the restore.
+- List the **targets**, which are the refs the user names, with the release of each named tag.
+- Take as targets the remote branches already merged into the default branch, for a request that names no ref.
+- Find the merged remote branches with `git branch -r --merged origin/<default>` after `git fetch --prune`, and leave out `origin/HEAD`.
+- List every guard on the targets as the forge section says, [**GitLab**](#gitlab) or [**GitHub**](#github), and write down its current value, so that you can restore it.
 
 Done when each target and each guard is listed with its current value.
 
 ## 2. Plan
 
-- Order the plan: lift each guard, delete, restore each guard, verify.
-- Present the targets and the plan, and wait for the user's approval of the targets and of each lift, since a guard is the user's to lift.
-- Ask once how the deletes run, by `git push --delete` or by the forge API, since a hook in the user's setup may deny one of them.
+- Plan in this order: turn off each guard, delete, restore each guard, verify.
+- Show the targets and the plan, and wait until the user approves the targets and each guard to turn off, since only the user can decide to turn off a guard.
+- Ask once whether to delete with `git push --delete` or with the forge API, since a hook in the user's setup may block one of them.
 
-Done when the user approved the targets and each lift, and chose the delete route.
+Done when the user approved the targets and each guard to turn off, and chose how to delete.
 
 ## 3. Delete
 
-- Lift one guard per call, through the forge API, after its approval.
-- Delete the releases, then the targets, as their own call: one `git push origin --delete <refs>` on the push route, one API call per ref on the API route.
-- Restore each guard right after the deletes, whether they succeeded or not.
-- Report a refused delete with its command and the refusal's message.
+- Turn off one guard per call, through the forge API, once the user approved turning off that guard.
+- Delete the releases first, then all the targets in one `git push origin --delete <refs>` or one API call per ref, always in calls that only delete.
+- Restore each guard right after the deletes, even after a failed one, and report the command and the message of a refused delete.
 
 Done when every target is deleted or its refusal reported, and every guard is restored.
 
 ## 4. Verify
 
-- Read the targets and the guards back, and compare each guard with its recorded value.
+- Read the targets and the guards again, and compare each guard with the value you wrote down.
 
-Done when every target is gone or its refusal is reported, and every guard carries its recorded value.
+Done when every target is gone or its refusal is reported, and every guard has the value it had before.
 
 ## Forges
 
@@ -52,17 +52,18 @@ Done when every target is gone or its refusal is reported, and every guard carri
 
 - Guards, read with `glab api projects/:id/<guard>`: `protected_tags`, `protected_branches`, `remote_mirrors` (key `enabled`) and `push_rule` (key `deny_delete_tag`).
 - The push rule exists on Premium and Ultimate only.
-- Lift a protected tag with `glab api -X DELETE projects/:id/protected_tags/<name>`.
-- Restore it with `glab api -X POST projects/:id/protected_tags -F name=<name>` and every field recorded for it (*e.g.* `create_access_level`).
-- A protected branch works the same through `protected_branches`, with its recorded `push_access_level` and `merge_access_level`.
-- Lift and restore the push rule with `glab api -X PUT projects/:id/push_rule -F deny_delete_tag=false`, then the recorded value.
-- A mirror works the same with `glab api -X PUT projects/:id/remote_mirrors/<mirror id> -F enabled=false`, then the recorded value.
-- Delete by API with `glab api -X DELETE projects/:id/repository/branches/<branch>` or `glab api -X DELETE projects/:id/repository/tags/<tag>`, names URL-encoded.
+- Turn off a protected tag with `glab api -X DELETE projects/:id/protected_tags/<name>`.
+- Restore a protected tag with `glab api -X POST projects/:id/protected_tags -F name=<name>` and every field you wrote down for the tag (*e.g.* `create_access_level`).
+- Turn off a protected branch with `glab api -X DELETE projects/:id/protected_branches/<name>`.
+- Restore a protected branch with `glab api -X POST projects/:id/protected_branches -F name=<name>` and every field you wrote down for the branch (*e.g.* `push_access_level`).
+- Turn off the push rule with `glab api -X PUT projects/:id/push_rule -F deny_delete_tag=false`, and restore it with the value it had.
+- Turn off a mirror with `glab api -X PUT projects/:id/remote_mirrors/<mirror id> -F enabled=false`, and restore it with the value it had.
+- Delete by API with `glab api -X DELETE projects/:id/repository/branches/<branch>` or `glab api -X DELETE projects/:id/repository/tags/<tag>`, with URL-encoded names.
 - Delete a release with `glab release delete <tag>`.
 
 ### GitHub
 
 - Guards: the rulesets of target `tag` and `branch` with a `deletion` rule, from `gh api repos/{owner}/{repo}/rulesets`.
-- Lift and restore a ruleset with `gh api -X PUT repos/{owner}/{repo}/rulesets/<id> -f enforcement=disabled`, then the recorded value (`active` or `evaluate`).
+- Turn off a ruleset with `gh api -X PUT repos/{owner}/{repo}/rulesets/<id> -f enforcement=disabled`, and restore it with the value it had (`active` or `evaluate`).
 - Delete by API with `gh api -X DELETE repos/{owner}/{repo}/git/refs/tags/<tag>` or `gh api -X DELETE repos/{owner}/{repo}/git/refs/heads/<branch>`.
 - Delete a release with `gh release delete <tag> -y`.
