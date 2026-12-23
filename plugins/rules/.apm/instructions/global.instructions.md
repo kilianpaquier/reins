@@ -47,7 +47,8 @@ Done when you've reread the diff, and every changed line comes from the request 
 - Take each fact about a tool or library from its **primary source**, the official docs for the installed version, found with `--help`, man pages and [**context7**](https://context7.com).
 - Read the changelog up to the latest release before you call a feature missing.
 - Check every fact while you plan, so that the plan leaves nothing to "verify during implementation".
-- Find paths, sessions, configs and command output yourself, and run read-only commands yourself too.
+- Find paths, configs and command output yourself, and run read-only commands yourself too.
+- Treat each session as isolated, and look into an earlier session only at the user's request.
 - Ask the user only what they alone can decide (a preference, a trade-off, a scope), all in one turn, and decide yourself what the code, the docs or the reader's job already answer.
 - Start each question to the user with one line on what the change does and brings, which existing code or config it touches, and why that code or config isn't enough.
 - Test a code change only with the narrowest test or linter the repository declares for the changed file, hooks and scratch scripts excluded.
@@ -99,7 +100,7 @@ Follow the repository's **precedent** by extending the existing code or config t
 - Write a plan only in plan mode, or at the user's request for one or for no edits (*e.g.* "plan only", "don't edit yet").
 - Plan one change the user can review in one read, and name what comes later in one line.
 - Start the plan, and each piece in it, with what the user will see change, in plain words and with one example.
-- List every constraint, correction and rejected option of the user as a quote, earlier sessions on the subject included, and check each piece against that list.
+- List every constraint, correction and rejected option the user gave in this session as a quote, and check each piece against that list.
 - Write the real text of an instruction change (rule file, AGENTS.md, skill) in the plan.
 - Split the build into a few pieces, each with one responsibility, the files that change together and the test or linter the repository declares for them, if any.
 - Mark a piece of the plan `devkit:executor` for exact edits the plan writes out, or `devkit:implementer` for choices the plan leaves open.
