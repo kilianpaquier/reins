@@ -89,4 +89,4 @@ Done when every listed change request is merged or reported, and the branches le
 - Stack limits: the stack needs every branch in this repository.
 - Queue and plain order: merge each change request with `gh pr merge <n> -d`, in order, and wait for each merge before the next.
 - Merge method: let the merge queue of the base branch choose the method, or ask the user once, without a queue, for the flag `gh pr merge` needs (`--merge`, `--squash` or `--rebase`).
-- Branch removal: the docs of `gh stack merge` mention no branch removal, so step 5 lists the branches left by a stack.
+- Branch removal: step 5 lists the branches left by a stack, since `gh stack merge` doesn't say it removes them.

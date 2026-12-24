@@ -13,16 +13,22 @@ These rules apply to code and config files in any language, and a language rule 
 
 ## Design
 
-- Choose correct and clear code over fast code, unless the request asks for speed.
+- Write correct code that is simple and easy to read, keep the speed of the code you change, and put speed first only where the request asks for it.
+- Keep a value in one variable from where it's made to where it's used (*e.g.* write `files[index]` rather than `file := files[index]`).
+- Build an object in one place and set each field once, with its final value, instead of changing or restoring a field later.
+- Loop over the items themselves, unless an index is faster, and handle a special item outside the loop.
 - Name every variable and parameter with a full word, loop indexes aside (*e.g.* `queue` rather than `q`).
 - Add code to an existing file, and create a file only for a part of the program with a job of its own.
-- Extract a function only once a second place calls it, and an interface only once a second implementation exists.
+- Keep the call tree small: write code in the function that uses it, and add a function only for a second caller or to stay under the linter's limits (80 lines without a linter).
+- Simplify a function that is over the linter's limits before you split it (*e.g.* return early, flatten nested `if`s, merge repeated branches).
+- Split a function by moving out a whole step that the public function calls itself, and keep at most 3 levels of private functions behind a public one.
+- Add an interface only once a second implementation exists.
 - Handle every error a function can return, and trust what its types and callers already guarantee.
 - Pass the error of a background task on to the code that shows errors to the end user.
 - Make one bulk request instead of one request per item.
 - Use a library or the standard library instead of running a command, outside a shell script, and ask before you add such a command.
 - Check a value's type with the language's own means (*e.g.* a type switch in Go, `instanceof` in Java), and avoid writing reflection, except for what types and generics can't do.
-- Order struct fields, interface methods, object keys and HCL blocks alphabetically, unless a language rule file sets another order or the file already has one.
+- Order struct fields, interface methods, object keys and HCL blocks alphabetically, unless a language rule file, the request or the file already sets another order.
 - Start a runtime message lowercase, without an ending period, unless it starts with a proper name or an acronym, even for a message the end user reads.
 - Count as a runtime message an error value, a log line, a logging helper's message and any status or failure line a program prints (*e.g.* `echo "..." >&2`).
 - Capitalize the interface text an end user reads (*e.g.* help and usage text, a command's short description, a prompt), and end only full sentences with a period.
@@ -38,12 +44,14 @@ These rules apply to code and config files in any language, and a language rule 
 
 ## Testing
 
-- Fix a bug by writing its test first, in a repository that tests files of the same kind, and watch the test fail for the reported reason.
+- Show a bug with a failing test before you fix it, in a repository that tests files of the same kind, and check that the test fails because of that bug.
 - Stop after 3 failed attempts to fix a bug, and report what each attempt showed.
 - Control time in a test with a fake clock rather than a real wait (*e.g.* `testing/synctest` in Go).
-- Test behaviour through the public entry points, one behaviour per test, and leave getters, constants and unreachable paths untested.
-- Write a table test for 2 or more cases that run the same steps on a few lines of literal values.
-- Give a test of its own, outside any table, to a case that needs a condition, a fixture or its own mocks.
+- Write one test per use case, which is something a user could say in one sentence (*e.g.* "a forced run rewrites an edited file").
+- Call the public functions in tests, as a user of the code would.
+- Add a new input of a use case to the test that already covers this use case, as a table row if the steps are the same and the values fit on a few lines.
+- Write no test for a getter, a constant, code that can't be reached or something another test already checks.
+- Write a separate test, outside any table, for an input that needs a condition, a fixture or its own mocks.
 - Mark the phases of a test `Arrange`, `Act` and `Assert`, capitalized and without a period, in the file's comment syntax (`// Arrange`, `# Arrange`), and skip the marker of an empty phase.
 - Build multi-line inputs (config, fixtures, mocks) in `Arrange`, and write a short value that fits on one line directly in the `Act` call (*e.g.* a context, a literal).
 
@@ -53,7 +61,7 @@ These rules apply to code and config files in any language, and a language rule 
 - Write a comment once, where the thing it explains is defined, above the block and outside any embedded program.
 - Put the reasons for a design in the change request description, and describe the code as it is, not what it replaced.
 - Write a statement comment lowercase, even in its list items, with periods between its sentences and none after the last.
-- Put a comment that follows code on the same line one space after it.
+- Put a comment at the end of a line one space after the text before it, without lining it up with the comments of other lines.
 - Write a doc comment, or a config key's description, capitalized unless the language starts it with its symbol's name, and end each sentence with a period.
 - Name the subject of each comment sentence, such as the symbol, a parameter or a case ("An empty path returns an error."), instead of adding facts with "It also ...".
 - Wrap a comment only past the formatter's limit, at a transition word.

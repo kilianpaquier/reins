@@ -61,7 +61,8 @@ Run the `devkit:doc` skill, where it is available, before every edit of a README
 - Give every section more than a single sentence (*e.g.* a second one, a list, a table, a code block).
 - Keep a table cell to one clause, and a table header to a short noun phrase.
 - Use `-` for unordered lists and `1.`, `2.`, `3.` for ordered ones.
-- Align the `|` of a table vertically by padding cells and separator row to the column width, and leave everything else unaligned (*e.g.* comments at the end of code lines).
+- Put a comment at the end of a line one space after the text before it, without lining it up with the comments of other lines.
+- Align the `|` of a table vertically by padding cells and separator row to the column width, and align nothing else.
 
 | Column A     | Column B       |
 | ------------ | -------------- |

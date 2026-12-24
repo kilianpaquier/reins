@@ -23,7 +23,7 @@ The rules in this file win over all of them in a conflict.
 
 - Write a GoDoc comment on every exported identifier (func, type, var, const) outside test files.
 - Say in the first sentence of a func's GoDoc what the func returns ("reports whether" for a boolean), or what it does for a func called for its effect.
-- Write the package docs in `doc.go`, and only for a package other modules can import (neither `main` nor under `internal/`).
+- Give each package other modules can import (neither `main` nor under `internal/`) its docs in a `doc.go`, and write none for the others.
 
 ### Example
 
@@ -78,25 +78,29 @@ package mypkg
 - Name every variable and parameter with a word or a short lowercase acronym (*e.g.* `zr` for a `*zip.Reader`).
 - Use a single letter only for a receiver, an index, a value `v`, a test's `t`, `b` or `m`, and a comparison func's `a, b`.
 - Name a variable differently from the imports and types its own file uses (*e.g.* `tmpl` next to `text/template`).
-- Name a func or type after what only it does (*e.g.* `ParseHeader` rather than `ParseData`).
+- Name a func or type after what only it does and what it works on (*e.g.* `ParseHeader` rather than `ParseData`, `writeOutput` rather than `write`).
+- Return from a func only what its callers use, as one value plus an error or an `ok`.
 - Name a return value only for a deferred call that must set the returned error.
 - Give a func only parameters that every caller fills.
 - Pass a few values as separate parameters (*e.g.* an `fs.FS` and its path), and keep types for data with a meaning of its own.
+- Keep a type, its constructor and its main methods in one file, and make a func that mostly uses the fields of one type a method of that type.
 - Keep every package variable private, sentinel errors aside, and let other packages read a private one through an exported func.
 - Compute a costly value once with a variable in a func that returns a func, not a package variable (*e.g.* `catalog := sync.OnceValues(readCatalog)`, then `return func() { catalog() }`).
 - Write struct tag names in snake_case (*e.g.* `json:"created_at"`), or copy them exactly from an external format that sets them (a schema, an API).
 - Export a func only for non-test code that calls it from another package, or for a public API the request asks for.
+- Write a one-line string that holds double quotes between backticks, instead of escaping them.
 
 ## Function bodies
 
 - Split a function or method body into **steps**, each doing one thing (*e.g.* validate the input, read the file, write the result), with one blank line between two steps.
-- Keep a call, its `if err != nil` check and its `defer` in the same step.
+- Make one step of each call with its `if err != nil` check and its `defer`.
+- Prefer `:=` to `=`, since a value that never changes is easier to follow, and use `=` where `:=` can't work or makes the code harder to read.
 - Keep a variable in the same step as the loop or setup lines that fill it.
 - Put the guard clauses at the start of a body in one step of their own.
 - Leave no blank line right after `{`, right before `}` or between a call and its error check.
 - Keep the final `return` in the last step, and put a blank line before it only if it takes several lines or uses the results of several steps (*e.g.* two files read in turn).
 
-This body has a guard step, a marshal step and a write step:
+This body has a guard step, then one step per call:
 
 ```go
 func writeJSON(path string, data any) error {
@@ -112,13 +116,18 @@ func writeJSON(path string, data any) error {
 	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
 		return fmt.Errorf("create directory: %w", err)
 	}
-	return os.WriteFile(path, content, 0o644)
+
+	if err := os.WriteFile(path, content, 0o644); err != nil {
+		return fmt.Errorf("write file: %w", err)
+	}
+	return nil
 }
 ```
 
 ## Errors
 
-- Return as it is an error that another func of the project already wrapped, with an `// already wrapped` comment.
+- Wrap the error of a library call with what failed (*e.g.* `"write file: %w"`), unless that call is all the func does.
+- Return as it is the error of a func of the project, either directly (`return save(path)`) or after a check, with an `// already wrapped` comment.
 - Log the error of a deferred cleanup (`Close`, `Rollback` and similar) where a logger is in scope, and ignore it elsewhere.
 - Return the error of a deferred cleanup, through a named return, only for a failure that loses data (*e.g.* a buffered writer's `Close`).
 
@@ -128,8 +137,10 @@ func writeJSON(path string, data any) error {
 
 ## Allocations
 
-- Declare a slice of unknown size with no capacity (`var s []T`) before the loop, and add `//nolint:prealloc` only after [**golangci-lint**](https://golangci-lint.run) flags it.
+- Declare a slice of unknown size before the loop with no capacity (`var s []T`, or `s := []T{}` if it's saved as JSON).
+- Add `//nolint:prealloc` to a slice declared without capacity only after [**golangci-lint**](https://golangci-lint.run) flags it.
 - Build a string in a loop with `strings.Builder` or `bytes.Buffer`.
+- Join slices into a new one with `slices.Concat`.
 
 ## Struct literals
 

@@ -66,10 +66,9 @@ export const formatName = (user: User, maxLength: number): string => { ... }
 - Use the project's test framework ([**Bun**](https://bun.sh) test, [**Jest**](https://jestjs.io), [**Vitest**](https://vitest.dev)).
 - Name test files `*.test.ts`, and write the tests with `describe` and `test`.
 - Mock with `spyOn`, and restore the mocks in `afterEach` the way the framework does (*e.g.* `mock.restore()` **Bun**, `jest.restoreAllMocks()` **Jest**, `vi.restoreAllMocks()` **Vitest**).
+- Write the test of async code as an `async` function, and `await` the call you test.
 
 ### Example
-
-For synchronous code:
 
 ```typescript
 describe("myFunction", () => {
@@ -81,25 +80,6 @@ describe("myFunction", () => {
 
     // Act
     const result = myFunction("input")
-
-    // Assert
-    expect(result).toEqual("processed")
-  })
-})
-```
-
-For asynchronous code, `await` it in an `async` test:
-
-```typescript
-describe("myFunction", () => {
-  afterEach(() => restoreMocks()) // framework-specific teardown
-
-  test("should return processed value", async () => {
-    // Arrange
-    spyOn(dep, "fetch").mockResolvedValue({ ok: true, data: "raw" })
-
-    // Act
-    const result = await myFunction("input")
 
     // Assert
     expect(result).toEqual("processed")

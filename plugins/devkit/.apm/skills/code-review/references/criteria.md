@@ -16,17 +16,17 @@ Apply the criteria on top of the angles of the target.
 ## Clarity
 
 - Look for a name, comment, flag, literal or sentence that makes a reader misunderstand the behavior, such as a misleading name, a magic value or an unclear boolean argument.
-- Wrong outcome: the reader misunderstands the text and the next edit breaks it, so say what they would misunderstand.
+- Wrong outcome: the reader misunderstands something you can name, and the next edit breaks it.
 
 ## Readability
 
-- Look for a structure that hides the flow, such as deep nesting, a function that mixes several steps, a long parameter list or a bullet with several facts.
+- Look for a structure that hides the flow, such as deep nesting, a function over the linter's limits (80 lines without a linter), a long parameter list or a bullet with several facts.
 - Wrong outcome: a reader can't follow a path you name without tracing it.
 
 ## Simplification
 
 - Look for complexity the requirement doesn't need, such as an abstraction with a single implementation or an option nothing sets.
-- Report an interface with one implementation, an extracted function with a single call, and a check for a state that the types or the callers already rule out.
+- Report an interface with one implementation, an extracted function with a single call that no linter limit asks for, and a check for a state that the types or the callers already rule out.
 - Report dead code, such as a branch no input reaches, an unused symbol or a condition that is always true.
 - Report added code or text that something existing or a shorter form replaces.
 - Wrong outcome: a second place to update, or a branch no input reaches.
@@ -58,7 +58,7 @@ Apply the criteria on top of the angles of the target.
 - Code only.
 - Look for code that a test can't check without editing it, such as a hidden clock, global state or a hard-wired network call.
 - Report under the correctness angle a changed behavior whose break no test would catch.
-- Wrong outcome: no test can check the behavior, so nobody sees it break.
+- Wrong outcome: nobody sees the behavior break, since no test can check it.
 
 ## Portability
 

@@ -1,10 +1,10 @@
 # Code doc comments
 
-A doc comment is for someone who calls the code, so describe what the code promises them, and leave out how it works inside.
+Describe what the code promises to the person who calls it, and leave out how it works inside.
 
 ## Learn the conventions first
 
-Syntax, tags, placement and link format change with the language, so take them from these sources, in order.
+Take syntax, tags, placement and link format from these sources, in order, since they change with the language.
 
 1. The project's instruction files for that language (*e.g.* a `go.instructions.md`, a style guide).
 2. The existing doc comments of the same package or module, which show what the project already does.
@@ -18,7 +18,7 @@ Follow the earlier one in that list for a point where two of them disagree, and 
 - Write in simple words, and name things as the caller writes or sees them (*e.g.* "the `{{ define }}` blocks" rather than "the named templates").
 - Make sure a caller who has never read the body understands the first sentence, and stop there for a symbol whose name and signature tell the rest.
 - Say after the first sentence what a caller can't guess, such as where the symbol does something other than what its name suggests.
-- Cover the defaults, special inputs, errors and concurrency guarantees that apply to the symbol.
+- Write one sentence for a private symbol, and add to a public one only the defaults, special inputs, errors and concurrency guarantees a caller could get wrong.
 - Give each sentence a subject of its own, such as a parameter or a case ("An empty path returns an error."), instead of adding facts with "It also ...".
 - Tell the caller what they must do as an order ("Don't close it yourself"), and say what is not an error or not guaranteed.
 - Name the simpler choice next to a symbol that is rarely the right one.

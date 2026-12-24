@@ -1,6 +1,6 @@
 # README, CONTRIBUTING and docs pages
 
-Badges, the title and a generated table of contents are layout, so leave them alone and work on the content.
+Leave badges, the title and a generated table of contents alone, since they're layout, and work on the content.
 Keep a table of contents written by hand in step with the sections.
 
 ## Reader path
@@ -49,7 +49,7 @@ A set is a group of similar items such as skills, commands or options.
 
 ## CONTRIBUTING
 
-It is for contributors, so write only what a first change needs, and leave out what a user needs.
+A CONTRIBUTING is for contributors, and holds only what a first change needs.
 
 - Say how to set up the project.
 - Say how to run the checks and regenerate files.

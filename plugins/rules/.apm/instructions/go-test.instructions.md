@@ -40,43 +40,9 @@ The rules in this file win over all of them in a conflict.
 ## Assertions
 
 - Use the project's test library, or the standard `testing` package in a project without a test library.
-- Use `require.` (or another check that stops the test at once) for what the test needs before it can run, and `assert.` for what it tests.
+- Use `require.` (`t.Fatalf` without a test library) for what the rest of the test needs, such as no error, and `assert.` (`t.Errorf`) for every other check.
 
 ### Example
-
-With the standard library:
-
-```go
-package files_test
-
-import (
-	"os"
-	"path/filepath"
-	"strings"
-	"testing"
-
-	"gitlab.com/org/project/internal/files"
-)
-
-func TestReadJSON(t *testing.T) {
-	t.Run("error_invalid_json", func(t *testing.T) {
-		// Arrange
-		path := filepath.Join(t.TempDir(), "bad.json")
-		if err := os.WriteFile(path, []byte("{invalid}"), 0o644); err != nil {
-			t.Fatalf("write fixture: %v", err)
-		}
-
-		// Act
-		var content map[string]any
-		err := files.ReadJSON(path, &content)
-
-		// Assert
-		if err == nil || !strings.Contains(err.Error(), "unmarshal") {
-			t.Errorf("expected an error containing 'unmarshal', got %v", err)
-		}
-	})
-}
-```
 
 With [**Testify**](https://github.com/stretchr/testify):
 

@@ -19,6 +19,7 @@ Read the reference for what you touch:
 
 ## 1. Discover
 
+- Read only the files the request touches for a narrow request (*e.g.* "add this rule"), search the other instruction files for the subject of the request, and skip the rest of this step.
 - List every instruction file of the repository, at the root and in subdirectories.
 - Read what the agent learns from anyway: the README, CONTRIBUTING, manifests, task runners, CI config and layout.
 - Look in `git log` for fixes and reverts that show a trap.
@@ -53,7 +54,7 @@ Keep only a fact that passes every test:
 - **Evidence**: step 2 gives proof of the fact.
 
 A repository's own file has one more test, that the fact is about this repository and not general advice.
-A shipped rule file or skill is general on purpose, so it skips that test.
+A shipped rule file or skill skips the test on the repository, since it's general on purpose.
 
 - Keep a safety rule, or one that limits what the agent may touch or run, until the user agrees to remove it.
 - Apply the user's own request even against a failed test, and name the failed test.
@@ -92,9 +93,10 @@ Done when every edit comes from a gate result or from the request.
 ## 6. Check and report
 
 - Check again every path, command and symbol in the edited files.
-- Read each edited file from top to bottom, and fix a broken list, a line that lost its context, a rule said twice, and any line or "Done when" the edit contradicts.
+- Read the edited sections again once, after the last edit, and fix a broken list, a line that lost its context, a rule said twice, and any line or "Done when" the edit contradicts.
+- Check that each line you wrote or changed uses simple words, is clear without the bullets around it, and can't be merged with a line that says a close thing.
 - Reread each changed line as the agent it guides, on a real task, and reword each one you'd likely skip or misread (*e.g.* a list of examples read as the full list).
-- Give a fresh subagent, where the runtime has one, the edited file and one real task that uses the changed rules, and ask for a plan only.
+- Give a fresh subagent, where the runtime has one, the edited file and one real task, and ask for a plan only, for a new or changed rule but not for a rewording.
 - Reword a rule that the subagent's plan breaks, and test once more.
 - Report the subagent test as not verified in a runtime that has no subagent.
 - Report what you changed beyond the request and why, the deletions that wait for approval, the checks and moves you propose, the personal facts and what is still unverified.

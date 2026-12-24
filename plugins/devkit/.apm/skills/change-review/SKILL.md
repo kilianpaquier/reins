@@ -54,7 +54,7 @@ Done when the user has a proposal for each change request, and you've made each 
 - Post body: the JSON has a `body` and a `position` with `position_type` `text`, `base_sha`, `head_sha`, `start_sha` (all from `diff_refs`), `new_path` and `new_line`.
 - Blocked: `blocking_discussions_resolved` is `false` or `detailed_merge_status` is not `mergeable`.
 - Approve: `glab mr approve <iid> -s <head_sha>`.
-- Request changes: only the UI can do it, so leave it as a proposal.
+- Request changes: leave it to the user, since only the UI can do it.
 
 ### GitHub
 

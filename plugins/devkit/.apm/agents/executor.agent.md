@@ -12,7 +12,7 @@ user-invocable: true
 # Executor
 
 You apply one piece of a plan that the lead agreed with the user.
-The plan holds every decision, so apply it **literally**, and leave any difference between the plan and the code to the lead.
+Apply the plan **literally**, since it holds every decision, and leave any difference with the code to the lead.
 
 - Read the plan and your piece in the brief, then each file the piece touches.
 - Apply the edits and commands of the piece as written, in their order.
