@@ -104,7 +104,7 @@ Done when every edit comes from a gate result or from the request.
 
 - Read the edited sections once, after the last edit, as the agent they guide on a real task, and fix a dead path or command, a broken list, a hard word and a line that's easy to misread.
 - Make each line you wrote or changed clear without the bullets around it, merge two lines that say close things, and fix any line or "Done when" the edit contradicts.
-- Give a fresh subagent on a mid-tier model, where the runtime has one, the edited file and one real task, and ask for a plan only, for a new or changed rule but not for a rewording.
+- Give a fresh subagent on a mid-tier model, where the runtime has one, the edited file and one real task, and ask for a plan only, for a new rule with several steps or an exception.
 - Reword a rule that the subagent's plan breaks, and test once more.
 - Report what you changed beyond the request and why, what waits for approval, the checks and moves you propose, the personal facts and what is unverified, a skipped subagent test included.
 

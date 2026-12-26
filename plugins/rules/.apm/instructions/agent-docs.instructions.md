@@ -21,7 +21,7 @@ Run the `devkit:agents-doc` skill on any of these files, where it is available.
 - Leave out what one read of the repository or tool shows (a manifest, `--help`, the layout), and write what none of them says (a convention, a reason, a trap).
 - Write what is true in any repository, and the kind of mistake rather than the incident that showed it, in a file shipped to other repositories (a rule file, a skill).
 - Mark an example with *e.g.*, keep it free of any repository's details, and make clear that it isn't the full list.
-- Add a new fact to the line that already covers the subject, and let the file grow only for a fact that is worth it.
+- Add a new fact to the line that already covers the subject, and add a line only if it helps more than the words and time it costs in each session.
 - Propose a deletion that goes beyond the request, and wait for the user's approval.
 - End each step of a procedure by saying when the step is done (*e.g.* "Done when ...").
 - Test a changed rule or skill in a new session, since a runtime loads them at its start.

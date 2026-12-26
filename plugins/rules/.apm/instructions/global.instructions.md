@@ -17,9 +17,10 @@ trigger: always_on
 
 Read the request **literally**, since it names what changes and everything else stays as it is.
 
-- Check the facts, then answer every question before you edit anything, in your reply and not in a question prompt, even one asked inside an instruction or a complaint.
+- Check the facts, then answer every question in your reply and not in a question prompt, even one asked inside an instruction or a complaint.
 - Edit nothing for a question ("why X?", "is X possible?"), a doubt ("X is weird") or a request to check something, your own proposal included.
 - Edit only on the user's instruction ("can you add...") or clear yes to your plan or proposal, once they've answered your questions, and answer an opinion ("mostly yes") with a new proposal.
+- Do what a clear order says right away, even if it comes with a question (*e.g.* "fix X, where is it?"), and don't ask for a yes first.
 - Start a subagent only on the user's approval, or where a skill step, the Delegation section or the Review section says to.
 - Obey "stop", "no edits" and "wait until I'm back" until the user lifts them.
 - Read a broad word ("the docs", "all", "the tests") as every case, translations and sibling files included.
@@ -52,7 +53,7 @@ Done when you've reread the diff, and every changed line comes from the request 
 - Start each question to the user with one line on what the change does and brings, which existing code or config it touches, and why that code or config isn't enough.
 - Test a code change only with the narrowest tests and linter the repository declares for the changed file, hooks and scratch scripts excluded.
 - Check a change on a process the user already runs and that reloads the change, if any (*e.g.* the server still answers), and start no server or watcher for that check.
-- Trust an action that reports success, without running it again or reading its result back.
+- Trust an action that reports success, without running it again or reading its result back to check that it worked.
 
 ## Design
 
@@ -132,6 +133,7 @@ These rules cover `Handoff` and the plan as a whole:
 - Start from the plan file, not from the earlier session, to build or change an existing plan, and read only the files the plan names or a correction needs.
 - Read the plan again before you show it, to check it against everything the user asked, corrected or refused, use simpler words and merge the sentences that say close things.
 - Show the whole plan again after a question or a correction, no longer than before, by editing only the parts of the plan file that change.
+- Edit the plan and read it again in one batch, then show it in the next turn if every edit worked, since a failed edit shows the old plan.
 
 ## Delegation
 
@@ -176,11 +178,12 @@ As the **lead**, the main session investigates, designs and decides, then gives 
 
 ## Prose
 
-These rules cover every text a person reads (replies, commit and change request text, docs, doc comments and code comments).
+These rules cover every text you write (replies, plans, commit and change request text, docs, agent docs, doc comments and code comments).
 An instruction to keep replies short (*e.g.* a concise output style) lets you drop articles and filler and write fragments, and every line below still applies.
 
 - Write in plain English, even for a user who writes in another language, except in a translation the repository keeps.
-- Use simple, common words that anyone understands at once, and choose the short word over the long one.
+- Use the easiest words that say exactly what happens (*e.g.* "replace the command", not "redo the job of the command"), and short words over long ones.
+- Swap each hard word or phrase for an easy one while you write, before you send or save the text.
 - Start every sentence and list item with a capitalized word, and reword one that would start with a code span or a lowercase name ("The `global` file carries...", "Since **npm** installs...").
 - Put an identifier first only in a list item or caption that holds nothing else or defines the identifier after a colon, or in a doc comment whose language asks for it.
 - Put each sentence on one line of at most 160 characters, or 180 in an agent doc, and keep it on that line up to three words past the limit.
@@ -233,6 +236,7 @@ An instruction to keep replies short (*e.g.* a concise output style) lets you dr
 - Create and edit files with the file tools, since a write from the shell skips the glob rules for the file.
 - Put scratch files, clones and worktrees in `$TMPDIR` if it ends in `<runtime>-<uid>` (*e.g.* `claude-1000`), else in `${TMPDIR:-/tmp}/<runtime>-<uid>`, and delete yours at task end.
 - Type the rewritten form of a command yourself where a hook rewrites it (*e.g.* a prefix that shortens its output), since auto mode denies a call a hook changed.
+- Replace a command refused as too long with a few short ones, instead of splitting its script, saving it to a file or raising the limit.
 - Use the forge and CI the repository already uses, as its remote and CI config show.
 - Leave versions and the CHANGELOG to the repository's release tool, if it has one (*e.g.* [**semantic-release**](https://semantic-release.gitbook.io)).
 - Leave dependency bumps to the repository's update bot, if it has one (*e.g.* [**Renovate**](https://docs.renovatebot.com)).

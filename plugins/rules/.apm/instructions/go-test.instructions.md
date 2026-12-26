@@ -81,7 +81,8 @@ func TestReadJSON(t *testing.T) {
 - Put error rows in `t.Run("error", ...)`, then success rows in `t.Run("success", ...)`, for a test function with both, unless the file already splits them into `TestXxx_Errors` and `TestXxx`.
 - Loop over the values themselves for table cases with a single value (*e.g.* a path, a URL), and over a `testcase` slice with `tc` for cases with several.
 - Give the `testcase` struct one exported field per input, named after what the field holds, and an `Expected` field for a success.
-- Name a table subtest after the value that is different in each row, unchanged, or after a snake_case `Name` field if no such value exists or one is empty.
+- Leave out the field of an input that `Name` already holds, and split `Name` to get that input (*e.g.* the OS and the architecture in `linux_amd64`).
+- Name a table subtest after the input that is different in each row, unchanged, or after a snake_case `Name` field if no such input exists or one is empty.
 - Keep the field names, casing and case names of an existing table.
 
 ```go
