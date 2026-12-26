@@ -6,10 +6,8 @@ Read every file at the target's version, and never switch branches or check out 
 
 - Review the current branch's changes since `git merge-base HEAD <base>`, up to the working tree, with `git diff <merge-base>`.
 - Add the untracked files to the review (`git ls-files --others --exclude-standard`).
-- Take as `<base>` the first ref that exists in this order: `origin/HEAD`, the local default branch, the upstream branch.
-- Try `origin/HEAD` first as `<base>`, since the local default branch may have unpushed commits and the upstream may equal HEAD.
-- Take `origin/<name>` as `<base>` if neither `origin/HEAD`, a local default branch nor an upstream exists, from the `ref: refs/heads/<name>` line of `git ls-remote --symref origin HEAD`.
-- Take as `<base>`, as a last resort, the first of `origin/main` and `origin/master` that exists.
+- Take as `<base>` the first ref that exists in this order: `origin/HEAD`, the local default branch, the upstream branch, `origin/<name>`, `origin/main`, `origin/master`.
+- Read the `<name>` of `origin/<name>` in the `ref: refs/heads/<name>` line of `git ls-remote --symref origin HEAD`.
 - End the review of an empty diff with "nothing to review".
 
 ## Merge or pull request
@@ -27,7 +25,6 @@ Read every file at the target's version, and never switch branches or check out 
 ## Path, plan, instruction file or pasted text
 
 - Read the files under the path as they are, or the pasted text, and review all their text, since there are no changed lines.
-- Use the angles of [angles-plans.md](angles-plans.md) for a plan or an instruction file.
 
 ## Partial access
 

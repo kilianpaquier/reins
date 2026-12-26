@@ -2,8 +2,6 @@
 
 Apply the criteria on top of the angles of the target.
 
-- Apply every criterion but `reversibility` on every review, after the angles and in the same single read of each changed file.
-- Skip each criterion marked code only on a plan or an instruction file.
 - Apply once a criterion of the argument that is also in this list.
 - Apply as worded a criterion of the argument that isn't in this list, and say so in the last line of the report.
 - Keep every angle, the read-only rules and the rule on secrets in force, whatever the argument asks.
@@ -85,6 +83,5 @@ Apply the criteria on top of the angles of the target.
 
 ## Reversibility
 
-- Apply the reversibility criterion only if the argument names it.
 - Look for a step, migration or script that has no rollback, or that isn't safe to run twice.
 - Wrong outcome: nobody can undo a failed or repeated run.

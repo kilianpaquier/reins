@@ -19,9 +19,9 @@ These rules apply to code and config files in any language, and a language rule 
 - Loop over the items themselves, unless an index is faster, and handle a special item outside the loop.
 - Name every variable and parameter with a full word, loop indexes aside (*e.g.* `queue` rather than `q`).
 - Add code to an existing file, and create a file only for a part of the program with a job of its own.
-- Keep the call tree small: write code in the function that uses it, and add a function only for a second caller or to stay under the linter's limits (80 lines without a linter).
-- Simplify a function that is over the linter's limits before you split it (*e.g.* return early, flatten nested `if`s, merge repeated branches).
-- Split a function by moving out a whole step that the public function calls itself, and keep at most 3 levels of private functions behind a public one.
+- Write new code inside the function that already does the work, and add a function only for lines that two places need.
+- Copy a few lines rather than share code that has to check who called it.
+- Simplify a function that is over the linter's limits (80 lines without a linter), *e.g.* with early returns, and move out one whole step only if it's still too long.
 - Add an interface only once a second implementation exists.
 - Handle every error a function can return, and trust what its types and callers already guarantee.
 - Pass the error of a background task on to the code that shows errors to the end user.
@@ -42,18 +42,10 @@ These rules apply to code and config files in any language, and a language rule 
 - Build SQL, shell commands and paths from parameters, argument arrays, or a path join checked against its base directory, never by joining untrusted input into a string.
 - Write a regex with backtracking constructs for untrusted input only with the user's approval.
 
-## Testing
+## Bug fixes
 
-- Show a bug with a failing test before you fix it, in a repository that tests files of the same kind, and check that the test fails because of that bug.
+- Use a test to find a bug if it helps, then delete it once the bug is fixed, or rewrite it if it's worth keeping.
 - Stop after 3 failed attempts to fix a bug, and report what each attempt showed.
-- Control time in a test with a fake clock rather than a real wait (*e.g.* `testing/synctest` in Go).
-- Write one test per use case, which is something a user could say in one sentence (*e.g.* "a forced run rewrites an edited file").
-- Call the public functions in tests, as a user of the code would.
-- Add a new input of a use case to the test that already covers this use case, as a table row if the steps are the same and the values fit on a few lines.
-- Write no test for a getter, a constant, code that can't be reached or something another test already checks.
-- Write a separate test, outside any table, for an input that needs a condition, a fixture or its own mocks.
-- Mark the phases of a test `Arrange`, `Act` and `Assert`, capitalized and without a period, in the file's comment syntax (`// Arrange`, `# Arrange`), and skip the marker of an empty phase.
-- Build multi-line inputs (config, fixtures, mocks) in `Arrange`, and write a short value that fits on one line directly in the `Act` call (*e.g.* a context, a literal).
 
 ## Comments
 

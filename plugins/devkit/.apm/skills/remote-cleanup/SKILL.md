@@ -18,8 +18,7 @@ Delete branches, tags and releases on a remote, and turn off each **guard** that
 ## 1. Inventory
 
 - List the **targets**, which are the refs the user names, with the release of each named tag.
-- Take as targets the remote branches already merged into the default branch, for a request that names no ref.
-- Find the merged remote branches with `git branch -r --merged origin/<default>` after `git fetch --prune`, and leave out `origin/HEAD`.
+- Take as targets, for a request that names no ref, the merged branches of `git branch -r --merged origin/<default>` after `git fetch --prune`, without `origin/HEAD`.
 - List every guard on the targets as the forge section says, [**GitLab**](#gitlab) or [**GitHub**](#github), and write down its current value, so that you can restore it.
 
 Done when each target and each guard is listed with its current value.

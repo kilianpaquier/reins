@@ -19,8 +19,6 @@ and the [**Google** Java Style Guide](https://google.github.io/styleguide/javagu
 - Group the tests of each method in a `@Nested` inner class named after it in UpperCamelCase (*e.g.* `Parse` for `parse()`), even for a class with one method.
 - Name each test method in lowerCamelCase after the behaviour it checks (*e.g.* `throwsOnInvalidJson`, `returnsDefaultNameWhenUnset`), with no `test` prefix and no underscore.
 - Use `@TempDir` to read or write files, and `@AfterEach` to clean up and restore state.
-- Prefer plain fixtures (`src/test/resources/` files, inline values) to helpers that build them.
-- Write every expected value and assertion directly in its test method.
 
 ## Assertions and mocks
 

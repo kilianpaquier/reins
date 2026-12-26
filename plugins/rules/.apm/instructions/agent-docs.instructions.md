@@ -10,7 +10,7 @@ trigger: glob
 # Agent docs
 
 These rules cover the files an agent reads (AGENTS.md, CLAUDE.md, rule files, skills, agents, commands, prompts), and win over the markdown rules in a conflict.
-Run the `devkit:agents-doc` skill on any of these files, and the `writing-for-agents` skill for the writing, where they are available.
+Run the `devkit:agents-doc` skill on any of these files, where it is available.
 
 - Write only lines that make the agent act differently than it would by default.
 - Write each rule as a positive order that starts with its verb, in simple and common words, and keep "never" for a safety limit.

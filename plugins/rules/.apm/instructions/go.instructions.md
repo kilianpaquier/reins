@@ -79,7 +79,7 @@ package mypkg
 - Use a single letter only for a receiver, an index, a value `v`, a test's `t`, `b` or `m`, and a comparison func's `a, b`.
 - Name a variable differently from the imports and types its own file uses (*e.g.* `tmpl` next to `text/template`).
 - Name a func or type after what only it does and what it works on (*e.g.* `ParseHeader` rather than `ParseData`, `writeOutput` rather than `write`).
-- Return from a func only what its callers use, as one value plus an error or an `ok`.
+- Return only the values the callers of a func use, plus an error or an `ok`, and return two values as two results instead of making a struct for them.
 - Name a return value only for a deferred call that must set the returned error.
 - Give a func only parameters that every caller fills.
 - Pass a few values as separate parameters (*e.g.* an `fs.FS` and its path), and keep types for data with a meaning of its own.
@@ -128,6 +128,7 @@ func writeJSON(path string, data any) error {
 
 - Wrap the error of a library call with what failed (*e.g.* `"write file: %w"`), unless that call is all the func does.
 - Return as it is the error of a func of the project, either directly (`return save(path)`) or after a check, with an `// already wrapped` comment.
+- Handle an expected error (*e.g.* `errors.Is(err, fs.ErrNotExist)`) with a second `if` and an early `return` inside the `if err != nil` block, unless `&&` is easier to read.
 - Log the error of a deferred cleanup (`Close`, `Rollback` and similar) where a logger is in scope, and ignore it elsewhere.
 - Return the error of a deferred cleanup, through a named return, only for a failure that loses data (*e.g.* a buffered writer's `Close`).
 

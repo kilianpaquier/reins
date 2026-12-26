@@ -23,24 +23,24 @@ The rules in this file win over all of them in a conflict.
 
 ## Structure
 
+- Write one `TestXxx` per func or method, or `TestXxx_Errors` for its errors and `TestXxx` for its successes, rather than one per topic (*e.g.* no `TestApply_Sections`).
 - Write one `t.Run` subtest per case outside a table, named after the case in short snake_case.
 - Start a subtest name with `error_` or `success_` for a function that returns an error (*e.g.* `error_invalid_json`), and add no prefix for any other (*e.g.* `empty_remote`).
 - Name all the subtests of a test function the same way, and copy the way its existing subtests are named, if any.
 - Follow the subtest order and layout of a sibling `_test.go` in the package, or put the error subtests first in a package without a sibling.
 - Name a result after what the tested function returns (*e.g.* `matches` for `Glob`), or else `result` or `actual`, and compare it with `expected`.
-- Put one blank line between the phases of a test, and split a long `Arrange` into steps under a single `// Arrange` marker.
 - Give the tested function an `fstest.MapFS` for each `fs.FS` it takes, and keep `t.TempDir()` for functions that need a real directory (*e.g.* to write files).
 - Pass `""` for a directory the function leaves unread.
 - Use `t.Cleanup(cleanup)` to clean up and restore state.
 - Call `t.Context()` on each subtest's own `t`, from Go 1.24 (`go` directive in `go.mod`).
-- Prefer plain fixtures (`testdata/` files, inline values) to helpers that build them.
-- Write a test input of several lines as one string between backticks.
-- Write every expected value and assertion directly in its test case.
+- Write a short test string of several lines between double quotes with `\n`, and use backticks only for one that holds double quotes or is hard to read on one line.
+- Indent a backtick string of several lines with the code around it, inside the call that uses it, where the format ignores leading spaces (*e.g.* `go.mod`, JSON).
 
 ## Assertions
 
 - Use the project's test library, or the standard `testing` package in a project without a test library.
 - Use `require.` (`t.Fatalf` without a test library) for what the rest of the test needs, such as no error, and `assert.` (`t.Errorf`) for every other check.
+- Check an error that callers can test for with `assert.ErrorIs` (`errors.Is` without a test library), rather than by its message.
 
 ### Example
 

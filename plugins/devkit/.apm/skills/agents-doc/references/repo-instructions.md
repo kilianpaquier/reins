@@ -7,7 +7,6 @@ These rules apply to AGENTS.md, CLAUDE.md, GEMINI.md, copilot-instructions.md an
 - Put what applies to every change in the root file.
 - Put a rule about one part of the tree in a nested file, in the lowest directory that contains every file it applies to, but only for runtimes that load nested files.
 - Put a long procedure or a format spec in a doc of its own, linked from the root file with a line that says when to read it ("Read it before ...").
-- Ask before you create a nested instruction file, a doc, a rule file or a skill, since each of them changes what every session loads.
 - Put a task the user starts again and again in a skill rather than in a doc.
 
 ## Size

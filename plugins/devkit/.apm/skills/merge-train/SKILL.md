@@ -39,7 +39,6 @@ Done when the user chose the order and the conflict rules, and you've named each
 - Rebase each branch onto its base, in a worktree and in the chosen order.
 - Take as the base of a branch the branch before it for a chain or a stack, and the default branch for a train, a queue or a plain order.
 - Hold back, on a train, a queue or a plain order, a branch that conflicts with one before it, and every branch after it.
-- Rebase a held-back branch once the branches before it are merged.
 - Resolve each conflict with the user's rules, and ask about a conflict no rule covers.
 - Commit each resolved rebase step with `git commit -C REBASE_HEAD`, which keeps its message and author, then run `git rebase --continue`.
 - Push the rebased branch with `--force-with-lease`.

@@ -25,7 +25,8 @@ Done when each change request is listed with its link and head SHA.
 
 ## 2. Review
 
-- Run `devkit:code-review` in one fresh read-only subagent per change request, with its link and the user's constraints.
+- Start one `devkit:reviewer` per change request, or a fresh read-only subagent that runs `devkit:code-review` in a runtime without it.
+- Give each reviewer the link of its change request and the user's constraints.
 
 Done when each change request has verified findings with their file and line, or none.
 

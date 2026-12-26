@@ -52,7 +52,7 @@ It changes only the part you name, in the voice of the page's author, and review
 
 ### `agents-doc`
 
-Use it on AGENTS.md, CLAUDE.md, other agent rule files and skills.
+Use it on AGENTS.md, CLAUDE.md, other agent rule files, skills and agents, or to choose whether a rule belongs in one of them or in a hook.
 It keeps only what an agent couldn't learn from the repository anyway, and it checks every path and command the file names.
 
 ### `retro`
@@ -65,12 +65,13 @@ It plans a rework of the rules behind your corrections, with each file's line de
 Once you approve a plan, the main session hands the legwork to these agents and comes back to you only for a decision that is yours.
 It starts each on a cheaper model than its own when the runtime lets it choose.
 
-| Agent                | Role                                                     | Model tier                               |
-| -------------------- | -------------------------------------------------------- | ---------------------------------------- |
-| `devkit:researcher`  | Looks up official docs and returns the quoted lines      | Fastest                                  |
-| `devkit:implementer` | Builds a plan piece, deciding what the piece leaves open | Mid                                      |
-| `devkit:executor`    | Applies a plan piece exactly as written                  | Fastest                                  |
-| `devkit:verifier`    | Checks the finished build against the plan, read-only    | Fastest, mid after an implementer piece  |
+| Agent                | Role                                                     | Model tier                              |
+| -------------------- | -------------------------------------------------------- | --------------------------------------- |
+| `devkit:researcher`  | Looks up official docs and returns the quoted lines      | Fastest                                 |
+| `devkit:implementer` | Builds a plan piece, deciding what the piece leaves open | Mid                                     |
+| `devkit:executor`    | Applies a plan piece exactly as written                  | Fastest                                 |
+| `devkit:verifier`    | Checks the finished build against the plan, read-only    | Fastest, mid after an implementer piece |
+| `devkit:reviewer`    | Runs `code-review` read-only, once you accept a review   | Mid, top for wide or security work      |
 
 ## Installation
 
@@ -102,10 +103,6 @@ apm install "$(pwd)/reins/plugins/devkit" -g # install the plugin on a machine b
 ```sh
 npx skills add kilianpaquier/reins/plugins/devkit -g
 ```
-
-The **APM** installs bring the `writing-for-agents` skill along.
-With a native plugin or **Skills CLI** install, add it with `apm install mattpocock/skills/skills/productivity/writing-for-agents -g`,
-or `agents-doc` runs with its own checks only.
 
 ## Compatibility table
 

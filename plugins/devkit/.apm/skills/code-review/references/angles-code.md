@@ -12,7 +12,7 @@ A candidate becomes a finding only once you can name what goes wrong and in whic
 - Look for the usual bugs of the language, such as off-by-one bounds, nil or null access, shadowed variables, integer overflow and resource leaks.
 - Look for state shared across goroutines or async tasks.
 - Check that the tests would fail if the changed behavior broke, since a test that passes either way proves nothing.
-- Report a test someone deleted, skipped or loosened to make a check pass, and a bug fix with no test that fails without it.
+- Report a test someone deleted, skipped or loosened to make a check pass.
 - Report a silenced lint or type error (`//nolint`, `@ts-ignore`, `any`), unless the repository or a language rule allows it for a confirmed false positive.
 - Look for a changed public contract (a flag, an option, an endpoint, an output format, a schema, a migration) that breaks users outside the repository, since callers inside it don't show them.
 
@@ -51,4 +51,3 @@ A candidate becomes a finding only once you can name what goes wrong and in whic
 
 - Skip anything a linter, formatter or type checker in the repository's CI already catches.
 - Skip a guess that names no cause and no wrong outcome, and a style preference that no repository rule states.
-- Skip a standard that a repository rule overrides, or that its source gives only as a preference.

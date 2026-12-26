@@ -6,7 +6,7 @@ and as an [**Agent Package Manager**](https://microsoft.github.io/apm/producer/a
 ## Instructions
 
 - Global AI agent behavior (precedence, request, investigation, design, dependencies, safety, plans, delegation, review, corrections, replies, prose, git, files and environment)
-- Code and config (design, safety, testing, comments)
+- Code and config (design, safety, bug fixes, comments)
 - Agent docs (AGENTS.md, rule files, skills)
 - Docker
 - Docker Compose
@@ -20,7 +20,51 @@ and as an [**Agent Package Manager**](https://microsoft.github.io/apm/producer/a
 - Shell
 - Shell CLI
 - Terraform / OpenTofu
+- Tests (cases, layout)
 - TypeScript / JavaScript
+
+## Precedence
+
+A rule file that extends another one completes it, and overrides it where they conflict:
+
+```mermaid
+flowchart BT
+    AgentDocs["agent-docs"]
+    Code["code"]
+    Global["global"]
+    Go["go"]
+    GoCobra["go-cobra"]
+    GoTest["go-test"]
+    Java["java"]
+    JavaTest["java-test"]
+    Markdown["markdown"]
+    Shell["shell"]
+    ShellCLI["shell-cli"]
+    Test["test files<br/>"]
+    Tools["docker<br/>docker-compose<br/>gitlab-ci<br/>terraform"]
+    TypeScript["typescript"]
+
+    Code -->|extends| Global
+    Markdown -->|extends| Global
+
+    AgentDocs -->|extends| Markdown
+
+    Go -->|extends| Code
+    Test -->|extends| Code
+    Java -->|extends| Code
+    Shell -->|extends| Code
+    TypeScript -->|extends| Code
+    Tools -->|extends| Code
+
+    GoCobra -->|extends| Go
+    GoTest -->|extends| Go
+    GoTest -->|extends| Test
+
+    JavaTest -->|extends| Test
+    JavaTest -->|extends| Java
+
+    ShellCLI -->|extends| Shell
+```
 
 ## Installation
 

@@ -4,10 +4,9 @@
 - Give a piece to `devkit:executor` if the plan shows all its edits, or else to `devkit:implementer`, with the path of `SKILL.md` to read its "Follow these rules" list.
 - Give each agent the path of the plan (or its text if it has no file), the piece to build, what the user asked after the plan, what already fails and the changes made before the build.
 - Pass the design of step 3, the user's constraints and the checks to run to a devkit agent in place of the plan, for a build that has no plan.
-- Choose the model of a devkit agent yourself wherever the runtime allows that choice, since the agent may otherwise run on yours.
-- Use the fastest model for `devkit:researcher`, `devkit:executor` and `devkit:verifier`, and the mid tier for `devkit:implementer` or to verify what `devkit:implementer` built.
-- Check the evidence of a `blocked` or `needs context` report, then resume the agent with your decision or with counter-evidence, and ask the user only for a decision that is theirs alone.
+- Run a subagent that reads, looks up, makes exact edits or checks them on the fastest model, and any other on the mid tier, where you can choose and no rule says otherwise.
+- Check the proof in a `blocked` or `needs context` report, then resume the agent with your decision or with why it's wrong, and ask the user only what they alone can decide.
 - Change something before you resume a stuck agent (the missing context, a corrected piece, or `devkit:implementer` instead of `devkit:executor`).
 - Start `devkit:verifier` once after the last piece, only for a build given to agents, with the plan, its pieces, every report, the checks to run and the changes made before the build.
 - Resume the agent that built a piece once, with every `devkit:verifier` finding it can fix within the plan, and ask the user about a finding whose fix would change the plan.
-- Read the `devkit:verifier` findings and `git diff --stat` before you report the build done, and reread a file only for a finding you doubt.
+- Read the `devkit:verifier` findings and the whole `git diff`, uncut, and check the diff against the rule files, before you report the build done.

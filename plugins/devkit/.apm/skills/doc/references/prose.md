@@ -40,7 +40,7 @@ A doc for people says what the reader sees and the steps they take, and leaves o
 
 ## Examples, lists and tables
 
-- Introduce an example, a list or a table only with a sentence that adds something to the heading and the content.
+- Introduce an example, a diagram, a list or a table only with a sentence that adds something to the heading and the content.
 - Keep a list to a single level, and write inner items as the sentences of a paragraph.
 - Use a callout (note, warning) only for a caveat that blocks the reader, in the syntax of the sibling docs.
 - Keep each example short, and make sure it runs.

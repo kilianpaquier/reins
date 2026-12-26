@@ -21,7 +21,7 @@ Read the reference for what you touch:
 
 - Take the **span**, the part of the text the request names (a word, a sentence, a section, a page), and for one that could be in several docs, pick and name the doc whose subject matches.
 - Answer a question ("how would you improve...") with the text you propose, and wait for the user's approval before you edit.
-- Treat a grammar fix, a shortening, a rewording or a merge of named sentences as a **line edit**, and run only steps 4 to 7 for it, on the span alone.
+- Treat a grammar fix, a shortening, a rewording or a merge of named sentences as a **line edit**, and run only steps 4, 5 and 7 for it, on the span alone.
 - Fix grammar by changing only spelling, agreement, tense, articles and punctuation, then undo every other change in the diff (a word choice, the word order, a sentence break).
 - Apply each part of a request to its own target (*e.g.* fix the grammar and fill the bullets), and leave the rest as written.
 - Keep unchanged, through a rewrite or a new structure, every sentence and section the user wrote or approved earlier in the session.
@@ -47,7 +47,7 @@ Review the existing text in three passes, in this order, so that each sentence i
    - Cut what the page's job doesn't need, such as internals, a name the reader never types, or what the heading, another page or the tool's own docs already say.
 2. Accuracy: check every name, default, path, command, version and example you keep against the source code and read-only runs (`--help`, a doctest).
    - Use the code to check a fact you write, and leave out a fact from it that the page's job doesn't need.
-   - Give a read across many files to a read-only explore subagent, where the runtime has one, and check what it says with the language server or code index.
+   - Give a read across more than about five files you won't change to a read-only explore subagent, where the runtime has one, and check what it says with the language server or code index.
 3. Placement: put the new fact where the reader looks for it, in the note, list or table that already holds such facts, and rewrite the paragraph around it as one text.
    - Merge the new fact with any line that already says it.
    - Link to another page that already explains a fact instead of repeating it.

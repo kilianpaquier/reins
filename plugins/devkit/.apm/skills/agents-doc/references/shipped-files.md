@@ -1,6 +1,6 @@
 # Shipped files
 
-These rules apply to a rule file or a skill shipped outside one repository (user-level rules, a rule package, a plugin), which many repositories load.
+These rules apply to a rule file, a skill, an agent or a hook shipped outside one repository (user-level rules, a rule package, a plugin), which many repositories load.
 
 ## Generality
 
@@ -16,7 +16,6 @@ These rules apply to a rule file or a skill shipped outside one repository (user
 
 - Copy the frontmatter keys of a sibling, since each runtime reads its own, and give all the glob keys the same value.
 - Leave the glob keys out of a rule that must always load, and keep the sibling's always-on keys (*e.g.* `alwaysApply`, `trigger: always_on`).
-- Put a rule for every task in the file that always loads, a convention for one kind of file in a rule with globs, and a procedure for one kind of task in a skill.
 - Check each section of a file that always loads, and move one about a single kind of task to a rule with globs or a skill, once the user agrees.
 
 ## Skills
@@ -26,3 +25,15 @@ These rules apply to a rule file or a skill shipped outside one repository (user
 - Write the `description` of a skill only the user starts (`disable-model-invocation: true`) as a one-line summary.
 - Keep in the body of a skill only the steps and what every run needs, and end each step by saying when the step is done (*e.g.* "Done when ...").
 - Move what only some runs of a skill need to a linked `references/` file.
+
+## Agents
+
+- Copy the frontmatter keys of a sibling agent, and give the agent only the tools its job needs.
+- Write in the agent what it does, when it stops and what its report holds, and leave to the lead's instructions when to start it and on which model.
+- Make the agent run an existing skill instead of repeating the steps of that skill.
+- Repeat in the agent the safety limits its job needs, since some agents start without the rule files.
+
+## Hooks
+
+- Keep the rule behind a hook in the rule files too, since some runtimes run no hook.
+- Say in the message of a hook that blocks a call what the agent should do instead.

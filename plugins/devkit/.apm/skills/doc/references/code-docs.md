@@ -33,6 +33,7 @@ Follow the earlier one in that list for a point where two of them disagree, and 
 - Leave out why you chose the design, and give the reason in the change description.
 - Leave out a list of what the body contains (*e.g.* the entries of a returned map), since such a list soon becomes false.
 - Leave out a step-by-step workflow, and write it in a README or a docs page.
+- Leave out, in the text and in the example, the other functions a caller runs before or after the symbol.
 
 A doc comment the language requires may have several sentences, unlike an inline comment.
 Each sentence must still tell the caller something the signature doesn't.
