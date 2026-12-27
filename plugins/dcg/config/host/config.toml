@@ -1,0 +1,123 @@
+[agents.default]
+trust_level = "low"
+disabled_allowlist = true
+
+[general]
+fail_closed = true
+hook_timeout_ms = 2000
+max_command_bytes = 15000
+self_heal_hook = false # the plugin owns the hook registration
+unverified_decision = "deny"
+
+[history]
+enabled = true
+redaction_mode = "pattern"
+retention_days = 90
+max_size_mb = 500
+
+[heredoc]
+enabled = true # enable scanning for heredocs and inline scripts (python -c, bash -c, etc.).
+timeout_ms = 50
+max_body_bytes = 1048576
+max_body_lines = 10000
+max_heredocs = 10
+fallback_on_parse_error = true
+fallback_on_timeout = true
+
+[packs]
+enabled = [
+    "cicd.github_actions",
+    "cicd.gitlab_ci",
+    "cloud",
+    "containers",
+    "core",
+    "database.bigquery",
+    "database.mongodb",
+    "database.mysql",
+    "database.postgresql",
+    "database.redis",
+    "database.sqlite",
+    "dns",
+    "infrastructure",
+    "kubernetes",
+    "loadbalancer",
+    "messaging.kafka",
+    "messaging.rabbitmq",
+    "monitoring",
+    "package_managers",
+    "platform.github",
+    "platform.gitlab",
+    "remote",
+    "search.elasticsearch",
+    "search.opensearch",
+    "secret_disclosure",
+    "secrets",
+    "storage",
+    "strict_git",
+    "system"
+]
+
+# the strictest match wins, so a command that two packs match gets the stricter level of the two
+[policy]
+default_mode = "deny" # the level of every pack and rule without a line below
+
+[policy.packs]
+"reins.isolated" = "deny"
+"reins.local" = "ask"
+"reins.loss" = "ask"
+"reins.never" = "deny"
+"reins.remote" = "ask"
+
+# rules of the built-in packs for which deny is too strict
+[policy.rules]
+"cicd.github_actions:gh-actions-run-cancel" = "ask" # gh run cancel cancels a running workflow. This is reversible, but may disrupt deployments.
+"cicd.github_actions:gh-actions-workflow-disable" = "ask" # gh workflow disable disables workflows. This is reversible, but can disrupt CI.
+"containers.docker:rm-force" = "ask" # docker rm -f forcibly removes containers, potentially losing data.
+"containers.podman:rm-force" = "ask" # podman rm -f forcibly removes containers, potentially losing data.
+"core.filesystem:find-delete-general" = "ask" # find -delete removes every file it selects.
+"core.filesystem:mv-dynamic-path" = "ask" # mv with a shell-expanded or escaped path cannot be verified before execution.
+"core.filesystem:redirect-truncate-dynamic-path" = "log" # shell redirect to a dynamic or escaped path may truncate a sensitive file and requires human approval.
+"core.filesystem:rm-glob-home" = "ask" # rm with an unexpanded glob under a home directory deletes an unbounded, shell-chosen file set and requires human approval.
+"core.filesystem:rm-r-f-separate" = "ask" # rm with separate -r -f flags is destructive and requires human approval.
+"core.filesystem:rm-recursive-force-long" = "ask" # rm --recursive --force is destructive and requires human approval.
+"core.filesystem:rm-recursive-general" = "ask" # recursive rm can silently remove an entire writable directory tree and requires human approval, even without --force.
+"core.filesystem:rm-rf-general" = "ask" # rm -rf is destructive and requires human approval. Explain what you want to delete and why, then ask the user to run the command manually.
+"core.filesystem:sed-exec-unverified" = "ask" # GNU sed executes shell input that dcg cannot statically verify.
+"core.filesystem:tar-remove-files-general" = "ask" # tar --remove-files deletes source paths after archiving and requires human approval.
+"core.filesystem:truncate-zero-general" = "ask" # truncate with an absolute or shrinking size can destroy file content and requires human approval.
+"core.filesystem:unlink-general" = "ask" # unlink is destructive (POSIX equivalent of rm on a single file) and requires human approval.
+"core.git:branch-delete" = "ask" # git branch -d deletes a branch.
+"database.mongodb:stdin-unverified" = "ask" # mongosh receives indirect input that dcg cannot statically verify.
+"database.mysql:mysqldump-add-drop-table" = "ask" # mysqldump --add-drop-table drops tables before creating them on restore.
+"database.mysql:stdin-unverified" = "ask" # mysql/mariadb receives indirect input that dcg cannot statically verify.
+"database.postgresql:pg-dump-clean" = "ask" # pg_dump --clean drops objects before creating them. This can be destructive on restore.
+"database.postgresql:stdin-unverified" = "ask" # psql receives indirect input that dcg cannot statically verify.
+"database.redis:stdin-unverified" = "ask" # redis-cli receives indirect input that dcg cannot statically verify.
+"database.sqlite:sqlite3-stdin" = "ask" # Running SQL from file could contain destructive commands. Review the file first.
+"database.sqlite:stdin-unverified" = "ask" # sqlite3 receives indirect input that dcg cannot statically verify.
+"dns.generic:dns-dig-zone-transfer" = "ask" # dig AXFR/IXFR zone transfers can exfiltrate full zone data.
+"heredoc.posix:inline-launcher-unverified" = "ask" # Inline interpreter launcher cannot be statically verified: a dynamically assembled executable is followed by an inline-code flag
+"heredoc.posix:substitution-unverified" = "ask" # ambiguous command substitution could not be parsed as POSIX shell syntax
+"package_managers:brew-uninstall" = "ask" # brew uninstall removes packages. Verify no dependent packages are affected.
+"package_managers:pip-system" = "ask" # pip install to system directories requires careful review.
+"package_managers:pip-uninstall" = "ask" # pip uninstall removes installed packages. Verify dependencies before removing.
+"package_managers:pip-url" = "ask" # pip install from URL can install unvetted code. Verify the source first.
+"package_managers:poetry-remove" = "ask" # poetry remove uninstalls a dependency. Verify no critical packages are affected.
+"package_managers:yum-remove" = "ask" # yum/dnf remove removes packages. Verify no critical packages are affected.
+"platform.github:gh-run-cancel" = "ask" # gh run cancel stops a workflow run and may interrupt deployments.
+"remote.rsync:rsync-del-short" = "ask" # rsync --del is a short alias for --delete and is destructive.
+"remote.rsync:rsync-delete" = "ask" # rsync --delete removes destination files not present in source.
+"remote.scp:scp-destination-unverified" = "ask" # scp/pscp has a runtime-dependent or malformed destination that cannot be verified before execution.
+"remote.ssh:ssh-add-delete-all" = "ask" # ssh-add -d/-D removes identities from the SSH agent.
+"remote.ssh:ssh-keygen-remove-host" = "ask" # ssh-keygen -R removes entries from known_hosts file.
+"strict_git:add-all-dot" = "ask" # git add . stages everything including secrets, .env files, and build artifacts. Use 'git add <specific-files>' instead.
+"strict_git:add-all-flag" = "ask" # git add -A/--all stages all changes including secrets, .env files, and build artifacts. Use 'git add <specific-files>' instead.
+"strict_git:cherry-pick" = "ask" # git cherry-pick can introduce duplicate commits. Review carefully.
+"strict_git:commit-amend" = "ask" # git commit --amend rewrites the last commit. Disabled in strict mode.
+"strict_git:push-dynamic-argument" = "ask" # Force push risk: a shell-expanded or escaped git push argument cannot be verified as non-forcing. Use literal remote and refspec arguments in strict mode.
+"strict_git:push-force-any" = "ask" # git push --force-with-lease overwrites the remote branch. The core.git rules still deny a plain force push.
+"strict_git:push-main" = "ask" # Direct push to main is blocked. Use a feature branch and open a Pull Request.
+"strict_git:push-master" = "ask" # Direct push to master is blocked. Use a feature branch and open a Pull Request.
+"strict_git:rebase" = "ask" # git rebase rewrites commit history. Disabled in strict mode.
+"strict_git:submodule-deinit" = "ask" # git submodule deinit removes submodule configuration.
+"strict_git:worktree-remove" = "ask" # git worktree remove deletes a linked working tree.

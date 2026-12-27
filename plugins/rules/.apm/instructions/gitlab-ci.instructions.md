@@ -1,5 +1,4 @@
 ---
-alwaysApply: false
 applyTo: "**/.gitlab-ci.yml,**/.gitlab-ci.yml.*,**/.gitlab-ci.yaml,**/.gitlab-ci.yaml.*,**/.gitlab/**/*.yml,**/.gitlab/**/*.yml.*,**/.gitlab/**/*.yaml,**/.gitlab/**/*.yaml.*"
 description: GitLab CI conventions
 globs: ["**/.gitlab-ci.yml", "**/.gitlab-ci.yml.*", "**/.gitlab-ci.yaml", "**/.gitlab-ci.yaml.*", "**/.gitlab/**/*.yml", "**/.gitlab/**/*.yml.*", "**/.gitlab/**/*.yaml", "**/.gitlab/**/*.yaml.*"]

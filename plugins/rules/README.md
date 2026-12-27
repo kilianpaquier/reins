@@ -94,7 +94,7 @@ apm install "$(pwd)/reins/plugins/rules" -g --target <claude|copilot|...> # inst
 ## Compatibility table
 
 > [!note]
-> A plugin's `rules/` component is only defined in the **Cursor**, **Antigravity** and **Devin** formats.
+> A plugin's `rules/` component is only defined in the **Antigravity** and **Devin** formats.
 >
 > Use the **APM package** install for the other runtimes instead, it writes each runtime's own instruction file(s) in the right place.
 
@@ -105,5 +105,4 @@ apm install "$(pwd)/reins/plugins/rules" -g --target <claude|copilot|...> # inst
 | **Claude Code**  | `.claude-plugin/plugin.json` | -                                     |
 | **Codex**        | `.claude-plugin/plugin.json` | -                                     |
 | **Copilot**      | `plugin.json`                | -                                     |
-| **Cursor**       | `.cursor-plugin/plugin.json` | `rules/*.mdc`                         |
 | **Devin**        | `.claude-plugin/plugin.json` | `rules/*.md`                          |

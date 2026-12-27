@@ -1,5 +1,4 @@
 ---
-alwaysApply: false
 applyTo: "**/*.md,**/*.md.*"
 description: Markdown file conventions
 globs: ["**/*.md", "**/*.md.*"]

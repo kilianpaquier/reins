@@ -1,5 +1,4 @@
 ---
-alwaysApply: false
 applyTo: "**/src/test/**/*.java,**/src/test/**/*.java.*,**/*Test.java,**/*Test.java.*"
 description: Java test file conventions
 globs: ["**/src/test/**/*.java", "**/src/test/**/*.java.*", "**/*Test.java", "**/*Test.java.*"]

@@ -1,5 +1,4 @@
 ---
-alwaysApply: true
 description: Global AI agent behavior rules
 trigger: always_on
 # applyTo/globs/paths absent on purpose: absence is what makes this load at launch.

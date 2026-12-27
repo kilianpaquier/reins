@@ -20,6 +20,10 @@ marketplace:
     url: https://kilianpaquier.dev
 
   packages:
+    - category: hooks
+      name: dcg
+      source: ./plugins/dcg
+
     - category: hybrid
       name: devkit
       source: ./plugins/devkit

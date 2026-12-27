@@ -6,6 +6,13 @@
   },
   "plugins": [
     {
+      "name": "dcg",
+      "description": "Block destructive shell and git commands before they run",
+      "version": "0.1.0",
+      "category": "hooks",
+      "source": "./plugins/dcg"
+    },
+    {
       "name": "devkit",
       "description": "AI-powered skills and agents for software development, code review, and documentation",
       "version": "0.16.0",
@@ -29,7 +36,7 @@
     {
       "name": "schema-converter",
       "description": "A skill suite to transform JSON schemas into their language equivalents",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "category": "skills",
       "source": "./plugins/schema-converter"
     }

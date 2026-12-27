@@ -1,5 +1,4 @@
 ---
-alwaysApply: false
 applyTo: "**/*.ts,**/*.ts.*,**/*.tsx,**/*.tsx.*,**/*.js,**/*.js.*,**/*.jsx,**/*.jsx.*,**/*.mjs,**/*.mjs.*"
 description: TypeScript / JavaScript conventions
 globs: ["**/*.ts", "**/*.ts.*", "**/*.tsx", "**/*.tsx.*", "**/*.js", "**/*.js.*", "**/*.jsx", "**/*.jsx.*", "**/*.mjs", "**/*.mjs.*"]

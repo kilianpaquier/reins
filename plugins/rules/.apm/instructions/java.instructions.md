@@ -1,5 +1,4 @@
 ---
-alwaysApply: false
 applyTo: "**/*.java,**/*.java.*"
 description: Java conventions
 globs: ["**/*.java", "**/*.java.*"]

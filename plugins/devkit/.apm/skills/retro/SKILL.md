@@ -39,7 +39,6 @@ Find why the user had to correct the agent in past sessions, and plan the fixes.
 | **Claude Code**                                                           | `$CLAUDE_CONFIG_DIR/projects/<cwd slug>/<session>.jsonl`, default `~/.claude/projects/`           |
 | [**Codex**](https://openai.com/codex)                                     | `$CODEX_HOME/sessions/` and `$CODEX_HOME/archived_sessions/`, default `~/.codex/`                 |
 | [**Copilot CLI**](https://docs.github.com/en/copilot/how-tos/copilot-cli) | `~/.copilot/session-state/`                                                                       |
-| [**Cursor**](https://cursor.com) CLI                                      | `~/.cursor/projects/`                                                                             |
 | [**Antigravity**](https://antigravity.google)                             | `~/.gemini/antigravity/`, `~/.gemini/antigravity-ide/`, `~/.gemini/antigravity-cli/`              |
 | [**Devin**](https://devin.ai) CLI                                         | `~/.local/share/devin/` (**Linux**), `~/Library/Application Support/devin/` (**macOS**)           |
 | [**Hermes Agent**](https://hermes-agent.nousresearch.com)                 | `~/.hermes/sessions/` (**Linux** and **macOS**), `~/AppData/Local/hermes/sessions/` (**Windows**) |

@@ -1,5 +1,4 @@
 ---
-alwaysApply: false
 applyTo: "**/AGENTS.md,**/AGENTS.md.*,**/CLAUDE.md,**/CLAUDE.md.*,**/GEMINI.md,**/GEMINI.md.*,**/copilot-instructions.md,**/copilot-instructions.md.*,**/*.instructions.md,**/*.instructions.md.*,**/*.prompt.md,**/*.prompt.md.*,**/*.agent.md,**/*.agent.md.*,**/*.mdc,**/*.mdc.*,**/skills/**/*.md,**/skills/**/*.md.*,**/agents/*.md,**/agents/*.md.*,**/commands/**/*.md,**/commands/**/*.md.*,**/.claude/rules/**/*.md,**/.claude/rules/**/*.md.*"
 description: Agent doc conventions (AGENTS.md, rule files, skills)
 globs: ["**/AGENTS.md", "**/AGENTS.md.*", "**/CLAUDE.md", "**/CLAUDE.md.*", "**/GEMINI.md", "**/GEMINI.md.*", "**/copilot-instructions.md", "**/copilot-instructions.md.*", "**/*.instructions.md", "**/*.instructions.md.*", "**/*.prompt.md", "**/*.prompt.md.*", "**/*.agent.md", "**/*.agent.md.*", "**/*.mdc", "**/*.mdc.*", "**/skills/**/*.md", "**/skills/**/*.md.*", "**/agents/*.md", "**/agents/*.md.*", "**/commands/**/*.md", "**/commands/**/*.md.*", "**/.claude/rules/**/*.md", "**/.claude/rules/**/*.md.*"]

@@ -1,5 +1,4 @@
 ---
-alwaysApply: false
 applyTo: "**/*.tf,**/*.tf.*,**/*.tofu,**/*.tofu.*,**/*.tfvars,**/*.tfvars.*"
 description: Terraform / OpenTofu conventions
 globs: ["**/*.tf", "**/*.tf.*", "**/*.tofu", "**/*.tofu.*", "**/*.tfvars", "**/*.tfvars.*"]

@@ -1,5 +1,4 @@
 ---
-alwaysApply: false
 applyTo: "**/*_test.*,**/*.test.*,**/*.spec.*,**/test_*.py,**/*Test.java,**/*Test.java.*,**/src/test/**/*.java,**/src/test/**/*.java.*,**/*.bats"
 description: Language-neutral test file conventions
 globs: ["**/*_test.*", "**/*.test.*", "**/*.spec.*", "**/test_*.py", "**/*Test.java", "**/*Test.java.*", "**/src/test/**/*.java", "**/src/test/**/*.java.*", "**/*.bats"]

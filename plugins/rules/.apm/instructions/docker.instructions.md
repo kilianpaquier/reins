@@ -1,5 +1,4 @@
 ---
-alwaysApply: false
 applyTo: "**/Dockerfile,**/Dockerfile.*,**/*.dockerfile,**/*.dockerfile.*"
 description: Dockerfile conventions
 globs: ["**/Dockerfile", "**/Dockerfile.*", "**/*.dockerfile", "**/*.dockerfile.*"]

@@ -113,5 +113,4 @@ npx skills add kilianpaquier/reins/plugins/devkit -g
 | **Claude Code** | `.claude-plugin/plugin.json` |
 | **Codex**       | `.claude-plugin/plugin.json` |
 | **Copilot**     | `plugin.json`                |
-| **Cursor**      | `.cursor-plugin/plugin.json` |
 | **Devin**       | `.claude-plugin/plugin.json` |

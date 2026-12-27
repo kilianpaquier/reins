@@ -1,5 +1,4 @@
 ---
-alwaysApply: false
 applyTo: "**/*.*sh,**/*.*sh.*,**/bin/*"
 description: Shell script conventions
 globs: ["**/*.*sh", "**/*.*sh.*", "**/bin/*"]

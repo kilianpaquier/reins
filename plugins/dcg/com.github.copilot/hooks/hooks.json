@@ -1,0 +1,18 @@
+{
+    "version": 1,
+    "description": "Block destructive shell and git commands before they run",
+    "hooks": {
+        "PreToolUse": [
+            {
+                "type": "command",
+                "matcher": "Bash",
+                "bash": "dcg",
+                "env": {
+                    "DCG_CONFIG": "${PLUGIN_ROOT}/config/${REINS_DCG_PROFILE:-host}/config.toml",
+                    "DCG_CUSTOM_PATHS": "${PLUGIN_ROOT}/config/packs/*.yaml,~/.config/dcg/packs/*.yaml"
+                },
+                "powershell": "dcg"
+            }
+        ]
+    }
+}

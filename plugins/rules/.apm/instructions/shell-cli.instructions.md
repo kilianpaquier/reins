@@ -1,5 +1,4 @@
 ---
-alwaysApply: false
 applyTo: "**/bin/*"
 description: Shell CLI conventions
 globs: ["**/bin/*"]

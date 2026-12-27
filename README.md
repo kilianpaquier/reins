@@ -21,6 +21,7 @@ The `reins` plugin marketplace lists plugins for the major agent runtimes, and e
 
 | Name                                         | Kind           | Description                                                                                      |
 | -------------------------------------------- | -------------- | ------------------------------------------------------------------------------------------------ |
+| [dcg](plugins/dcg)                           | Hook           | Block destructive shell and git commands before they run                                         |
 | [devkit](plugins/devkit)                     | Skills, Agents | AI-powered skills and agents for software development, code review, and documentation            |
 | [exam-drill](plugins/exam-drill)             | Skill          | Endless certification drilling with real exam-format questions built from official documentation |
 | [rules](plugins/rules)                       | Instructions   | Global AI agent behavior rules and per-language coding conventions                               |

@@ -52,7 +52,6 @@ npx skills add kilianpaquier/reins/plugins/exam-drill -g
 | **Claude Code** | `.claude-plugin/plugin.json` |
 | **Codex**       | `.claude-plugin/plugin.json` |
 | **Copilot**     | `plugin.json`                |
-| **Cursor**      | `plugin.json`                |
 | **Devin**       | `.claude-plugin/plugin.json` |
 
 ## Limitations

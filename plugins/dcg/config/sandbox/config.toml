@@ -1,0 +1,133 @@
+[agents.default]
+trust_level = "low"
+disabled_allowlist = true
+
+[general]
+fail_closed = true
+hook_timeout_ms = 2000
+max_command_bytes = 15000
+self_heal_hook = false # the plugin owns the hook registration
+unverified_decision = "deny"
+
+[history]
+enabled = false
+
+[packs]
+enabled = [
+    "cicd.github_actions",
+    "cicd.gitlab_ci",
+    "cloud",
+    "database.bigquery",
+    "dns",
+    "infrastructure",
+    "kubernetes",
+    "loadbalancer.elb",
+    "messaging.kafka",
+    "messaging.rabbitmq",
+    "monitoring",
+    "package_managers",
+    "platform.github",
+    "platform.gitlab",
+    "remote",
+    "search.elasticsearch",
+    "search.opensearch",
+    "secret_disclosure",
+    "secrets",
+    "storage",
+    "strict_git"
+]
+
+# the strictest match wins, so a command that two packs match gets the stricter level of the two
+[policy]
+default_mode = "deny" # the level of every pack and rule without a line below
+
+[policy.packs]
+"reins.isolated" = "log"
+"reins.local" = "log"
+"reins.loss" = "ask"
+"reins.never" = "deny"
+"reins.remote" = "ask"
+
+# built-in packs of local commands, where dcg still denies a critical rule that has no line below
+"core.filesystem" = "log"
+"core.git" = "log"
+"heredoc.posix" = "log"
+"heredoc.shell" = "log"
+"strict_git" = "log"
+
+# inline scripts, whose critical rules log can't relax
+"heredoc.bash" = "ask"
+"heredoc.go" = "ask"
+"heredoc.javascript" = "ask"
+"heredoc.perl" = "ask"
+"heredoc.php" = "ask"
+"heredoc.powershell" = "ask"
+"heredoc.python" = "ask"
+"heredoc.ruby" = "ask"
+"heredoc.typescript" = "ask"
+
+[policy.rules]
+# uncommitted work, since the repository is mounted from the host
+"core.git:checkout-discard" = "ask" # git checkout -- discards uncommitted changes permanently. Use 'git stash' first.
+"core.git:checkout-discard-cwd" = "ask" # git checkout . discards all uncommitted changes in the path. Use 'git stash' first.
+"core.git:checkout-force" = "ask" # git checkout --force discards uncommitted changes.
+"core.git:checkout-ref-discard" = "ask" # git checkout <ref> -- <path> overwrites working tree. Use 'git stash' first.
+"core.git:clean-force" = "ask" # git clean -f removes untracked files permanently.
+"core.git:reset-hard" = "ask" # git reset --hard destroys uncommitted changes.
+"core.git:reset-merge" = "ask" # git reset --merge can lose uncommitted changes.
+"core.git:restore-worktree" = "ask" # git restore discards uncommitted changes.
+"core.git:restore-worktree-explicit" = "ask" # git restore --worktree discards uncommitted changes.
+"core.git:switch-discard" = "ask" # git switch --discard-changes discards uncommitted changes.
+
+# git history, which an agent has no reason to destroy
+"core.git:filter-branch" = "deny" # git filter-branch rewrites repository history and can permanently drop commits.
+"core.git:lfs-migrate-rewrite" = "deny" # git lfs migrate rewrites repository history.
+"core.git:read-tree-reset" = "deny" # git read-tree --reset overwrites the index and can overwrite the working tree.
+"core.git:reflog-expire-now" = "deny" # git reflog expire --expire=now removes the ability to recover lost commits.
+"core.git:stash-drop" = "deny" # git stash drop deletes a single stash. Recoverable via `git fsck` (unreachable objects).
+"core.git:update-ref-delete" = "deny" # git update-ref -d deletes a ref.
+"strict_git:filter-branch" = "deny" # git filter-branch rewrites the whole history.
+"strict_git:filter-repo" = "deny" # git filter-repo rewrites the whole history.
+"strict_git:gc-aggressive" = "deny" # git gc --prune=now or --aggressive can remove recoverable objects.
+"strict_git:reflog-expire" = "deny" # git reflog expire removes the ability to recover lost commits.
+
+# files outside the repository, which are the sandbox's own copies
+"core.filesystem:credential-file-write" = "ask" # Writes a credential or shell startup file
+"core.filesystem:dd-overwrite-root-home" = "ask" # dd overwriting a root, home or system path
+"core.filesystem:find-delete-root-home" = "ask" # find -delete on a root, home or system path
+"core.filesystem:mv-sensitive-source-root-home" = "ask" # mv of a root, home or system path
+"core.filesystem:redirect-truncate-root-home" = "ask" # shell redirect to a root, home or system path
+"core.filesystem:rm-r-f-separate-root-home" = "ask" # rm -r -f on a root, home or system path
+"core.filesystem:rm-recursive-force-root-home" = "ask" # rm --recursive --force on a root, home or system path
+"core.filesystem:rm-recursive-root-home" = "ask" # rm -r on a root, home or system path
+"core.filesystem:rm-rf-root-home" = "ask" # rm -rf on a root, home or system path
+"core.filesystem:shred-root-home" = "ask" # shred on a root, home or system path
+"core.filesystem:tar-remove-files-root-home" = "ask" # tar --remove-files on a root, home or system path
+"core.filesystem:truncate-zero-root-home" = "ask" # truncate on a root, home or system path
+"core.filesystem:unlink-root-home" = "ask" # unlink on a root, home or system path
+
+# local installs and removals, from a built-in pack that also covers publishing
+"package_managers:apt-remove" = "log" # apt remove/purge/autoremove removes packages. Verify no critical packages are affected.
+"package_managers:brew-uninstall" = "log" # brew uninstall removes packages. Verify no dependent packages are affected.
+"package_managers:pip-system" = "log" # pip install to system directories requires careful review.
+"package_managers:pip-uninstall" = "log" # pip uninstall removes installed packages. Verify dependencies before removing.
+"package_managers:pip-url" = "log" # pip install from URL can install unvetted code. Verify the source first.
+"package_managers:poetry-remove" = "log" # poetry remove uninstalls a dependency. Verify no critical packages are affected.
+"package_managers:yum-remove" = "log" # yum/dnf remove removes packages. Verify no critical packages are affected.
+
+# remote refs, from a built-in pack that mostly covers local git
+"strict_git:push-delete" = "deny" # git push --delete removes refs from the remote. Disabled in strict mode.
+"strict_git:push-delete-refspec" = "deny" # git push <remote> :<ref> (empty source) deletes the ref from the remote. Disabled in strict mode.
+"strict_git:push-mirror" = "deny" # git push --mirror force-updates and deletes remote refs. Disabled in strict mode.
+"strict_git:push-prune" = "deny" # git push --prune deletes remote refs that have no local counterpart. Disabled in strict mode.
+
+# rules of the built-in packs for which deny is too strict
+"cicd.github_actions:gh-actions-run-cancel" = "ask" # gh run cancel cancels a running workflow. This is reversible, but may disrupt deployments.
+"cicd.github_actions:gh-actions-workflow-disable" = "ask" # gh workflow disable disables workflows. This is reversible, but can disrupt CI.
+"dns.generic:dns-dig-zone-transfer" = "ask" # dig AXFR/IXFR zone transfers can exfiltrate full zone data.
+"platform.github:gh-run-cancel" = "ask" # gh run cancel stops a workflow run and may interrupt deployments.
+"remote.rsync:rsync-del-short" = "ask" # rsync --del is a short alias for --delete and is destructive.
+"remote.rsync:rsync-delete" = "ask" # rsync --delete removes destination files not present in source.
+"remote.scp:scp-destination-unverified" = "ask" # scp/pscp has a runtime-dependent or malformed destination that cannot be verified before execution.
+"remote.ssh:ssh-add-delete-all" = "ask" # ssh-add -d/-D removes identities from the SSH agent.
+"remote.ssh:ssh-keygen-remove-host" = "ask" # ssh-keygen -R removes entries from known_hosts file.

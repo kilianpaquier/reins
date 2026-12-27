@@ -1,5 +1,4 @@
 ---
-alwaysApply: false
 applyTo: "**/*_test.go,**/*_test.go.*"
 description: Go test file conventions
 globs: ["**/*_test.go", "**/*_test.go.*"]

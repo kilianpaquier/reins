@@ -1,0 +1,580 @@
+# Commands that are the user's alone. Both profiles deny them.
+# A command that an agent is unlikely to need belongs here too, since a bad instruction could be behind it.
+#
+# Pieces that most regexes share:
+# - (?:^|[^\w-])tool or (?<![\w-])tool: the name of the tool, and not the end of a longer word
+# - (?: \s+ -\S+ (?: \s+ ... )? )*: the flags before the subcommand, each with a value or not
+# - [^;&|\n]*: the rest of the same command
+# In the comments, passes means that the rule doesn't match. Another rule may still do.
+# The executables lists hold bwrap, rtk and srt, since they run the tool they are given.
+
+schema_version: 1
+
+id: reins.never
+name: never
+version: 0.0.0
+description: Commands that are the user's alone, such as publishing, infrastructure changes, merges and token reads.
+
+# dcg skips this pack unless one of these words appears in the command
+keywords: [
+  gh, git, glab,
+  buildah, dc, docker, oras, pc, podman, skopeo,
+  argocd, helm, k, kubectl,
+  ansible-playbook, pulumi, terraform, tf, tofu,
+  aws, az, gcloud, netlify,
+  just, make, mise, task,
+  bun, npm, pnpm, yarn,
+  uv,
+  go, goreleaser,
+  cargo,
+  mvn, mvnd, mvnw,
+  nuget,
+  chezmoi, ctx7, dcg
+]
+
+# every rule has the same severity, since the profiles set one level for the whole pack
+destructive_patterns:
+  #############################
+  #            GIT            #
+  #############################
+  # matches: git config core.hooksPath x, git config --global alias.a '!sh', git config set core.pager x
+  # matches: git config mergetool.x.cmd y
+  # passes: git config --get core.hooksPath, git config core.pager, git config alias.st status
+  # passes: git config pager.log false
+  - name: git-config-exec-write
+    description: Writes a git config key that makes git run a command
+    explanation: Ask the user to run it, since every later git call in the repository would run that command.
+    executables: [bwrap, git, rtk, srt]
+    pattern: |-
+      (?xi)
+      (?<![\w.-]) git
+      (?: \s+ (?: # its flags, where the first ones take a value that is never read as the subcommand
+          (?: -[Cc] | --(?: attr-source | config-env | git-dir | namespace | super-prefix | work-tree ) )
+          (?: = | \s+ ) (?: \$\([^()]*\) | [^\s"'\\] | \\. | "[^"]*" | '[^']*' )+
+        | (?! (?: -[Cc] | --(?: attr-source | config-env | git-dir | namespace | super-prefix | work-tree ) )
+              (?= [\s=] | $ ) )
+          -{1,2}[A-Za-z][\w-]* (?: = (?: \$\([^()]*\) | [^\s"'\\] | \\. | "[^"]*" | '[^']*' )+ )?
+      ) )*
+      \s+ config (?![\w-])
+      (?! # reading or removing a key passes
+          (?: \s+ (?:
+              --(?: bool | global | int | local | null | path | show-origin | show-scope | system | worktree ) | -z
+            | (?: --(?: blob | file | type ) | -f ) (?: = | \s+ ) [^\s;&|]+
+          ) )*
+          \s+
+          (?: --(?: get | get-all | get-regexp | get-urlmatch | list | unset | unset-all ) | -l | get | list | unset )
+          (?![\w.-])
+      )
+      [^;&|\n]*? \s ["']?
+      (?:
+          (?: alias\. [^=\s]+ | submodule\. \S+ \.update ) ["']? \s+ ["']? ! # a value that runs a shell command
+        |
+          (?:
+              core\. (?: askpass | editor | fsmonitor | gitproxy | hookspath | pager | sshcommand )
+            | credential\. (?: \S* \. )? helper
+            | diff\. (?: \S* \. )? (?: command | external | textconv )
+            | (?: browser | difftool | guitool | man | mergetool | trailer ) \. \S+ \. (?: cmd | command | path )
+            | filter\. \S+ \. (?: clean | process | smudge )
+            | gpg\. (?: \S* \. )? (?: defaultkeycommand | program )
+            | include (?: if\. \S+ )? \.path
+            | interactive\.difffilter
+            | merge\. \S+ \.driver
+            | pager\. \S+ (?! \s+ (?: false | true ) \b )
+            | sequence\.editor
+          )
+          ["']? \s+ [^\s;&|<>)\d] # followed by a value
+      )
+
+  # matches: git credential fill, git credential-store get
+  - name: git-credential
+    description: Prints a password or a token that git stores
+    explanation: Ask the user to run it in their own terminal.
+    executables: [bwrap, git, rtk, srt]
+    pattern: |-
+      (?x)
+      (?<![\w.-]) git
+      (?: \s+ (?: # its flags, where the first ones take a value that is never read as the subcommand
+          (?: -[Cc] | --(?: attr-source | config-env | git-dir | namespace | super-prefix | work-tree ) )
+          (?: = | \s+ ) (?: \$\([^()]*\) | [^\s"'\\] | \\. | "[^"]*" | '[^']*' )+
+        | (?! (?: -[Cc] | --(?: attr-source | config-env | git-dir | namespace | super-prefix | work-tree ) )
+              (?= [\s=] | $ ) )
+          -{1,2}[A-Za-z][\w-]* (?: = (?: \$\([^()]*\) | [^\s"'\\] | \\. | "[^"]*" | '[^']*' )+ )?
+      ) )*
+      \s+ credential (?: \s+ fill | -\S+ \s+ (?: \S+ \s+ )*? get ) (?![\w-])
+
+  # matches: git reflog delete x
+  # passes: git reflog, git reflog show
+  # the strict_git pack of dcg covers git reflog expire
+  - name: git-reflog-write
+    description: Deletes reflog entries
+    executables: [bwrap, git, rtk, srt]
+    pattern: |-
+      (?x)
+      (?<![\w.-]) git
+      (?: \s+ (?: # its flags, where the first ones take a value that is never read as the subcommand
+          (?: -[Cc] | --(?: attr-source | config-env | git-dir | namespace | super-prefix | work-tree ) )
+          (?: = | \s+ ) (?: \$\([^()]*\) | [^\s"'\\] | \\. | "[^"]*" | '[^']*' )+
+        | (?! (?: -[Cc] | --(?: attr-source | config-env | git-dir | namespace | super-prefix | work-tree ) )
+              (?= [\s=] | $ ) )
+          -{1,2}[A-Za-z][\w-]* (?: = (?: \$\([^()]*\) | [^\s"'\\] | \\. | "[^"]*" | '[^']*' )+ )?
+      ) )*
+      \s+ reflog \s+ (?: delete | drop ) (?![\w-])
+
+  - name: git-replace
+    description: Rewrites what a commit resolves to
+    explanation: Ask the user to run it, since it changes what a commit shows to everyone who fetches it.
+    executables: [bwrap, git, rtk, srt]
+    pattern: |-
+      (?x)
+      (?<![\w.-]) git
+      (?: \s+ (?: # its flags, where the first ones take a value that is never read as the subcommand
+          (?: -[Cc] | --(?: attr-source | config-env | git-dir | namespace | super-prefix | work-tree ) )
+          (?: = | \s+ ) (?: \$\([^()]*\) | [^\s"'\\] | \\. | "[^"]*" | '[^']*' )+
+        | (?! (?: -[Cc] | --(?: attr-source | config-env | git-dir | namespace | super-prefix | work-tree ) )
+              (?= [\s=] | $ ) )
+          -{1,2}[A-Za-z][\w-]* (?: = (?: \$\([^()]*\) | [^\s"'\\] | \\. | "[^"]*" | '[^']*' )+ )?
+      ) )*
+      \s+ replace (?![\w-])
+
+  - name: git-rm-mv
+    description: git rm and git mv are denied, use plain rm and mv instead
+    explanation: Run plain rm or mv on the files, and leave the staging to the user.
+    executables: [bwrap, git, rtk, srt]
+    pattern: |-
+      (?x)
+      (?<![\w.-]) git
+      (?: \s+ (?: # its flags, where the first ones take a value that is never read as the subcommand
+          (?: -[Cc] | --(?: attr-source | config-env | git-dir | namespace | super-prefix | work-tree ) )
+          (?: = | \s+ ) (?: \$\([^()]*\) | [^\s"'\\] | \\. | "[^"]*" | '[^']*' )+
+        | (?! (?: -[Cc] | --(?: attr-source | config-env | git-dir | namespace | super-prefix | work-tree ) )
+              (?= [\s=] | $ ) )
+          -{1,2}[A-Za-z][\w-]* (?: = (?: \$\([^()]*\) | [^\s"'\\] | \\. | "[^"]*" | '[^']*' )+ )?
+      ) )*
+      \s+ (?: mv | rm ) (?![\w-])
+
+  #############################
+  #          FORGES           #
+  #############################
+  # matches: gh pr merge 1, gh -R x/y pr merge 1, gh auth token, gh auth status -at, gh config get oauth_token
+  # matches: gh codespace list
+  # passes: gh pr view 1, gh auth status, gh config get editor
+  # a merge through gh api only asks, with the remote pack
+  - name: gh-user-only
+    description: Merges a pull request, prints the gh token or runs a gh subcommand that agents don't use
+    explanation: Ask the user to run it in their own terminal.
+    executables: [bwrap, gh, rtk, srt]
+    pattern: |-
+      (?x)
+      (?<![\w-]) gh
+      (?: \s+ (?: # its flags, where the first ones take a value that is never read as the subcommand
+          (?: -R | --(?: hostname | repo ) )
+          (?: = | \s+ ) (?: \$\([^()]*\) | [^\s"'\\] | \\. | "[^"]*" | '[^']*' )+
+        | (?! (?: -R | --(?: hostname | repo ) ) (?= [\s=] | $ ) )
+          -{1,2}[A-Za-z][\w-]* (?: = (?: \$\([^()]*\) | [^\s"'\\] | \\. | "[^"]*" | '[^']*' )+ )?
+      ) )*
+      \s+
+      (?:
+          (?: agents? | agent-tasks? | at | attestation | codespace | copilot | cs | preview | skills? )
+        | pr (?: \s+ -\S+ (?: \s+ (?: "[^"]*" | '[^']*' | \$\([^()]*\) | [^-\s]\S* ) )? )* \s+ merge
+        | auth (?: \s+ -\S+ (?: \s+ (?: "[^"]*" | '[^']*' | \$\([^()]*\) | [^-\s]\S* ) )? )* \s+
+          (?: git-credential | token | status \b [^;&|\n]* \s (?: -[a-z]*t | --show-token ) )
+        | config \s+ get \b [^;&|\n]* \s \w*token
+      )
+      (?![\w-])
+
+  # matches: glab mr merge 1, glab mr accept 1, glab auth status -at, glab config get token, glab duo ask
+  # passes: glab mr view 1, glab auth status, glab config get editor
+  # a merge through glab api only asks, with the remote pack
+  - name: glab-user-only
+    description: Merges a merge request, prints the glab token or runs a glab subcommand that agents don't use
+    explanation: Ask the user to run it in their own terminal.
+    executables: [bwrap, glab, rtk, srt]
+    pattern: |-
+      (?x)
+      (?<![\w-]) glab
+      (?:
+          \b [^;&|\n]*? \s config \b [^;&|\n]*? \s get \b [^;&|\n]* \s \w*token
+        |
+          (?: \s+ (?: # its flags, where the first ones take a value that is never read as the subcommand
+              (?: -[Rg] | --(?: group | hostname | repo ) )
+              (?: = | \s+ ) (?: \$\([^()]*\) | [^\s"'\\] | \\. | "[^"]*" | '[^']*' )+
+            | (?! (?: -[Rg] | --(?: group | hostname | repo ) ) (?= [\s=] | $ ) )
+              -{1,2}[A-Za-z][\w-]* (?: = (?: \$\([^()]*\) | [^\s"'\\] | \\. | "[^"]*" | '[^']*' )+ )?
+          ) )*
+          \s+
+          (?:
+              (?: artifact-registry | cluster | dependency-firewall | duo | mcp | orbit | runner-controller | stack )
+            | mr (?: \s+ -\S+ (?: \s+ (?: "[^"]*" | '[^']*' | \$\([^()]*\) | [^-\s]\S* ) )? )* \s+ (?: accept | merge )
+            | auth (?: \s+ -\S+ (?: \s+ (?: "[^"]*" | '[^']*' | \$\([^()]*\) | [^-\s]\S* ) )? )* \s+
+              (?: docker-helper | token | status \b [^;&|\n]* \s (?: -[a-z]*t | --show-token ) )
+          )
+      )
+      (?![\w-])
+
+  #############################
+  #        PUBLISHING         #
+  #############################
+  # the package_managers pack of dcg covers npm, pnpm, yarn, cargo, gem, poetry, gradle and most of maven
+  # matches: docker push x, docker build --push ., docker compose publish x, buildah push x, helm push x oci://y
+  # matches: oras copy a b, skopeo copy dir:a docker://b, dc push, pc push
+  # passes: docker build ., oras manifest fetch x, skopeo copy docker://a dir:b, dc up
+  - name: image-push
+    description: Changes an image or a chart in a registry
+    executables: [
+      buildah, bwrap, dc, docker, docker-buildx, docker-compose, helm, oras, pc, podman, podman-compose, podman-remote,
+      rtk, skopeo, srt
+    ]
+    pattern: |-
+      (?x)
+      (?: ^ | [^\w-] )
+      (?: docker (?: -buildx | -compose )? | podman (?: -compose | -remote )? | buildah | dc | pc ) \b
+      [^;&|\n]* \s
+      (?:
+          push | --push
+        | (?: -o | --output ) [=\s]+ \S* (?: type=registry | push=true )
+        | imagetools \s+ create
+      )
+      (?: [^\w-] | $ )
+      |
+      (?: ^ | [^\w-] ) (?: docker (?: -compose | \s+ compose ) | dc ) \b [^;&|\n]*? \s publish (?: [^\w-] | $ )
+      |
+      (?: ^ | [^\w-] ) helm \b
+      (?: \s+ -\S+ (?: \s+ (?: "[^"]*" | '[^']*' | \$\([^()]*\) | [^-\s]\S* ) )? )*
+      \s+ push (?: [^\w-] | $ )
+      |
+      (?: ^ | [^\w-] )
+      (?:
+          oras \b [^;&|\n]*? \s (?: attach | copy | cp | delete | push | tag )
+        | skopeo \b [^;&|\n]*? \s (?: delete | sync )
+      )
+      (?: [^\w-] | $ )
+      |
+      (?: ^ | [^\w-] ) skopeo \b [^;&|\n]*? \s copy \b [^;&|\n]* \s # to a registry, whatever the source
+      (?: containers-storage | dir | docker | docker-archive | docker-daemon | oci | oci-archive ) : \S+
+      [^;&|\n]* \s docker://
+
+  # matches: make deploy, just docker-push, task app:deploy, mise run deploy, npm run release, yarn deploy
+  # matches: pnpm --filter api release
+  # passes: make -n deploy, make build-release, npm run test:release, npm run test -- release.spec.ts
+  # it only reads the name of the task, which may run anything
+  - name: deploy-task
+    description: Runs a deployment, a release or a push task
+    explanation: &terminal Ask the user to run it in their own terminal.
+    executables: [bun, bwrap, corepack, just, make, mise, npm, pnpm, rtk, srt, task, yarn]
+    pattern: |-
+      (?x)
+      (?<![\w-])
+      (?= # only saves regex steps on long scripts
+          (?: bun | just | make | mise | npm | pnpm | task | yarn ) \b [^\n]*
+          (?: apply | deploy | destroy | publish | push | release | rollback | upload )
+      )
+      (?:
+          (?: just | make | task ) \b
+          (?! # a dry run passes, with the flag out of quotes and before a bare --
+              (?: \s+ (?! -- (?: \s | $ ) ) (?: "[^"]*" | '[^']*' | [^\s"';&|] )+ )*?
+              \s+ (?: -n | --dry-run ) (?! =false ) (?![\w-])
+          )
+          (?: \s+ (?! -- (?: \s | $ ) ) [^\s;&|]+ )*? \s+ # other targets, up to a bare --
+          (?! (?: build | check | lint | test ) [-_:/] ) (?: [\w.]* [-_:/]+ )*
+          (?: apply | deploy | destroy | publish | push | release | rollback | undeploy | upload )
+          (?: [-_:] [\w:.-]* )? (?= [\s;&|)"'] | $ )
+        |
+          (?:
+              mise \b
+              (?: \s+ -\S+ (?: \s+ (?: "[^"]*" | '[^']*' | \$\([^()]*\) | [^-\s]\S* ) )? )*
+              \s+ (?: tasks \s+ )? (?: r | run )
+            | (?: bun | npm | pnpm | yarn ) \b
+              (?: \s+ -\S+ (?: \s+ (?: "[^"]*" | '[^']*' | \$\([^()]*\) | [^-\s]\S* ) )? )*
+              \s+
+              (?: workspace \s+ \S+ \s+ )? (?: run | run-script | rum | urn )
+          )
+          (?: \s+ -\S+ (?: \s+ (?: "[^"]*" | '[^']*' | \$\([^()]*\) | [^-\s]\S* ) )? )*? \s+
+          (?! (?: build | check | lint | test ) [-_:/] ) (?: [\w.]* [-_:/]+ )*
+          (?: apply | deploy | destroy | publish | push | release | rollback | undeploy | upload )
+          (?: [-_:] [\w:.-]* )? (?= [\s;&|)"'] | $ )
+        |
+          (?: bun | mise | pnpm | yarn ) \b # which run a script without the word run
+          (?: \s+ -\S+ (?: \s+ (?: "[^"]*" | '[^']*' | \$\([^()]*\) | [^-\s]\S* ) )? )* \s+
+          (?: workspace \s+ \S+ \s+ )? (?! publish (?![\w:-]) )
+          (?! (?: build | check | lint | test ) [-_:/] ) (?: [\w.]* [-_:/]+ )*
+          (?: apply | deploy | destroy | publish | push | release | rollback | undeploy | upload )
+          (?: [-_:] [\w:.-]* )? (?= [\s;&|)"'] | $ )
+      )
+
+  # matches: mvn release:prepare, ./mvnw release:stage, mvnd deploy
+  # mvnd has verbs of its own here, since dcg only covers mvn and mvnw
+  - name: mvn-release
+    description: Releases or publishes a maven project
+    executables: [bwrap, mvn, mvnd, mvnw, rtk, srt]
+    pattern: |-
+      (?x)
+      (?: ^ | [^\w-] )
+      (?:
+          mvn[dw]? \b [^;&|\n]* \s release: (?: branch | prepare | rollback | stage )
+        | mvnd \b [^;&|\n]* \s (?: deploy | release:perform )
+      )
+      \b
+
+  # matches: uv publish, goreleaser release, dotnet nuget push x, glab repo publish catalog x
+  # passes: uv publish --dry-run, goreleaser release --snapshot, uv build, glab help repo publish
+  - name: package-publish
+    description: Publishes a package or a release
+    explanation: Run the dry run, and ask the user to publish it in their own terminal.
+    executables: [
+      bun, bwrap, dotnet, glab, goreleaser, nuget, pipx, python, python3, python3.11, python3.12, python3.13,
+      python3.14, rtk, srt, uv, uvx
+    ]
+    pattern: |-
+      (?x)
+      (?<![\w-])
+      (?= # only saves regex steps on long scripts
+          (?: bun | glab | goreleaser | nuget | uv ) \b
+      )
+      (?:
+          (?: bun | uv ) \b
+          (?: \s+ -\S+ (?: \s+ (?: "[^"]*" | '[^']*' | \$\([^()]*\) | [^-\s]\S* ) )? )*?
+          \s+ publish
+        | goreleaser \b
+          (?: \s+ -\S+ (?: \s+ (?: "[^"]*" | '[^']*' | \$\([^()]*\) | [^-\s]\S* ) )? )*?
+          \s+ (?: publish | release )
+        | glab \b (?: \s+ -\S+ (?: \s+ (?: "[^"]*" | '[^']*' | \$\([^()]*\) | [^-\s]\S* ) )? )*? \s+ repo \s+ publish
+        | nuget \s+ push
+      )
+      (?![\w-])
+      (?! [^;&|\n]* \s --(?: dry-run | snapshot ) (?! =false ) (?![\w-]) )
+
+  # matches: npm owner add x y, npm deprecate x y, npm dist-tag add x@1 latest, cargo owner --add x
+  # matches: yarn npm tag add x y
+  # passes: npm owner ls x, npm dist-tag ls x, cargo owner --list
+  - name: registry-write
+    description: Changes a published package
+    executables: [bwrap, cargo, corepack, npm, pnpm, rtk, srt, yarn]
+    pattern: |-
+      (?x)
+      (?<![\w-])
+      (?= # only saves regex steps on long scripts
+          (?: cargo | npm | pnpm | yarn ) \b [^\n]* \s
+          (?: access | deprecate | dist-tags? | owner | tag | undeprecate )
+      )
+      (?:
+          (?: cargo | npm | pnpm | yarn \s+ npm ) \b
+          (?: \s+ -\S+ (?: \s+ (?: "[^"]*" | '[^']*' | \$\([^()]*\) | [^-\s]\S* ) )? )*
+          \s+
+          owner (?! \s+ (?: -l | --list | list | ls ) (?![\w-]) )
+        |
+          (?: npm | pnpm ) \b (?: \s+ -\S+ (?: \s+ (?: "[^"]*" | '[^']*' | \$\([^()]*\) | [^-\s]\S* ) )? )* \s+
+          (?: access \s+ (?: grant | revoke | set ) | deprecate | dist-tags? \s+ (?: add | rm ) | undeprecate )
+        |
+          yarn \s+ npm \s+ tag \s+ (?: add | remove )
+      )
+      (?![\w-])
+
+  #############################
+  #      INFRASTRUCTURE       #
+  #############################
+  # matches: kubectl apply -f x, k apply -f x, kubectl exec x -- ls, helm upgrade x y, helm upgrade x y --dry-run=false
+  # passes: kubectl get pods, k get pods, kubectl apply -f x --dry-run=client, helm template x
+  # the kubernetes packs of dcg cover drain, cordon and the helm removals
+  - name: cluster-write
+    description: Changes a Kubernetes cluster
+    explanation: &infra Show the plan or the dry run, and ask the user to apply it in their own terminal.
+    executables: [bwrap, helm, k, kubectl, rtk, srt]
+    pattern: |-
+      (?x)
+      (?<![\w-])
+      (?= (?: helm | k | kubectl ) \b ) # only saves regex steps on long scripts
+      (?:
+          (?: kubectl | k ) \b (?: \s+ -\S+ (?: \s+ (?: "[^"]*" | '[^']*' | \$\([^()]*\) | [^-\s]\S* ) )? )*? \s+
+          (?: annotate | apply | autoscale | cp | create | debug | delete | edit | exec | expose | label | patch
+            | replace | rollout \s+ (?: pause | restart | resume | undo ) | run | scale | set | taint | uncordon )
+        |
+          helm \b
+          (?: \s+ -\S+ (?: \s+ (?: "[^"]*" | '[^']*' | \$\([^()]*\) | [^-\s]\S* ) )? )*?
+          \s+ (?: install | upgrade )
+      )
+      (?![\w-])
+      (?! [^;&|\n]* \s --dry-run (?! =(?: false | none ) ) (?![\w-]) )
+
+  # matches: tofu apply, tofu -chdir=x import a b, terraform state push x, pulumi up
+  # passes: tofu plan, tofu state list, pulumi preview
+  # a saved plan applies with no prompt, hence a denial even without -auto-approve
+  - name: infra-apply
+    description: Changes remote infrastructure or its state
+    explanation: *infra
+    executables: [bwrap, pulumi, rtk, srt, terraform, tf, tofu]
+    pattern: |-
+      (?x)
+      (?: ^ | [^\w-] )
+      (?:
+          (?: terraform | tf | tofu ) \b
+          (?: \s+ -\S+ (?: \s+ (?: "[^"]*" | '[^']*' | \$\([^()]*\) | [^-\s]\S* ) )? )*?
+          \s+ (?: apply | import | state \s+ push )
+        |
+          pulumi \b
+          (?: \s+ -\S+ (?: \s+ (?: "[^"]*" | '[^']*' | \$\([^()]*\) | [^-\s]\S* ) )? )*
+          \s+ (?: import | up | update )
+      )
+      (?: [^\w-] | $ )
+
+  # matches: ansible-playbook site.yml
+  # passes: ansible-playbook site.yml --check, ansible-playbook --list-tasks site.yml
+  - name: ansible-playbook
+    description: Runs a playbook on its hosts
+    explanation: *infra
+    executables: [ansible-playbook, bwrap, rtk, srt, uv]
+    pattern: |-
+      (?x)
+      (?<![\w-]) ansible-playbook (?![\w-])
+      (?!
+          [^;&|\n]* \s
+          (?: -C | -h | --check | --help | --list-(?: hosts | tags | tasks ) | --syntax-check | --version ) (?![\w-])
+      )
+
+  # matches: argocd app sync x, argocd app delete x
+  # passes: argocd app get x, argocd app diff x, argocd app sync x --dry-run
+  - name: argocd-write
+    description: Changes an Argo CD application
+    explanation: *infra
+    executables: [argocd, bwrap, rtk, srt]
+    pattern: |-
+      (?x)
+      (?<![\w-]) argocd \b (?: \s+ -\S+ (?: \s+ (?: "[^"]*" | '[^']*' | \$\([^()]*\) | [^-\s]\S* ) )? )*? \s+ app \s+
+      (?: actions \s+ run | add-source | confirm-deletion | create | delete | delete-resource | edit | patch
+        | patch-resource | remove-source | rollback | set | sync | terminate-op | unset )
+      (?![\w-])
+      (?! [^;&|\n]* \s --dry-run (?! =false ) (?![\w-]) )
+
+  # matches: aws cloudformation deploy, aws lambda update-function-code
+  # passes: aws deploy list-deployments, aws lambda publish-version --dry-run
+  - name: aws-deploy
+    description: Deploys to AWS
+    explanation: *terminal
+    executables: [aws, bwrap, rtk, srt]
+    pattern: |-
+      (?x)
+      (?<![\w-]) aws \b (?: \s+ -\S+ (?: \s+ (?: "[^"]*" | '[^']*' | \$\([^()]*\) | [^-\s]\S* ) )? )*? \s+
+      (?:
+          amplify \s+ start-(?: deployment | job )
+        | cloudformation \s+ (?: create-stack | deploy | execute-change-set | update-stack )
+        | deploy \s+ create-deployment
+        | ecs \s+ (?: run-task | update-service )
+        | elasticbeanstalk \s+ update-environment
+        | lambda \s+
+          (?: create-function | publish-version | update-(?: alias | function-code | function-configuration ) )
+      )
+      (?![\w-])
+      (?! [^;&|\n]* \s --dry-?run (?! =false ) (?![\w-]) )
+
+  # matches: az webapp up, az deployment group create -g x
+  # passes: az webapp list, az deployment group what-if -g x
+  - name: az-deploy
+    description: Deploys to Azure
+    explanation: *terminal
+    executables: [az, bwrap, rtk, srt]
+    pattern: |-
+      (?x)
+      (?<![\w-]) az \b (?: \s+ -\S+ (?: \s+ (?: "[^"]*" | '[^']*' | \$\([^()]*\) | [^-\s]\S* ) )? )*? \s+
+      (?:
+          containerapp \s+ (?: create | up | update )
+        | deployment \s+ (?: group | mg | sub | tenant ) \s+ create
+        | functionapp \s+ (?: deploy | deployment \s+ source \s+ config-zip )
+        | webapp \s+ (?: deploy | deployment \s+ source \s+ config-zip | up )
+      )
+      (?![\w-])
+      (?! [^;&|\n]* \s --dry-?run (?! =false ) (?![\w-]) )
+
+  # matches: netlify deploy, npx netlify deploy --prod
+  # passes: netlify status, netlify build
+  - name: netlify-deploy
+    description: Deploys to Netlify
+    explanation: *terminal
+    executables: [bun, bunx, bwrap, netlify, npm, npx, pnpm, rtk, srt, yarn]
+    pattern: |-
+      (?x)
+      (?<![\w-]) netlify \b
+      (?: \s+ -\S+ (?: \s+ (?: "[^"]*" | '[^']*' | \$\([^()]*\) | [^-\s]\S* ) )? )*? \s+
+      deploy
+      (?![\w-])
+      (?! [^;&|\n]* \s --dry-?run (?! =false ) (?![\w-]) )
+
+  # matches: gcloud run deploy x, gcloud beta run jobs deploy x, gcloud builds submit .
+  # passes: gcloud run services list, gcloud deploy releases list
+  - name: gcloud-deploy
+    description: Deploys to Google Cloud
+    explanation: *terminal
+    executables: [bwrap, gcloud, rtk, srt]
+    pattern: |-
+      (?x)
+      (?<![\w-]) gcloud \b
+      (?: \s+ -\S+ (?: \s+ (?: "[^"]*" | '[^']*' | \$\([^()]*\) | [^-\s]\S* ) )? )*?
+      \s+ (?: (?: alpha | beta ) \s+ )?
+      (?:
+          (?: app | functions | run (?: \s+ (?: jobs | services ) )? ) \s+ deploy
+        | builds \s+ submit
+        | deploy \s+ releases \s+ (?: create | promote )
+        | run \s+ (?: jobs \s+ (?: execute | replace | update ) | services \s+ (?: replace | update ) )
+      )
+      (?![\w-])
+      (?! [^;&|\n]* \s --dry-?run (?! =false ) (?![\w-]) )
+
+  #############################
+  #           TOOLS           #
+  #############################
+  # matches: chezmoi purge, chezmoi -S dir destroy x
+  - name: chezmoi-destructive
+    description: Permanently deletes managed files, the source repo, or drops tracking
+    explanation: Edit the source files instead, and ask the user to run the command.
+    executables: [bwrap, chezmoi, rtk, srt]
+    pattern: |-
+      (?x)
+      (?<![\w-]) chezmoi
+      (?: \s+ (?: # its flags, where the first ones take a value that is never read as the subcommand
+          (?: -[DScWo] | --(?: cache | config | config-format | destination | mode | output | override-data
+                             | persistent-state | source | working-tree ) )
+          (?: = | \s+ ) (?: \$\([^()]*\) | [^\s"'\\] | \\. | "[^"]*" | '[^']*' )+
+        | (?! (?: -[DScWo] | --(?: cache | config | config-format | destination | mode | output | override-data
+                                 | persistent-state | source | working-tree ) ) (?= [\s=] | $ ) )
+          -{1,2}[A-Za-z][\w-]* (?: = (?: \$\([^()]*\) | [^\s"'\\] | \\. | "[^"]*" | '[^']*' )+ )?
+      ) )*
+      \s+ (?: destroy | purge | remove | rm | unmanage ) (?![\w-])
+
+  # passes: ctx7 library x, ctx7 docs x
+  - name: ctx7-disabled
+    description: Disabled ctx7 subcommand
+    explanation: Read documentation with ctx7 library and ctx7 docs, and leave the login and setup to the user.
+    executables: [bwrap, ctx7, rtk, srt]
+    pattern: '(?:^|[^\w-])ctx7\s+(?:login|logout|remove|setup|uninstall|upgrade)\b'
+
+  # matches: dcg allow-once 123456, dcg allowlist add x, dcg uninstall
+  # passes: dcg test x, dcg explain x, dcg allowlist list
+  - name: dcg-relax
+    description: Lifts a denial or changes the dcg setup
+    explanation: Ask the user to run it in their own terminal, since only they lift a denial.
+    executables: [bwrap, dcg, rtk, srt]
+    pattern: |-
+      (?x)
+      (?<![\w-]) dcg (?: \s+ -{1,2}[A-Za-z][\w-]* (?: =\S+ )? )* \s+
+      (?:
+          allow
+        | allow-once (?! \s+ list (?![\w-]) )
+        | allowlist (?! \s+ (?: list | validate ) (?![\w-]) )
+        | init | install | unallow | uninstall | update
+      )
+      (?![\w-])
+
+  - name: go-clean-modcache
+    description: Wipes the shared module download cache for every project
+    explanation: Run go clean with -cache or -testcache for a stale build, since both keep the downloaded modules.
+    executables: [bwrap, go, rtk, srt]
+    pattern: '(?:^|[^\w-])go\b(?:\s+-\S+(?:\s+[^-\s]\S*)?)*\s+clean\b[^;&|\n]*\s-{1,2}modcache\b'
+
+safe_patterns:
+  # passes: grep -rn "docker push" docs, echo "tofu apply"
+  - name: data-context
+    description: Reads or prints text that names a guarded command
+    pattern: |-
+      (?x)
+      ^ \s* (?: rtk \s+ )?
+      (?: grep | egrep | fgrep | rg | ag | ack | man | which | type | whereis | apropos | apt-cache
+        | echo | printf | cat | head | tail | less | bat | wc | ls ) \b
+      [^;&|<>`$()\n]* $ # no substitution, redirection or pipe

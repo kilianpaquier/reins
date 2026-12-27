@@ -1,5 +1,4 @@
 ---
-alwaysApply: false
 applyTo: "**/cmd/**/*.go,**/cmd/**/*.go.*,**/cmd/*.go,**/cmd/*.go.*,**/internal/cobra/**/*.go,**/internal/cobra/**/*.go.*"
 description: Go Cobra CLI conventions
 globs: ["**/cmd/**/*.go", "**/cmd/**/*.go.*", "**/cmd/*.go", "**/cmd/*.go.*", "**/internal/cobra/**/*.go", "**/internal/cobra/**/*.go.*"]

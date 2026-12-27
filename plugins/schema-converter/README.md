@@ -49,5 +49,4 @@ npx skills add kilianpaquier/reins/plugins/schema-converter -g
 | **Claude Code** | `.claude-plugin/plugin.json` |
 | **Codex**       | `.claude-plugin/plugin.json` |
 | **Copilot**     | `plugin.json`                |
-| **Cursor**      | `plugin.json`                |
 | **Devin**       | `.claude-plugin/plugin.json` |
