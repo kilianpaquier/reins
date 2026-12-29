@@ -49,7 +49,7 @@ Review the existing text in three passes, in this order, so that each sentence i
    - Use the code to check a fact you write, and leave out a fact from it that the page's job doesn't need.
    - Give a read across more than about five files you won't change to a read-only explore subagent, where the runtime has one, and check what it says with the language server or code index.
 3. Placement: put the new fact where the reader looks for it, in the note, list or table that already holds such facts, and rewrite the paragraph around it as one text.
-   - Merge the new fact with any line that already says it.
+   - Merge a new fact into a line the span already has, and add a sentence only for something the request adds or asks to document.
    - Link to another page that already explains a fact instead of repeating it.
    - Drop from text you move what its new place already says.
 

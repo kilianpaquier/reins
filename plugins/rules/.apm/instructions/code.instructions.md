@@ -48,6 +48,7 @@ These rules apply to code and config files in any language, and a language rule 
 
 ## Comments
 
+- Run the `devkit:doc` skill, where it is available, on every doc comment you wrote or changed, once the code is final and before you reply.
 - Comment only a fact that you've checked and that isn't obvious (a hidden constraint, a subtle guarantee, a bug workaround).
 - Write a comment once, where the thing it explains is defined, above the block and outside any embedded program.
 - Put the reasons for a design in the change request description, and describe the code as it is, not what it replaced.

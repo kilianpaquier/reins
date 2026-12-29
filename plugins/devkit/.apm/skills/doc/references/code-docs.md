@@ -18,7 +18,7 @@ Follow the earlier one in that list for a point where two of them disagree, and 
 - Write in simple words, and name things as the caller writes or sees them (*e.g.* "the `{{ define }}` blocks" rather than "the named templates").
 - Make sure a caller who has never read the body understands the first sentence, and stop there for a symbol whose name and signature tell the rest.
 - Say after the first sentence what a caller can't guess, such as where the symbol does something other than what its name suggests.
-- Write one sentence for a private symbol, and add to a public one only the defaults, special inputs, errors and concurrency guarantees a caller could get wrong.
+- Write one sentence for a private symbol, and at most three for a public one, where the last two prevent a caller's mistake (*e.g.* on a default or an error).
 - Give each sentence a subject of its own, such as a parameter or a case ("An empty path returns an error."), instead of adding facts with "It also ...".
 - Tell the caller what they must do as an order ("Don't close it yourself"), and say what is not an error or not guaranteed.
 - Name the simpler choice next to a symbol that is rarely the right one.

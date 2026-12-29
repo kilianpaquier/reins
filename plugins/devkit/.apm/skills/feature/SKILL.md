@@ -50,6 +50,7 @@ Done when each changed file comes from the request and every question has its an
 
 - Write the plan in the form the global rule file gives, or without that file, put the result, the context, the design and the choices first, and what a cleared session needs for the build last.
 - Name steps 5 to 7 of the `devkit:feature` skill in the plan, so that a new session builds, checks and reports by its rules.
+- Write in the plan the facts each doc must state, and leave their wording to the doc pass of step 6.
 - Put what the user must read inside the question or the plan, since they may miss text written before a tool prompt.
 - Start the build once the user approves the plan or, without a plan, once the questions of step 3 have their answers.
 
@@ -70,7 +71,6 @@ Done when the user approved the plan or, without one, every question has its ans
   - Costly standards (see Standards mode): follow the repository's pattern instead of the official docs, and list the difference.
   - Portability: keep the code working on every runtime and OS the repository targets.
   - Conventions: follow the instruction files you read in step 2.
-  - Docs: run the `devkit:doc` skill on each doc or doc comment you write or make false.
 - Change a generated file by running its generator.
 - Stop after 3 failed attempts to make a check pass, and report what each attempt showed.
 
@@ -79,6 +79,7 @@ Done when every piece is built, every report is dealt with, and every check that
 ## 6. Check
 
 - Reread the whole diff, uncut, against the request and the instruction files, and fix each difference and each finding of the verifier, if it ran.
+- Run every step of the `devkit:doc` skill once the code is final, even if it's already loaded, on each doc and doc comment the change adds, edits or makes false.
 - Offer one review on your reply's last line, for a change of more than about ten lines.
 - Start `devkit:reviewer` once the user accepts the review, or a fresh read-only subagent that runs `devkit:code-review` in a runtime without it.
 - Give the reviewer the touched files, the request and the user's constraints.
@@ -88,7 +89,7 @@ Done when every piece is built, every report is dealt with, and every check that
 - Keep a finding about lines the change didn't touch for the report of step 7.
 - Run the same tests and linter again once, after you've fixed all the findings.
 
-Done when each finding is fixed, asked about, reported, or rejected with its reason.
+Done when the doc pass ran, and each finding is fixed, asked about, reported, or rejected with its reason.
 
 ## 7. Hand over
 

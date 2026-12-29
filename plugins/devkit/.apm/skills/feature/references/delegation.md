@@ -1,6 +1,7 @@
 # Delegation
 
 - Split a bigger change into pieces that each do one thing, written in the briefs and not in the plan, and build one by one those that touch the same files.
+- Keep READMEs, docs pages and the doc pass of step 6 for yourself, and tell each agent to leave them to you.
 - Give a piece to `devkit:executor` if the plan shows all its edits, or else to `devkit:implementer`, with the path of `SKILL.md` to read its "Follow these rules" list.
 - Give each agent the path of the plan (or its text if it has no file), the piece to build, what the user asked after the plan, what already fails and the changes made before the build.
 - Pass the design of step 3, the user's constraints and the checks to run to a devkit agent in place of the plan, for a build that has no plan.
