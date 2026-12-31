@@ -28,7 +28,8 @@ You answer its questions or approve its plan before the build, then choose wheth
 
 ### `plan`
 
-Writes a plan for you to approve, with the calls between functions, the new signatures, a short diff and, for a long change, the agent that builds each piece.
+Writes a plan for you to approve, with the calls between functions, the new signatures, a short diff and any breaking change.
+The plan for a long change names the agent that builds each piece.
 Your own choices are listed apart from the agent's guesses, which shows you the decisions to check.
 
 ### `delegate`
@@ -39,7 +40,7 @@ The main session loads this skill by itself, and you can't call it.
 ### `change-review`
 
 Reviews the open merge requests or pull requests you name, and posts each finding as a comment on its line.
-The summary then groups them by verdict, with the state of their checks and what blocks their merge.
+The summary then groups the requests by the verdict it proposes, with the state of their checks and what blocks their merge.
 You then name the ones to approve.
 
 ### `merge-train`
@@ -56,7 +57,7 @@ If you name nothing, the list holds the branches that are already merged.
 
 ### `code-review`
 
-Reviews a diff, a merge or pull request, a branch or a path, without changing any file.
+Reviews a diff, a merge or pull request, a branch, a path, a plan or an instruction file, without changing any file.
 Each finding says what goes wrong and in which case, as a [Conventional Comment](https://conventionalcomments.org/), with the most serious ones first.
 
 ### `doc`
@@ -71,14 +72,14 @@ A line stays only if an agent would make a mistake without it, and only if the p
 
 ### `retro`
 
-Finds the prompts where you corrected the agent since the last retro, and the rule, skill or setting that caused each correction.
+Finds the prompts where you corrected the agent since the last retro, and what caused each correction, such as a skill line, a missing rule or a setting.
 You then approve a plan that rewords or removes lines before it adds any.
 To go back to older sessions, give a date, a date range or `all`.
 
 ## Agents
 
-Once you approve a plan, the main session gives the long pieces to these agents, and asks you only what you alone can decide.
-Where the runtime allows it, they run on a cheaper model than the main session.
+The main session gives these agents the docs lookups, reviews and long pieces of a build, and asks you only what you alone can decide.
+Where the runtime allows it, most of them run on a cheaper model than the main session.
 
 | Agent                | Role                                                    | Model tier                              |
 | -------------------- | ------------------------------------------------------- | --------------------------------------- |
@@ -86,7 +87,7 @@ Where the runtime allows it, they run on a cheaper model than the main session.
 | `devkit:implementer` | Builds a piece of the plan and settles its open details | Mid                                     |
 | `devkit:executor`    | Applies a piece of the plan exactly as written          | Fastest                                 |
 | `devkit:verifier`    | Checks the finished build against the plan, read-only   | Fastest, mid after an implementer piece |
-| `devkit:reviewer`    | Runs `code-review` read-only, once you accept a review  | Mid, top for wide or security work      |
+| `devkit:reviewer`    | Runs `code-review` read-only                            | Mid, top for wide or security work      |
 
 ## Installation
 

@@ -13,7 +13,7 @@ schema_version: 1
 id: reins.never
 name: never
 version: 0.0.0
-description: Commands that are the user's alone, such as publishing, infrastructure changes, merges and token reads.
+description: Commands that are the user's alone, such as publishing, infrastructure changes and token reads.
 
 # dcg skips this pack unless one of these words appears in the command
 keywords: [
@@ -155,12 +155,11 @@ destructive_patterns:
   #############################
   #          FORGES           #
   #############################
-  # matches: gh pr merge 1, gh -R x/y pr merge 1, gh auth token, gh auth status -at, gh config get oauth_token
+  # matches: gh auth token, gh auth status -at, gh config get oauth_token
   # matches: gh codespace list
   # passes: gh pr view 1, gh auth status, gh config get editor
-  # a merge through gh api only asks, with the remote pack
   - name: gh-user-only
-    description: Merges a pull request, prints the gh token or runs a gh subcommand that agents don't use
+    description: Prints the gh token or runs a gh subcommand that agents don't use
     explanation: Ask the user to run it in their own terminal.
     executables: [bwrap, gh, rtk, srt]
     pattern: |-
@@ -175,18 +174,16 @@ destructive_patterns:
       \s+
       (?:
           (?: agents? | agent-tasks? | at | attestation | codespace | copilot | cs | preview | skills? )
-        | pr (?: \s+ -\S+ (?: \s+ (?: "[^"]*" | '[^']*' | \$\([^()]*\) | [^-\s]\S* ) )? )* \s+ merge
         | auth (?: \s+ -\S+ (?: \s+ (?: "[^"]*" | '[^']*' | \$\([^()]*\) | [^-\s]\S* ) )? )* \s+
           (?: git-credential | token | status \b [^;&|\n]* \s (?: -[a-z]*t | --show-token ) )
         | config \s+ get \b [^;&|\n]* \s \w*token
       )
       (?![\w-])
 
-  # matches: glab mr merge 1, glab mr accept 1, glab auth status -at, glab config get token, glab duo ask
+  # matches: glab auth status -at, glab config get token, glab duo ask
   # passes: glab mr view 1, glab auth status, glab config get editor
-  # a merge through glab api only asks, with the remote pack
   - name: glab-user-only
-    description: Merges a merge request, prints the glab token or runs a glab subcommand that agents don't use
+    description: Prints the glab token or runs a glab subcommand that agents don't use
     explanation: Ask the user to run it in their own terminal.
     executables: [bwrap, glab, rtk, srt]
     pattern: |-
@@ -204,7 +201,6 @@ destructive_patterns:
           \s+
           (?:
               (?: artifact-registry | cluster | dependency-firewall | duo | mcp | orbit | runner-controller | stack )
-            | mr (?: \s+ -\S+ (?: \s+ (?: "[^"]*" | '[^']*' | \$\([^()]*\) | [^-\s]\S* ) )? )* \s+ (?: accept | merge )
             | auth (?: \s+ -\S+ (?: \s+ (?: "[^"]*" | '[^']*' | \$\([^()]*\) | [^-\s]\S* ) )? )* \s+
               (?: docker-helper | token | status \b [^;&|\n]* \s (?: -[a-z]*t | --show-token ) )
           )

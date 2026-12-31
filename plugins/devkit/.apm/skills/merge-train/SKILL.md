@@ -27,10 +27,11 @@ Done when each open change request is listed as to merge or as skipped with the 
 ## 2. Order
 
 - Fetch every branch, over HTTPS if SSH is refused.
-- Test the order with `git merge-tree --write-tree`, by merging each branch onto the result of the ones before it.
+- Test the order with `git merge-tree --write-tree`, by merging each branch onto the previous result, which you first turn into a commit with `git commit-tree`.
 - Use the user's merge order, or else propose the order with the fewest conflicts, name each conflict with its file and lines, and wait for the reply.
 - Ask for the conflict rules along with the merge order (*e.g.* "keep the latest tag and sha"), and ask at the first conflict, resolving none yourself, if the user gives no rule.
-- Tell the user that their agreement to the merge order also covers the rebases, force-pushes, approvals and merges, which you then run without stopping.
+- Tell the user that a yes to the merge order also covers the rebases, force-pushes, approvals and merges, which you then run without stopping.
+- Wait for the user's yes to the merge order before the first rebase, even for an order the user gave.
 
 Done when the user chose the order and the conflict rules, and you've named each conflict in that order.
 
@@ -43,14 +44,14 @@ Done when the user chose the order and the conflict rules, and you've named each
 - Commit each resolved rebase step with `git commit -C REBASE_HEAD`, which keeps its message and author, then run `git rebase --continue`.
 - Push the rebased branch with `--force-with-lease`.
 - Set up the merge path and the removal of the source branch as the forge section says: [**GitLab**](#gitlab) or [**GitHub**](#github).
-- Approve each change request as its forge section says, and wait for the checks of each branch to pass after its push.
+- Approve each change request that needs an approval and that you may approve, as its forge section says, and wait for the checks of each branch to pass after its push.
 
-Done when every change request to merge is held back, or is approved, without conflicts and set up on the merge path, with its checks passed or their failure reported.
+Done when every change request to merge is held back, or is approved where needed, without conflicts and set up on the merge path, with its checks passed or their failure reported.
 
 ## 4. Merge
 
 - Merge the prepared change requests in order as the forge section says, and let the forge delete each source branch.
-- Run step 3 for each held-back change request once the ones before it are merged, then merge it.
+- Run step 3 again for each change request that you held back or that the forge asks to rebase, once the ones before it are merged, then merge it.
 
 Done when each change request is merged, or you've reported why the forge refused it, with its message.
 
@@ -86,6 +87,7 @@ Done when every listed change request is merged or reported, and the branches le
 - Stack: run `gh stack link <pr> <pr> ...` in the chosen order, bottom to top.
 - Stack merge: run `gh stack merge <last pr>`, which merges the whole stack or nothing.
 - Stack limits: the stack needs every branch in this repository.
-- Queue and plain order: merge each change request with `gh pr merge <n> -d`, in order, and wait for each merge before the next.
+- Queue: merge each change request with `gh pr merge <n>`, in order, without `-d`, since `gh` refuses that flag with a queue, and wait for each merge before the next.
+- Plain order: merge each change request with `gh pr merge <n> -d`, in order, and wait for each merge before the next.
 - Merge method: let the merge queue of the base branch choose the method, or ask the user once, without a queue, for the flag `gh pr merge` needs (`--merge`, `--squash` or `--rebase`).
-- Branch removal: step 5 lists the branches left by a stack, since `gh stack merge` doesn't say it removes them.
+- Branch removal: step 5 lists the branches left by a stack or a queue, since neither merge command says it deletes them.

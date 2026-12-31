@@ -47,7 +47,7 @@ Keep only a fact that passes every test:
 - **Behaviour**: the agent acts differently and wrongly without the fact, which rules out a line the model already follows by default.
 - **Environment**: one read of the code, a manifest, the README or a file listing doesn't show the fact, unless finding it there takes long.
 - **Scope**: the line suits every task it applies to (*e.g.* a rule made for one FIXME must suit every FIXME), which rules out a case-by-case choice, a plan and a number that changes.
-- **Home**: no other doc, rule file or check states the fact.
+- **Home**: no other doc, rule file or check states the fact, unless a shipped skill repeats the fact from a rule file.
 - **Live**: the fact helps with a task the file guides, even one the repository supports but hasn't run yet, which rules out an outdated line.
 - **Repeated**: the mistake came up more than once, any agent would likely make it, or the user asked for the rule.
 - **Specific**: an agent can act on the line as written, without guessing what to do.
@@ -79,7 +79,7 @@ Put each fact in the first of these places that fits, then in the most specific 
 - Group the facts by the kind of change they guide, with one section each, named after it, and keep the existing sections that work.
 - Point to the README or CONTRIBUTING instead of repeating a fact from there, and name the task that needs the fact.
 
-Done when every kept fact is in one place only, except a rule behind a hook or a safety limit of an agent, which the rule files hold too.
+Done when every kept fact is in one place only, except a rule behind a hook, a safety limit of an agent or a line of a shipped skill, which the rule files hold too.
 
 ## 5. Edit
 
@@ -96,6 +96,7 @@ Make the smallest edit that works, in this order:
 - Make each bullet clear on its own, by naming a thing again instead of pointing to another bullet with "it" or "that one".
 - Give an idea that comes back one common word, and use that word each time instead of explaining the idea again.
 - Let the file grow only for a fact that is worth it.
+- Keep and update a line that a shipped skill repeats from a rule file, since the skill must also work without the rule files.
 - Do what a narrow request needs (*e.g.* "add this rule") on every line about its subject, and wait for the user's approval before any other edit or deletion.
 
 Done when every edit comes from a gate result or from the request.
@@ -104,7 +105,7 @@ Done when every edit comes from a gate result or from the request.
 
 - Read the edited sections once, after the last edit, as the agent they guide on a real task, and fix a dead path or command, or a broken list.
 - Read each changed line alone, as someone who hasn't seen the session, and rewrite a line that is hard to read, points to another bullet or needs an example.
-- Try a new rule that has several steps or an exception once, after the last edit of the session, by asking a fresh mid-tier subagent for a plan of one real task.
+- Give the text of a new rule with several steps or an exception to a fresh mid-tier subagent once, after the last edit of the session, and ask for a plan of one real task.
 - Reword a rule that the subagent's plan breaks, without a second trial.
 - Report what you changed beyond the request and why, what waits for approval, the checks and moves you propose, the personal facts and what is unverified, a skipped subagent test included.
 

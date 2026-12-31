@@ -13,6 +13,7 @@ Follow the [**Cobra** user guide](https://github.com/spf13/cobra/blob/main/site/
 ## Structure
 
 - Keep CLI code in its own package (*e.g.* `internal/cobra/`), with one file per command and its `_test.go`.
+- Write a command's test in the same package (*e.g.* `package cobra`) only where the test needs a private name, and in the external package otherwise.
 - Name constructors `{name}Cmd() *cobra.Command`, and pass shared state as parameters.
 - Add all the subcommands in a single top-level `Execute()`.
 

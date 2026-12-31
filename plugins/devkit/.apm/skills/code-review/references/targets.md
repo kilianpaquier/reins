@@ -6,7 +6,7 @@ Read every file at the target's version, and never switch branches or check out 
 
 - Review the current branch's changes since `git merge-base HEAD <base>`, up to the working tree, with `git diff <merge-base>`.
 - Add the untracked files to the review (`git ls-files --others --exclude-standard`).
-- Take as `<base>` the first ref that exists in this order: `origin/HEAD`, the local default branch, the upstream branch, `origin/<name>`, `origin/main`, `origin/master`.
+- Take as `<base>` the first ref that exists in this order: `origin/HEAD`, `origin/<name>`, the local default branch, `origin/main`, `origin/master`.
 - Read the `<name>` of `origin/<name>` in the `ref: refs/heads/<name>` line of `git ls-remote --symref origin HEAD`.
 - End the review of an empty diff with "nothing to review".
 

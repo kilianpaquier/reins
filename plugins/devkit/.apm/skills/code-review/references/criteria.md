@@ -9,7 +9,6 @@ Apply the criteria on top of the angles of the target.
 - Keep only a candidate whose scenario quotes the line and names the wrong outcome, and say what would prove a trigger you're not sure of.
 - "Could be simpler" and "I would write it differently" are not wrong outcomes.
 - Report one finding per cause, with every place where it occurs, and file it under the angle if an angle and a criterion both match the place.
-- Use the name of the criterion as the group of its findings.
 
 ## Clarity
 
@@ -45,7 +44,7 @@ Apply the criteria on top of the angles of the target.
 
 - Look for something the change does differently from the rest of the repository, such as error handling, naming, layout, config, test style or helpers.
 - Read sibling files and search the repository to find the existing pattern.
-- Put in the conventions group, or in the fit group for a plan, a finding about a pattern that the repository's rules state.
+- Put a finding about a pattern that the repository's rules state under the conventions angle, or under the fit angle for a plan.
 - Name in the scenario two sibling files that follow the existing pattern, for a pattern no rule states.
 - Report the same thing done two ways inside the change.
 - Leave to [standards.md](standards.md) a change that follows a standard its siblings don't, and a sibling pattern that breaks one, since the standard wins in both cases.

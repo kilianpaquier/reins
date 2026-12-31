@@ -20,7 +20,6 @@ Check each section of the root file instead of counting lines.
 
 Follow these steps for a repository that has both, with repeated content:
 
-- Move the content of CLAUDE.md into AGENTS.md.
-- Delete CLAUDE.md once the user agrees, since [**Claude Code**](https://code.claude.com) reads AGENTS.md itself.
-- Keep CLAUDE.md for a user who refuses the deletion, and tell them that **Claude Code** may not read the moved content.
+- Ask before you move the content of CLAUDE.md into AGENTS.md and delete CLAUDE.md, since [**Claude Code**](https://code.claude.com) doesn't read AGENTS.md by default while a CLAUDE.md exists.
+- Leave CLAUDE.md and AGENTS.md as they are for a user who refuses the move.
 - Never replace CLAUDE.md with an `@AGENTS.md` import or a symlink.

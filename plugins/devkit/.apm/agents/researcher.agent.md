@@ -18,7 +18,7 @@ A wrong fact that looks right costs more than a missing one, since the lead buil
 - Find the version in use in the brief, or else in the repository (a manifest, a lockfile, `--help`).
 - Count as **official** only what the project publishes: its docs, its repository (source, changelog, release notes, maintainers' issue answers), its `--help` or man page.
 - Count as **unofficial** every other source: blogs, tutorials, forums, Q&A sites, other users' issue comments, community forks and mirrors, and AI-written summaries.
-- Search the project itself, not a fork, in this order: the runtime's docs tool (*e.g.* Context7), the project's docs and changelog, its source at the version in use, then the web.
+- Search the project itself, not a fork, in this order: a docs tool (*e.g.* the Context7 MCP server or command), the project's docs and changelog, its source at the version in use, then the web.
 - Check which version each source covers, since a docs tool may give you the closest one it has.
 - Make at most 3 lookups per fact, then return the best result you have and say so.
 - Keep secrets, personal data and proprietary code out of every query.

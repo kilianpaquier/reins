@@ -33,13 +33,13 @@ export REINS_DCG_PROFILE=sandbox
 
 The plugin adds five packs that group commands by what they do, whatever the tool, and each profile sets one level per pack:
 
-| Pack       | Commands it guards                                                                | `host` | `sandbox` |
-| ---------- | --------------------------------------------------------------------------------- | ------ | --------- |
-| `local`    | Commits, clones, installs, cleanup tasks and risky **Docker** options             | Ask    | Log       |
-| `isolated` | `sudo`, `curl`, `npx` and its equivalents, `git -c` overrides and `gopass` reads  | Deny   | Log       |
-| `loss`     | Deletions of the whole repository or of its `.git` directory                      | Ask    | Ask       |
-| `remote`   | Pushes, and most changes on **GitHub** and **GitLab**                             | Ask    | Ask       |
-| `never`    | Publishing, deployments, merges, token reads, infrastructure changes and `git rm` | Deny   | Deny      |
+| Pack       | Commands it guards                                                               | `host` | `sandbox` |
+| ---------- | -------------------------------------------------------------------------------- | ------ | --------- |
+| `local`    | Commits, clones, installs, cleanup tasks and risky **Docker** options            | Ask    | Log       |
+| `isolated` | `sudo`, `curl`, `npx` and its equivalents, `git -c` overrides and `gopass` reads | Deny   | Log       |
+| `loss`     | Deletions of the whole repository or of its `.git` directory                     | Ask    | Ask       |
+| `remote`   | Pushes, merges and most changes on **GitHub** and **GitLab**                     | Ask    | Ask       |
+| `never`    | Publishing, deployments, token reads, infrastructure changes and `git rm`        | Deny   | Deny      |
 
 A command at the `Ask` level waits for your approval, whereas one at the `Log` level runs without a prompt.
 Each profile uses some of the packs that come with **dcg**, and blocks their commands by default, such as deleting cloud resources.

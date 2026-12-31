@@ -66,7 +66,7 @@ Done when you've applied every angle and criterion to every changed file, and re
 - Keep a candidate if you can quote its line, name the input or state that triggers it, and name the wrong outcome.
 - Keep a candidate with an uncertain trigger but a real cause and wrong outcome, and say what would prove the trigger.
 - Drop a candidate that names no wrong outcome, that a prior finding already reports, or that a check in the code or a fact proves wrong, and quote that check or fact.
-- Accept the quoted rule and URL of a standards deviation outside the changed lines instead of a wrong outcome.
+- Accept the quoted rule and its URL instead of a wrong outcome for the kinds of deviation listed in [references/standards.md](references/standards.md).
 - Give all the candidates left to one fresh subagent, where the runtime has one, with their files at the target's version and the evidence the scenarios quote.
 - Ask the subagent to confirm or disprove each candidate without fetching anything, and drop the disproved ones.
 - Verify candidates inline only in a runtime without subagents, by rereading each quoted line and the checks around it with fresh eyes, and say so.
@@ -75,11 +75,13 @@ Done when every candidate is kept with its evidence or dropped with its reason.
 
 ## 5. Report
 
-- Write one markdown bullet per finding in the [**Conventional Comments**](https://conventionalcomments.org/) format, `<label> (<decoration>): <subject>`, followed by the failure scenario.
+- Write one markdown bullet per finding in the [**Conventional Comments**](https://conventionalcomments.org/) format, `<label> (<decoration>): <subject>`.
+- Write after the subject of a finding the `file:line` of each place, then the failure scenario.
 - Use the label `issue` for a defect, `suggestion` for an improvement or `question` for an uncertain trigger, with the decoration `blocking` or `non-blocking`.
 - Report every finding you kept, from the most critical to the least, a regression first among equals, and mark a finding in lines the change didn't add or modify as pre-existing.
+- List each candidate you dropped after the findings, in one line with its reason.
 - End with one plain line that says what you reviewed, what you left out and why, whether you verified inline, and what is still unverified.
 - Include in what is unverified the failed lookups, the unanswered standards questions and the argument criteria that match none in criteria.md.
 - Accept a review with no finding as a valid result.
 
-Done when every finding you kept has its comment and the last line is written.
+Done when every finding you kept has its comment, every candidate you dropped has its line, and the last line is written.

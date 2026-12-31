@@ -27,11 +27,11 @@ Done when each piece has its builder, and each agent is worth its cost.
 
 - Give each agent the plan (its path, or its text without a file), the piece to build, what the user asked after the plan, what already fails and the changes made before the build.
 - Give each agent the design, the user's constraints and the checks to run, for a build that has no plan.
-- Tell each agent to write the doc comments of the code it writes, and to leave the READMEs and the docs pages to you.
+- Tell each `devkit:implementer` to write the doc comments of its code, and each agent to leave the READMEs and the docs pages to you.
 - Check the proof in a `blocked` or `needs context` report, then resume the agent with your decision or with the reason why the agent is wrong, and ask the user only what they alone can decide.
 - Change something before you resume a stuck agent (*e.g.* the missing context, a corrected piece, or `devkit:implementer` instead of `devkit:executor`).
 - Give `devkit:verifier` the plan, the pieces, every report, the checks to run and the changes made before the build.
-- Resume once the agent that built a piece, with every `devkit:verifier` finding the agent can fix within the plan, and ask the user about a finding whose fix would change the plan.
-- Read the `devkit:verifier` findings and the whole `git diff`, uncut, and check the diff against the rule files, before you report the build done.
+- Resume each agent only once after the `devkit:verifier` report, with all the findings the agent can fix within the plan, and ask the user about the other findings.
+- Read the `devkit:verifier` findings, the whole `git diff`, uncut, and each untracked file, and check the build against the rule files, before you report the build done.
 
 Done when every piece is built, every report has its answer and every `devkit:verifier` finding is fixed or asked about.

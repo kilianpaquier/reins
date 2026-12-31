@@ -10,17 +10,18 @@ user-invocable: false
 
 Write a plan that the user can approve quickly, and that agents can build in a session cleared on approval.
 
-- Take the change to plan from the text after the skill name, or else from the conversation.
+- Take the change to plan from the conversation.
 - Write the plan in the runtime's plan file in plan mode, and in the reply outside plan mode.
 
 ## 1. Design
 
-- Check in the code and the official docs every fact the plan relies on, before you design the change.
+- Find every place the change applies to (files, runtimes, values already in use), and check each fact in the code and the official docs, before you design the change.
 - Design the change as the steps the program runs, in the user's own words, then remove each new function, type, option, parameter and file that no step needs.
 - Plan the smallest version that is useful on its own (*e.g.* one config file before one per directory).
-- Start from the plan file, not from the earlier session, to build or change an existing plan, and read only the files that the plan or the user's correction names.
+- Start from the plan file, not from the earlier session, to build or change an existing plan.
+- Read again only the files that the plan or the user's correction names, unless the correction starts the design over.
 - Fix every bug you know of in the design before you show the plan, instead of listing the bug as a guess or a limit.
-- Run the `devkit:delegate` skill for a change that does several things, to choose who builds each piece.
+- Run step 1 of the `devkit:delegate` skill for a change that does several things, to choose who builds each piece.
 
 Done when the design has only what the request needs.
 
@@ -30,13 +31,14 @@ Write the plan in these parts, in this order, and move into them what plan mode 
 
 1. Write a title that says what changes, then one sentence on what the user gets, with an example for anything new.
 2. Explain in `Context` why the change is needed and how things work today, in about five lines.
-3. Show in `Design` the call tree and signatures for code, or the steps in order for the rest, then the code or rules that matter most, as a short diff of old and new lines.
-4. List in `Your choices` only what the user asked for, picked or refused, in the user's words.
-5. List in `My guesses` at most five decisions you took for the user, with the reason for each, then one line each on tests, docs and what is left for later.
-6. Write `Pieces`, only if an agent builds a piece, as a table with the columns `Piece`, `Files`, `Agent`, `Model` and `Waits for`.
-7. Give in `Technical details`, in about 15 lines, only what the agents can't find in the other parts (*e.g.* where a line goes, an easy mistake, the checks to run).
+3. Show in `Design` the call tree and signatures for code, or the steps in order for the rest, then the code or rules that matter most, in a `diff` block with the old and new lines.
+4. List in `Breaking changes`, only if there are any, what stops working for the users (*e.g.* an old config file, a renamed flag) and what they must do.
+5. List in `Your choices` only what the user asked for, picked or refused, in the user's words.
+6. List in `My guesses` every decision you took for the user, starting with the ones they may refuse, with the reason for each, then one line each on tests, docs and what is left for later.
+7. Write `Pieces`, only if an agent builds a piece, as a table with the columns `Piece`, `Files`, `Agent`, `Model` and `Waits for`.
+8. Give in `Technical details`, in about 15 lines, only what the agents can't find in the other parts (*e.g.* where a line goes, an easy mistake, the checks to run).
 
-- Keep all the parts before `Technical details` to about 60 lines, code, tables and blank lines included, without counting the text of a changed rule or skill.
+- Keep all the parts before `Technical details` to about 60 lines, code, tables and blank lines included, without counting `My guesses` or the text of a changed rule or skill.
 - Put everything the user should decide or could refuse before `Technical details`, since the user may stop reading there.
 - Say what a function, file or setting does where the plan first names it, since the user may not have the code in mind.
 - Read the calls in the code before you draw a call tree, and put one function per line, under each function whose body calls that function, in the order of the calls.
@@ -58,7 +60,7 @@ Write the plan in these parts, in this order, and move into them what plan mode 
   ```
 
 - Name in the line on tests each test you change, merge or delete, and a new test only for a use case that no test covers.
-- Leave out of the plan any list of what the change breaks or affects, since the call tree already shows what the change touches.
+- Leave out of the plan any list of the callers and files the change affects, since the call tree already shows them.
 - Say each fact once, in the part of the plan where the reader needs the fact.
 
 Done when the plan has every part the change needs.

@@ -1,7 +1,7 @@
 {
     "name": "dcg",
     "description": "Block destructive shell and git commands before they run",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "license": "MIT",
 
     "repository": "https://gitlab.com/kilianpaquier/reins",

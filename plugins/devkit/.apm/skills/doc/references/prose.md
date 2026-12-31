@@ -30,9 +30,8 @@ Once an hour, any command you run downloads the latest release in the background
 A doc for people says what the reader sees and the steps they take, and leaves out how the tool works inside.
 
 - Name a thing or a result as the reader sees it ("uploads are retried") rather than by how it works ("a backoff loop wraps the transport").
-- Leave out internals the reader never touches (libraries, protocols, sockets, config keys, internal paths, flags).
+- Keep a fact only if the reader does something with it, and leave out what stays the same and how the tool works inside (*e.g.* libraries, config keys, internal paths).
 - Keep the internals the reader must act on or choose from, and the internals the doc's job is to explain.
-- Drop a detail that changes nothing for the reader, or that the heading, another page or the tool's own docs already give.
 - Give a new feature one sentence and one example, and keep its section no longer than its siblings.
 - Propose moving cases beyond the reader's job to a reference section or page.
 - Keep a caveat that readers meet in ordinary use, leave out a rare edge case, and ask first about one that weakens a guarantee the doc makes.

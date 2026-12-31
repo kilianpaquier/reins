@@ -21,7 +21,7 @@ Read the reference for what you touch:
 
 - Take the **span**, the part of the text the request names (a word, a sentence, a section, a page), and for one that could be in several docs, pick and name the doc whose subject matches.
 - Answer a question ("how would you improve...") with the text you propose, and wait for the user's approval before you edit.
-- Treat a grammar fix, a shortening, a rewording or a merge of named sentences as a **line edit**, and run only steps 4, 5 and 7 for it, on the span alone.
+- Treat a grammar fix, a shortening, a rewording or a merge of named sentences as a **line edit**, and run only steps 4, 5 and 7 for it, or only step 7 for a grammar fix, on the span alone.
 - Fix grammar by changing only spelling, agreement, tense, articles and punctuation, then undo every other change in the diff (a word choice, the word order, a sentence break).
 - Apply each part of a request to its own target (*e.g.* fix the grammar and fill the bullets), and leave the rest as written.
 - Keep unchanged, through a rewrite or a new structure, every sentence and section the user wrote or approved earlier in the session.
@@ -62,7 +62,7 @@ Done when every fact you add serves the page's job, and you've checked every fac
 
 - Take the voice from the author's own paragraphs on the page and its siblings (sentence length, linking words, vocabulary), and drop your own habits.
 - Apply [references/prose.md](references/prose.md) and the user's prose and markdown rules to every sentence you wrote or changed.
-- List the points of a span and the one that leads before you reword or shorten it, then write each point once, with its weight, and never join lines or add a sentence.
+- List the points of a span and the one that leads before you reword, shorten or merge it, then write each point once, with its weight, and never add a sentence.
 
 Done when every changed sentence follows the references, a reworded span keeps every point of its list, and a shortened one also has fewer words.
 

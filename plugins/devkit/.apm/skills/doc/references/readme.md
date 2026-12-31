@@ -18,7 +18,7 @@ Follow these rules for the content you write.
 - Start the content with an intro of one to three sentences that says what the project is and why the reader would use it.
 - End the getting started section on something the reader can see working, and number its steps if they must run in order.
 - Name a new section after what the reader wants to do or know (*e.g.* "Rotating credentials"), rather than with a general name such as "Usage" or "Advanced".
-- Write about a limitation only if the code or an issue shows it, and leave out a section for a limitation nothing shows.
+- Propose a fix for a limitation first, and write about the limitation only if the user keeps it and the code or an issue shows it.
 - Order the columns of a new options table name, required, default, description, and keep the order of an existing one.
 
 ## Kinds of content

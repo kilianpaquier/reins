@@ -17,7 +17,7 @@ A repository rule wins over a standard that disagrees with it, and gives no find
 ## Look up
 
 - Use local read-only sources (`go doc`, the installed sources) only to find the official documentation or to confirm that a symbol exists.
-- Look up the official documentation with the runtime's documentation tool, or else with its web fetch tool.
+- Look up the official documentation with a documentation tool (*e.g.* the Context7 MCP server or command), or else with the runtime's web fetch tool.
 - Answer only the local questions in a runtime with no documentation tool and no web fetch tool, and list the other questions as not verified.
 - Start the lookups after the Detect and Ask steps, in parallel if the runtime can.
 - Make at most two lookups per technology, and send only the technology, its version and the topic, never a line or a path of the change.
@@ -31,7 +31,7 @@ A repository rule wins over a standard that disagrees with it, and gives no find
 - Report a custom helper that does the same as a standard library function at the declared version, or as a function of an existing dependency, and name that function.
 - Report a structured value (semver, URL, date, path) read with a substring or regex check where a parser exists.
 - Report code against the recommended style only where the source says must or deprecated, since a "should", a "consider", a "use X if" or a suggested style is a preference.
-- Quote the rule and give its URL in the scenario, and drop a finding that has neither.
+- Quote the rule and give its URL in the scenario, and drop a finding that has neither a rule nor a wrong outcome.
 - Report one finding per kind of deviation, with every place where it occurs, and count two kinds with the same fix as one.
 - Name the generator or source of a generated or vendored file as the place to fix, instead of the file.
 - Keep a candidate without an official answer, or from an offline runtime, only if it names a wrong outcome, and list the lookup as not verified.

@@ -14,11 +14,11 @@ Follow the earlier one in that list for a point where two of them disagree, and 
 
 ## Content
 
-- Name the symbol in the first sentence and say what it returns, or what it does for a symbol callers use for its effect.
+- Say in the first sentence what the symbol returns, or what it does for a symbol callers use for its effect, and name the symbol where the language asks for it.
 - Write easy words in easy sentences, and name things as the caller writes or sees them (*e.g.* "the `{{ define }}` blocks" rather than "the named templates").
 - Make sure a caller who has never read the body understands the first sentence, and stop there for a symbol whose name and signature tell the rest.
 - Say after the first sentence what a caller can't guess, such as where the symbol does something other than what its name suggests.
-- Write one sentence for a private symbol, and at most three for a public one, where the last two prevent a caller's mistake (*e.g.* on a default or an error).
+- Write at most one sentence for a private symbol, and at most three for a public one, where the last two prevent a caller's mistake (*e.g.* on a default or an error).
 - Give each sentence a subject of its own, such as a parameter or a case ("An empty path returns an error."), instead of adding facts with "It also ...".
 - Tell the caller what they must do as an order ("Don't close it yourself"), and say what is not an error or not guaranteed.
 - Name the simpler choice next to a symbol that is rarely the right one.
@@ -36,7 +36,7 @@ Follow the earlier one in that list for a point where two of them disagree, and 
 - Leave out, in the text and in the example, the other functions a caller runs before or after the symbol.
 
 A doc comment the language requires may have several sentences, unlike an inline comment.
-Each sentence must still tell the caller something the signature doesn't.
+Each sentence after the first must still tell the caller something the signature doesn't.
 
 ## Review
 

@@ -18,7 +18,7 @@ Review change requests on the forge, post each finding on its line, and propose 
 
 ## 1. Select
 
-- Take the change requests the user asks for (numbers, links or all the open ones), and skip drafts and those with a label the user told you to skip.
+- Take the change requests the user asks for (numbers, links, or all the open ones except drafts), and skip those with a label the user told you to skip.
 - Read the link and head SHA of each change request as its forge section says: [**GitLab**](#gitlab) or [**GitHub**](#github).
 
 Done when each change request is listed with its link and head SHA.
@@ -33,7 +33,7 @@ Done when each change request has verified findings with their file and line, or
 ## 3. Post
 
 - Post each finding as an inline comment on its line, as its forge section says: [**GitLab**](#gitlab) or [**GitHub**](#github).
-- Post a finding the forge rejects as a general comment, with its file and line.
+- Post a finding outside the diff, or one the forge rejects, as a general comment with its file and line, then send the other findings of a rejected call again.
 - Post the verdict you propose as a comment.
 
 Done when every finding is posted on the forge.
@@ -44,7 +44,7 @@ Done when every finding is posted on the forge.
 - List the links of the change requests in order, grouped as approve, request changes and comment only, each with the state of its checks and what blocks the merge, if anything.
 - Approve or request changes only on the change requests the user names, once the user agrees.
 
-Done when the user has a proposal for each change request, and you've made each approval or request for changes they named.
+Done when the user has a proposal for each change request, and you've made each approval or request for changes they named, if the forge section allows it.
 
 ## Forges
 

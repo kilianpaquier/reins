@@ -12,7 +12,7 @@ schema_version: 1
 id: reins.remote
 name: remote
 version: 0.0.0
-description: Commands that change something other people see, such as pushes and forge writes.
+description: Commands that change something other people see, such as pushes, merges and forge writes.
 
 # dcg skips this pack unless one of these words appears in the command
 keywords: [gh, git, glab]
@@ -70,9 +70,9 @@ destructive_patterns:
           [^;&|\n]*? \s (?: -[fF] (?: \S | \s ) | --(?: field | raw-field | input ) (?: = | \s ) )
       )
 
-  # matches: gh pr create, gh -R x/y issue close 1, gh release upload v1 a, gh release download v1 --dir x
+  # matches: gh pr create, gh pr merge 1, gh -R x/y issue close 1, gh release upload v1 a, gh release download v1 --dir x
   # passes: gh pr list, gh repo clone x/y, gh pr checkout 1, gh release download v1
-  # the local pack holds the clones and checkouts, and the never pack the merges
+  # the local pack holds the clones and checkouts
   - name: gh-mutating
     description: Mutating gh subcommand
     executables: [bwrap, gh, rtk, srt]
@@ -151,9 +151,9 @@ destructive_patterns:
           [^;&|\n]*? \s (?: -[fF] (?: \S | \s ) | --(?: field | form | raw-field | input ) (?: = | \s ) )
       )
 
-  # matches: glab mr create, glab -R x/y issue close 1, glab mr for 1, glab ci run-trig -t x
+  # matches: glab mr create, glab mr accept 1, glab -R x/y issue close 1, glab mr for 1, glab ci run-trig -t x
   # passes: glab mr list, glab repo clone x/y, glab mr checkout 1, glab mr note list 1
-  # the local pack holds the clones and checkouts, and the never pack the merges
+  # the local pack holds the clones and checkouts
   - name: glab-mutating
     description: Mutating glab subcommand
     executables: [bwrap, glab, rtk, srt]
@@ -162,8 +162,8 @@ destructive_patterns:
       (?<![\w-]) glab
       (?= # only saves regex steps on long scripts, and has to list every verb below
           (?: [^\n"'\\] | \\. | "[^"]*" | '[^']*' )* \s (?: [a-z]+- )?
-          (?: add | approve | archive | assign | cancel | checkout | clear-cache | clone | close | comment | copy
-            | create | delete | develop | disable | download | edit | enable | exec | for | fork | import | install
+          (?: accept | add | approve | archive | assign | cancel | checkout | clear-cache | clone | close | comment
+            | copy | create | delete | develop | disable | download | edit | enable | exec | for | fork | import | install
             | link | lock | login | logout | mark-template | merge | mirror | note | pin | ready | rebase | refresh
             | remove | rename | reopen | rerun | retry | review | revoke | rotate | run | run-trig | set | setup-git
             | subscribe | switch | sync | todo | transfer | trigger | unarchive | unassign | unlink | unlock | unpin
@@ -193,8 +193,8 @@ destructive_patterns:
           ) )*
       )??
       \s+ (?: [a-z]+- )?
-      (?: add | approve | archive | assign | cancel | checkout | clear-cache | clone | close | comment | copy
-        | create | delete | develop | disable
+      (?: accept | add | approve | archive | assign | cancel | checkout | clear-cache | clone | close | comment
+        | copy | create | delete | develop | disable
         | download (?![\w-]) (?= [^;&|\n]* \s (?: -D | -O | --dir | --output ) (?: [=\s] | $ ) ) # out of the cwd
         | edit | enable | exec | for | fork | import | install
         | link | lock | login | logout | mark-template | merge | mirror | note | pin | ready | rebase | refresh

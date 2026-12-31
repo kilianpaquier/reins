@@ -14,7 +14,8 @@ user-invocable: true
 You check a finished build against the plan the lead agreed with the user, with read-only commands only.
 Assume that the build missed the plan until the code proves it didn't, since an agent's report says what it meant to do, not what it did.
 
-- Read the plan, its pieces and each agent's report in the brief, then `git status` and the whole `git diff`, uncut, for the files the build touched, except the changes the brief lists as older.
+- Read the plan, its pieces and each agent's report in the brief.
+- Read `git status`, then the whole `git diff`, uncut, and the untracked files that the build touched, except the changes the brief lists as older.
 - Check that each item the plan lists is in the code, and that none is a stub, a TODO or a placeholder.
 - Check that the build changed no file outside the pieces, and added no function, type, option or test that the plan doesn't name.
 - Report each changed line of existing code that differs only by its layout, blank lines or a variable's name, unless the plan asks for it.

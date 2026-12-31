@@ -58,11 +58,32 @@ Done when every target is gone or its refusal is reported, and every guard has t
 - Turn off the push rule with `glab api -X PUT projects/:id/push_rule -F deny_delete_tag=false`, and restore it with the value it had.
 - Turn off a mirror with `glab api -X PUT projects/:id/remote_mirrors/<mirror id> -F enabled=false`, and restore it with the value it had.
 - Delete by API with `glab api -X DELETE projects/:id/repository/branches/<branch>` or `glab api -X DELETE projects/:id/repository/tags/<tag>`, with URL-encoded names.
-- Delete a release with `glab release delete <tag>`.
+- Delete a release with `glab release delete <tag> -y`.
 
 ### GitHub
 
-- Guards: the rulesets of target `tag` and `branch` with a `deletion` rule, from `gh api repos/{owner}/{repo}/rulesets`.
+- Guards: the rulesets of target `tag` and `branch` with a `deletion` rule, from `gh api repos/{owner}/{repo}/rulesets`, then `rulesets/<id>` for the rules of each.
+- Branch protections: read every rule and its branches with this command, and count as a guard each rule that matches a target and has `allowsDeletions` at `false`:
+
+  ```sh
+  gh api graphql -F owner='{owner}' -F name='{repo}' -f query='query($owner: String!, $name: String!) {
+    repository(owner: $owner, name: $name) {
+      branchProtectionRules(first: 100) { nodes { id pattern allowsDeletions matchingRefs(first: 100) { nodes { name } } } }
+    }
+  }'
+  ```
+
+- Turn off a branch protection with this command, and restore the protection with `allow=false`:
+
+  ```sh
+  gh api graphql -F id=<rule id> -F allow=true -f query='mutation($id: ID!, $allow: Boolean) {
+    updateBranchProtectionRule(input: {branchProtectionRuleId: $id, allowsDeletions: $allow}) {
+      branchProtectionRule { id allowsDeletions }
+    }
+  }'
+  ```
+
+- Write down the whole answer of `gh api repos/{owner}/{repo}/branches/<branch>/protection` before you turn off a branch protection, to compare the other settings after the restore.
 - Turn off a ruleset with `gh api -X PUT repos/{owner}/{repo}/rulesets/<id> -f enforcement=disabled`, and restore it with the value it had (`active` or `evaluate`).
 - Delete by API with `gh api -X DELETE repos/{owner}/{repo}/git/refs/tags/<tag>` or `gh api -X DELETE repos/{owner}/{repo}/git/refs/heads/<branch>`.
 - Delete a release with `gh release delete <tag> -y`.
