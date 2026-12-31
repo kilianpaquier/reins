@@ -31,7 +31,6 @@ Done when the request is one sentence you can check the code against.
 - Give a read across more than about five files you won't change to a read-only explore subagent, and a docs lookup to `devkit:researcher`, where they are available.
 - Check what a subagent says about symbols with the language server or code index.
 - Name the technologies and versions the change touches, and take each fact the design needs from their official docs at that version.
-- Read an earlier session only if the user's request names it.
 
 Done when you can name the code or config to extend, the helper to reuse, the files to touch and every fact the design needs, each checked at its source.
 
@@ -48,7 +47,7 @@ Done when each changed file comes from the request and every question has its an
 
 ## 4. Approval
 
-- Write the plan in the form the global rule file gives, or without that file, put the result, the context, the design and the choices first, and what a cleared session needs for the build last.
+- Run the `devkit:plan` skill to write the plan.
 - Name steps 5 to 7 of the `devkit:feature` skill in the plan, so that a new session builds, checks and reports by its rules.
 - Write in the plan the facts each doc must state, and leave their wording to the doc pass of step 6.
 - Put what the user must read inside the question or the plan, since they may miss text written before a tool prompt.
@@ -59,7 +58,7 @@ Done when the user approved the plan or, without one, every question has its ans
 ## 5. Build
 
 - Build a small change yourself, which is one that does a single thing, as well as any change in a runtime without the devkit agents.
-- Follow [references/delegation.md](references/delegation.md) for a bigger change, to split it and give it to the devkit agents.
+- Run the `devkit:delegate` skill for a change that does several things, and give `devkit:implementer` the path of this `SKILL.md`, to follow its "Follow these rules" list.
 - Correct a wrong fact in the plan yourself (*e.g.* a file that moved), and ask the user before you change its design, even to make a failing check pass.
 - Run only the tests and the linter that cover the files to change, once before you edit or start an agent, to know what already fails (the **baseline**).
 - Extend the test of the use case before you write the code, or add one like its closest sibling only if no test covers it, where the repository tests that kind of code, except for a bug fix.
@@ -79,8 +78,9 @@ Done when every piece is built, every report is dealt with, and every check that
 ## 6. Check
 
 - Reread the whole diff, uncut, against the request and the instruction files, and fix each difference and each finding of the verifier, if it ran.
+- Compare what each changed function returns with what the old version returned, for nil, empty and zero values and for every type the function accepts, and fix each worse result.
 - Run every step of the `devkit:doc` skill once the code is final, even if it's already loaded, on each doc and doc comment the change adds, edits or makes false.
-- Offer one review on your reply's last line, for a change of more than about ten lines.
+- Offer at most one review per session, on the last line of a reply, for a change of more than about ten lines that the user has stopped correcting.
 - Start `devkit:reviewer` once the user accepts the review, or a fresh read-only subagent that runs `devkit:code-review` in a runtime without it.
 - Give the reviewer the touched files, the request and the user's constraints.
 - Never run the review with the built-in `/code-review`, since the built-in one can write.

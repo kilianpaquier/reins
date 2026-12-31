@@ -42,7 +42,7 @@ The plugin adds five packs that group commands by what they do, whatever the too
 | `never`    | Publishing, deployments, merges, token reads, infrastructure changes and `git rm` | Deny   | Deny      |
 
 A command at the `Ask` level waits for your approval, whereas one at the `Log` level runs without a prompt.
-Each profile also enables some built-in packs of **dcg** and denies what they match, such as a cloud deletion, unless its configuration sets another level.
+Each profile uses some of the packs that come with **dcg**, and blocks their commands by default, such as deleting cloud resources.
 
 To change a [level](https://github.com/Dicklesworthstone/destructive_command_guard/blob/main/docs/configuration.md#decision-policy),
 edit `config/<profile>/config.toml` in a [local clone](#installation).
@@ -52,23 +52,27 @@ put their YAML files in `~/.config/dcg/packs/`, where both profiles load them an
 ## Installation
 
 **Native plugin (recommended)**:
+
 ```sh
 my-agent plugin marketplace add kilianpaquier/reins
 my-agent plugin install dcg@reins
 ```
 
 **APM package**:
+
 ```sh
 apm install kilianpaquier/reins/plugins/dcg -g
 ```
 
 **APM plugin**:
+
 ```sh
 apm marketplace add kilianpaquier/reins
 apm install dcg@reins -g
 ```
 
 **Local clone**:
+
 ```sh
 git clone https://gitlab.com/kilianpaquier/reins
 my-agent --plugin-dir reins/plugins/dcg # load the plugin for a given session

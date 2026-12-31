@@ -19,14 +19,15 @@ These rules apply to code and config files in any language, and a language rule 
 - Name every variable and parameter with a full word, loop indexes aside (*e.g.* `queue` rather than `q`).
 - Add code to an existing file, and create a file only for a part of the program with a job of its own.
 - Write new code inside the function that already does the work, and add a function only for lines that two places need.
-- Copy a few lines rather than share code that has to check who called it.
+- Copy a few lines rather than share a function that must check which function called it, or that takes a parameter only some of its callers need.
+- Write one loop for lists whose items all go through the same steps, and one loop per list where the steps differ (*e.g.* one list needs one more check).
 - Simplify a function that is over the linter's limits (80 lines without a linter), *e.g.* with early returns, and move out one whole step only if it's still too long.
 - Add an interface only once a second implementation exists.
 - Handle every error a function can return, and trust what its types and callers already guarantee.
 - Pass the error of a background task on to the code that shows errors to the end user.
 - Make one bulk request instead of one request per item.
 - Use a library or the standard library instead of running a command, outside a shell script, and ask before you add such a command.
-- Check a value's type with the language's own means (*e.g.* a type switch in Go, `instanceof` in Java), and avoid writing reflection, except for what types and generics can't do.
+- Check a value's type with the language's own means (*e.g.* a type switch in Go, `instanceof` in Java), and never write or propose reflection unless the user asks for it.
 - Order struct fields, interface methods, object keys and HCL blocks alphabetically, unless a language rule file, the request or the file already sets another order.
 - Start a runtime message lowercase, without an ending period, unless it starts with a proper name or an acronym, even for a message the end user reads.
 - Count as a runtime message an error value, a log line, a logging helper's message and any status or failure line a program prints (*e.g.* `echo "..." >&2`).
@@ -48,7 +49,7 @@ These rules apply to code and config files in any language, and a language rule 
 
 ## Comments
 
-- Run the `devkit:doc` skill, where it is available, on every doc comment you wrote or changed, once the code is final and before you reply.
+- Run the `devkit:doc` skill, where the skill is available, on every doc comment you wrote or changed, in a separate turn after the last code edit and before you reply.
 - Comment only a fact that you've checked and that isn't obvious (a hidden constraint, a subtle guarantee, a bug workaround).
 - Write a comment once, where the thing it explains is defined, above the block and outside any embedded program.
 - Put the reasons for a design in the change request description, and describe the code as it is, not what it replaced.

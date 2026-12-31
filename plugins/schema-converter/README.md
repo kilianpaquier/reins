@@ -11,23 +11,27 @@ A skill suite to transform JSON schemas into their language equivalents.
 ## Installation
 
 **Native plugin (recommended)**:
+
 ```sh
 my-agent plugin marketplace add kilianpaquier/reins
 my-agent plugin install schema-converter@reins
 ```
 
 **APM package**:
+
 ```sh
 apm install kilianpaquier/reins/plugins/schema-converter -g
 ```
 
 **APM plugin**:
+
 ```sh
 apm marketplace add kilianpaquier/reins
 apm install schema-converter@reins -g
 ```
 
 **Local clone**:
+
 ```sh
 git clone https://gitlab.com/kilianpaquier/reins
 my-agent --plugin-dir reins/plugins/schema-converter # load the plugin for a given session

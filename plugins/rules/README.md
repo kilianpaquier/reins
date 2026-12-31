@@ -69,23 +69,27 @@ flowchart BT
 ## Installation
 
 **Native plugin (limited compatibility)**:
+
 ```sh
 my-agent plugin marketplace add kilianpaquier/reins
 my-agent plugin install rules@reins
 ```
 
 **APM package (recommended)**:
+
 ```sh
 apm install kilianpaquier/reins/plugins/rules -g --target <claude|copilot|...>
 ```
 
 **APM plugin**:
+
 ```sh
 apm marketplace add kilianpaquier/reins
 apm install rules@reins -g --target <claude|copilot|...>
 ```
 
 **Local clone**:
+
 ```sh
 git clone https://gitlab.com/kilianpaquier/reins
 apm install "$(pwd)/reins/plugins/rules" -g --target <claude|copilot|...> # install the plugin on a machine based on local changes
@@ -98,11 +102,11 @@ apm install "$(pwd)/reins/plugins/rules" -g --target <claude|copilot|...> # inst
 >
 > Use the **APM package** install for the other runtimes instead, it writes each runtime's own instruction file(s) in the right place.
 
-| Agent Runtime    | Manifest                     | Native `rules/` component             |
-| ---------------- | ---------------------------- | ------------------------------------- |
-| **APM**          | `apm.yml`                    | `.apm/instructions/*.instructions.md` |
-| **Antigravity**  | `plugin.json`                | `rules/*.md`                          |
-| **Claude Code**  | `.claude-plugin/plugin.json` | -                                     |
-| **Codex**        | `.claude-plugin/plugin.json` | -                                     |
-| **Copilot**      | `plugin.json`                | -                                     |
-| **Devin**        | `.claude-plugin/plugin.json` | `rules/*.md`                          |
+| Agent Runtime   | Manifest                     | Native `rules/` component             |
+| --------------- | ---------------------------- | ------------------------------------- |
+| **APM**         | `apm.yml`                    | `.apm/instructions/*.instructions.md` |
+| **Antigravity** | `plugin.json`                | `rules/*.md`                          |
+| **Claude Code** | `.claude-plugin/plugin.json` | -                                     |
+| **Codex**       | `.claude-plugin/plugin.json` | -                                     |
+| **Copilot**     | `plugin.json`                | -                                     |
+| **Devin**       | `.claude-plugin/plugin.json` | `rules/*.md`                          |

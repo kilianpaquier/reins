@@ -3,6 +3,7 @@
 <div align="center">
 
 <!-- BEGIN_KICKR_BADGES -->
+
 [![GitLab Issues](https://img.shields.io/gitlab/issues/open/kilianpaquier%2Freins?gitlab_url=https%3A%2F%2Fgitlab.com&style=for-the-badge)](https://gitlab.com/kilianpaquier/reins/-/work_items)
 [![GitLab License](https://img.shields.io/gitlab/license/kilianpaquier%2Freins?gitlab_url=https%3A%2F%2Fgitlab.com&style=for-the-badge)](https://gitlab.com/kilianpaquier/reins/-/blob/HEAD/LICENSE)
 [![GitLab CICD](https://img.shields.io/gitlab/pipeline-status/kilianpaquier%2Freins?gitlab_url=https%3A%2F%2Fgitlab.com&branch=main&style=for-the-badge)](https://gitlab.com/kilianpaquier/reins/-/pipelines?ref=main)
@@ -30,23 +31,27 @@ The `reins` plugin marketplace lists plugins for the major agent runtimes, and e
 ### Installation
 
 **Native plugin**:
+
 ```sh
 my-agent plugin marketplace add kilianpaquier/reins
 my-agent plugin install <plugin_name>@reins
 ```
 
 **APM plugin**:
+
 ```sh
 apm marketplace add kilianpaquier/reins
 apm install <plugin_name>@reins -g
 ```
 
 **APM package**:
+
 ```sh
 apm install kilianpaquier/reins/plugins/<plugin_path> -g
 ```
 
 **Local clone**:
+
 ```sh
 git clone https://gitlab.com/kilianpaquier/reins
 my-agent --plugin-dir reins/plugins/<plugin_path> # load a plugin for a given session
@@ -54,6 +59,7 @@ apm install "$(pwd)/reins/plugins/<plugin_path>" -g # install a plugin on a mach
 ```
 
 **Skills CLI**:
+
 ```sh
 npx skills add kilianpaquier/reins -g
 ```

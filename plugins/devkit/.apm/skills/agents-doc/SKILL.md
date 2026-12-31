@@ -46,7 +46,7 @@ Keep only a fact that passes every test:
 
 - **Behaviour**: the agent acts differently and wrongly without the fact, which rules out a line the model already follows by default.
 - **Environment**: one read of the code, a manifest, the README or a file listing doesn't show the fact, unless finding it there takes long.
-- **Scope**: the fact is true in every case it covers and after the task ends, which rules out a case-by-case choice, a plan and a number that changes.
+- **Scope**: the line suits every task it applies to (*e.g.* a rule made for one FIXME must suit every FIXME), which rules out a case-by-case choice, a plan and a number that changes.
 - **Home**: no other doc, rule file or check states the fact.
 - **Live**: the fact helps with a task the file guides, even one the repository supports but hasn't run yet, which rules out an outdated line.
 - **Repeated**: the mistake came up more than once, any agent would likely make it, or the user asked for the rule.
@@ -85,27 +85,27 @@ Done when every kept fact is in one place only, except a rule behind a hook or a
 
 Make the smallest edit that works, in this order:
 
-1. Delete a line that failed the gate, or whose target is gone.
+1. Delete a line that failed the gate, whose target is gone, or whose subject the user wants out, without writing a ban in its place.
 2. Correct a stale line where it is.
 3. Move a misplaced line to the right agent doc, and keep agent facts out of a README or CONTRIBUTING.
-4. Merge lines that overlap, and check that every other line agrees with the result.
+4. Search every instruction file for the subject of the edit, merge or delete each line that repeats the edit, and correct each line or "Done when" that contradicts the edit.
 5. Add a line for what is still missing.
 
-- Write each rule as a positive order that starts with its verb, in simple and common words, and keep "never" for a safety limit.
+- Write each rule as a positive order that starts with its verb, with easy words in an easy sentence, and keep "never" for a safety limit.
 - Fold a condition into the order (*e.g.* "Ask before adding a dependency"), and start with "When" or "If" only for a rule that makes no sense otherwise.
 - Make each bullet clear on its own, by naming a thing again instead of pointing to another bullet with "it" or "that one".
 - Give an idea that comes back one common word, and use that word each time instead of explaining the idea again.
 - Let the file grow only for a fact that is worth it.
-- Do what a narrow request needs (*e.g.* "add this rule"), propose any other edit, and wait for the user's approval before you delete anything else, even a section or a file.
+- Do what a narrow request needs (*e.g.* "add this rule") on every line about its subject, and wait for the user's approval before any other edit or deletion.
 
 Done when every edit comes from a gate result or from the request.
 
 ## 6. Check and report
 
-- Read the edited sections once, after the last edit, as the agent they guide on a real task, and fix a dead path or command, a broken list, a hard word and a line that's easy to misread.
-- Make each line you wrote or changed clear without the bullets around it, merge two lines that say close things, and fix any line or "Done when" the edit contradicts.
-- Give a fresh subagent on a mid-tier model, where the runtime has one, the edited file and one real task, and ask for a plan only, for a new rule with several steps or an exception.
-- Reword a rule that the subagent's plan breaks, and test once more.
+- Read the edited sections once, after the last edit, as the agent they guide on a real task, and fix a dead path or command, or a broken list.
+- Read each changed line alone, as someone who hasn't seen the session, and rewrite a line that is hard to read, points to another bullet or needs an example.
+- Try a new rule that has several steps or an exception once, after the last edit of the session, by asking a fresh mid-tier subagent for a plan of one real task.
+- Reword a rule that the subagent's plan breaks, without a second trial.
 - Report what you changed beyond the request and why, what waits for approval, the checks and moves you propose, the personal facts and what is unverified, a skipped subagent test included.
 
 Done when the report covers each of these, or says there is none.

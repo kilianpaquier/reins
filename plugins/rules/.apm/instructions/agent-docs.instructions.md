@@ -9,13 +9,9 @@ trigger: glob
 # Agent docs
 
 These rules cover the files an agent reads (AGENTS.md, CLAUDE.md, rule files, skills, agents, commands, prompts), and win over the markdown rules in a conflict.
-Run the `devkit:agents-doc` skill on any of these files, where it is available.
+Run the `devkit:agents-doc` skill, where the skill is available, before every edit of these files, even to change one word after a correction.
 
 - Write only lines that make the agent act differently than it would by default.
-- Write each rule as a positive order that starts with its verb, in simple and common words, and keep "never" for a safety limit.
-- Fold a condition into the order (*e.g.* "Ask before adding a dependency"), and start with "When" or "If" only for a rule that makes no sense otherwise.
-- Make each bullet clear on its own, by naming a thing again instead of pointing to another bullet with "it" or "that one".
-- Give an idea that comes back one common word, and use that word each time instead of explaining the idea again.
 - Write each rule in one place only, and point to that place from any other that needs the rule.
 - Leave out what one read of the repository or tool shows (a manifest, `--help`, the layout), and write what none of them says (a convention, a reason, a trap).
 - Write what is true in any repository, and the kind of mistake rather than the incident that showed it, in a file shipped to other repositories (a rule file, a skill).

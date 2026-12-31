@@ -15,7 +15,7 @@ Follow the earlier one in that list for a point where two of them disagree, and 
 ## Content
 
 - Name the symbol in the first sentence and say what it returns, or what it does for a symbol callers use for its effect.
-- Write in simple words, and name things as the caller writes or sees them (*e.g.* "the `{{ define }}` blocks" rather than "the named templates").
+- Write easy words in easy sentences, and name things as the caller writes or sees them (*e.g.* "the `{{ define }}` blocks" rather than "the named templates").
 - Make sure a caller who has never read the body understands the first sentence, and stop there for a symbol whose name and signature tell the rest.
 - Say after the first sentence what a caller can't guess, such as where the symbol does something other than what its name suggests.
 - Write one sentence for a private symbol, and at most three for a public one, where the last two prevent a caller's mistake (*e.g.* on a default or an error).

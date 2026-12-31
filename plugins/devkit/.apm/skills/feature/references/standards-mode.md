@@ -4,7 +4,7 @@ Use this mode for a request to bring an area to the standards, or to apply a rev
 
 - An **element** is one kind of deviation with every place it occurs, and two kinds with the same fix are one element.
 - An element is **cheap** if each place takes about ten lines or fewer, the edit is the same everywhere and it uses a value the repository already declares.
-- A cheap element also changes no dependency, lockfile, public name or public contract, and every other element is **costly**.
+- An element is **costly** if the edit is long, differs from place to place, or changes a dependency, a lockfile, a public name or a public contract.
 - Count as a deviation only what the official docs call a "must" or "deprecated".
 - Make at most two docs lookups per technology, and send only the technology, its version and the topic.
 - Read the area the user named in step 2, the whole repository on request, or the review's files.

@@ -8,15 +8,13 @@ trigger: glob
 
 # Go
 
-Follow these sources in order, and use the next one only for a point the one before it leaves out or leaves vague:
+Look in these sources, in this order, only for a question that the rules of this file and the code around your change don't answer:
 
 1. The `go:go` skill (spf13), which you invoke and never read online
 2. [**Effective Go**](https://go.dev/doc/effective_go)
 3. [**Google** Go Style Guide](https://google.github.io/styleguide/go/guide)
 4. [**Go** Code Review Comments](https://go.dev/wiki/CodeReviewComments)
 5. [**Uber** Go Style Guide](https://github.com/uber-go/guide/blob/master/style.md)
-
-The rules in this file win over all of them in a conflict.
 
 ## Comments
 
@@ -93,6 +91,7 @@ package mypkg
 
 - Split a function or method body into **steps**, each doing one thing (*e.g.* validate the input, read the file, write the result), with one blank line between two steps.
 - Make one step of each call with its `if err != nil` check and its `defer`.
+- Make one step of each loop that collects errors, with an `errs` slice that only this loop fills and the `errors.Join(errs...)` check right after the loop.
 - Prefer `:=` to `=`, since a value that never changes is easier to follow, and use `=` where `:=` can't work or makes the code harder to read.
 - Keep a variable in the same step as the loop or setup lines that fill it.
 - Put the guard clauses at the start of a body in one step of their own.
@@ -125,8 +124,11 @@ func writeJSON(path string, data any) error {
 
 ## Errors
 
-- Wrap the error of a library call with what failed (*e.g.* `"write file: %w"`), unless that call is all the func does.
-- Return as it is the error of a func of the project, either directly (`return save(path)`) or after a check, with an `// already wrapped` comment.
+- Wrap the error of a call with what failed and on which item (*e.g.* `"unmarshal '%s': %w"` for `json.Unmarshal`), unless that call is all the func or method does.
+- Wrap an error without the name of the item if the error already gives that name, as most errors of the standard library do (*e.g.* `"write file: %w"` for `os.WriteFile`).
+- Write the errors of a func or method without the name of the item it works on (*e.g.* a question, a file), since the caller adds the name once to every error.
+- Return the error of a func or method of the project as it is if the caller has no name to add.
+- Quote a value in an error or a log line with `'%s'` for a text and `'%v'` for any other value, and never with `%q`, since JSON logs escape double quotes.
 - Handle an expected error (*e.g.* `errors.Is(err, fs.ErrNotExist)`) with a second `if` and an early `return` inside the `if err != nil` block, unless `&&` is easier to read.
 - Log the error of a deferred cleanup (`Close`, `Rollback` and similar) where a logger is in scope, and ignore it elsewhere.
 - Return the error of a deferred cleanup, through a named return, only for a failure that loses data (*e.g.* a buffered writer's `Close`).

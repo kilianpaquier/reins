@@ -6,7 +6,7 @@ These rules apply to every human doc.
 
 ## Sentences
 
-- Write with simple, common words that are easy to read and understand, in doc comments too.
+- Write easy words in easy sentences that the reader understands on the first read, in doc comments too.
 - Keep the author's words that are correct and clear, and replace only what the prose rules list, where they're loaded.
 - Write a caveat where it applies, or in the doc's caveat section for one about the whole tool.
 - Link to the official docs of an outside idea instead of explaining it.

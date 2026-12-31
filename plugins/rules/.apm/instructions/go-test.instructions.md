@@ -8,13 +8,11 @@ trigger: glob
 
 # Go tests
 
-Follow these sources in order, and use the next one only for a point the one before it leaves out or leaves vague:
+Look in these sources, in this order, only for a question that the rules of this file and the code around your change don't answer:
 
 1. The `go:go` skill (spf13), which you invoke and never read online
 2. [**Google** Go Style Guide](https://google.github.io/styleguide/go/guide)
 3. [**Uber** Go Style Guide](https://github.com/uber-go/guide/blob/master/style.md)
-
-The rules in this file win over all of them in a conflict.
 
 ## Package
 

@@ -12,6 +12,7 @@ These rules apply to test files in any language and win over the code rules, and
 
 ## Cases
 
+- Review the tests of the code you change before you add a test, and correct, merge or delete each test that repeats a use case or covers a use case that is gone.
 - Write one test per use case, which is something a user could say in one sentence (*e.g.* "a forced run rewrites an edited file").
 - Add a new input to the test that already covers its use case, as a table row if the steps are the same and the values are short.
 - Write one row per input a user can really give (*e.g.* each form of a URL, each file prefix), even if several rows run the same code, and one row per kind of wrong input.
@@ -32,3 +33,4 @@ These rules apply to test files in any language and win over the code rules, and
 - Write every expected value and assertion directly in its test, instead of computing the value the way the code does.
 - Use a file or a plain value as test data rather than a helper that builds it.
 - Control time with a fake clock rather than a real wait (*e.g.* `testing/synctest` in Go).
+- Keep the text that the tested code prints out of the user's terminal, by sending the text to a variable or to an output that drops everything (*e.g.* `io.Discard` in Go).

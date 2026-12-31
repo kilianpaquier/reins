@@ -15,23 +15,27 @@ or realistic questions.
 ## Installation
 
 **Native plugin (recommended)**:
+
 ```sh
 my-agent plugin marketplace add kilianpaquier/reins
 my-agent plugin install exam-drill@reins
 ```
 
 **APM package**:
+
 ```sh
 apm install kilianpaquier/reins/plugins/exam-drill -g
 ```
 
 **APM plugin**:
+
 ```sh
 apm marketplace add kilianpaquier/reins
 apm install exam-drill@reins -g
 ```
 
 **Local clone**:
+
 ```sh
 git clone https://gitlab.com/kilianpaquier/reins
 my-agent --plugin-dir reins/plugins/exam-drill # load the plugin for a given session
@@ -39,6 +43,7 @@ apm install "$(pwd)/reins/plugins/exam-drill" -g # install the plugin on a machi
 ```
 
 **Skills CLI**:
+
 ```sh
 npx skills add kilianpaquier/reins/plugins/exam-drill -g
 ```
