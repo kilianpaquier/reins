@@ -8,7 +8,7 @@
     {
       "name": "dcg",
       "description": "Block destructive shell and git commands before they run",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "category": "hooks",
       "source": "./plugins/dcg"
     },

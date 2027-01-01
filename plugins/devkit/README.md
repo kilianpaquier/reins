@@ -22,64 +22,61 @@ Since **Claude Code** already has its own `/code-review`, type `/devkit:code-rev
 
 ### `feature`
 
-Builds the change you ask for, from the first read of the code to the final checks.
-The change stays small, apart from the deprecated code it replaces in the same files.
-If you ask for the official standards instead, it makes the quick fixes and lists the costly ones.
-You answer its questions or approve its plan before the build, then choose whether you want a review.
+Reads the code, asks its questions or shows you a plan, then builds the change and offers you a review.
+The diff stays small, though it replaces any deprecated code in the files it touches.
+You can also ask it to bring old code up to the official standards, where it makes the quick fixes and lists the costly ones.
 
 ### `plan`
 
-Writes a plan for you to approve, with the calls between functions, the new signatures, a short diff and any breaking change.
-If agents build a part of the change, the plan says which agent builds what.
-It lists your own choices apart from its guesses, which are the decisions to check.
+Shows you a change before anyone builds it, with the function calls, the new signatures, a short diff and anything it breaks.
+Read `My guesses` first, since that list holds the decisions you didn't make yourself.
 
 ### `delegate`
 
-Gives the long pieces of a change to the [agents](#agents), and keeps the short ones in the main session.
-It starts by itself, and you can't call it.
-
-### `change-review`
-
-Reviews the open merge requests or pull requests you name, then shows you every finding and a verdict for each request.
-It posts nothing until you choose the findings to send and the requests to approve.
-
-### `merge-train`
-
-Approves and merges several merge requests or pull requests, in the order you choose and with your rules for the conflicts, such as keeping the latest version.
-The merges go through the merge train, merge queue or stack of your project if it has one.
-Stacks on **GitHub** need the `gh-stack` extension, which you install with `gh extension install github/gh-stack`.
-
-### `remote-cleanup`
-
-Deletes branches, tags and releases on a remote, even those behind a protection rule.
-You approve what to delete and each protection to turn off, and it turns the protections back on right after the deletes.
-If you name nothing, it offers to delete the branches that are already merged.
+Splits a build between the main session and the [agents](#agents), and the plan tells you who builds what.
+An agent has to read the plan and the files all over again, which isn't worth it for a short piece.
 
 ### `code-review`
 
-Reviews a diff, a merge or pull request, a branch, a path, a plan or an instruction file, without changing any file.
-Each finding says what goes wrong and in which case, as a [Conventional Comment](https://conventionalcomments.org/), with the most serious ones first.
+Reviews your local changes, a merge or pull request, a branch, a path, a plan or an instruction file, and never edits any of them.
+Findings are [Conventional Comments](https://conventionalcomments.org/) sorted by severity, each with the case where things go wrong.
+
+### `change-review`
+
+Runs [`code-review`](#code-review) on the merge or pull requests you name, and suggests a verdict for each.
+Nothing reaches **GitLab** or **GitHub** until you've picked the comments to post and the requests to approve.
+
+### `merge-train`
+
+Merges several merge or pull requests in the order you choose, with your rules for the conflicts, such as keeping the latest version.
+Once you say yes to the order, it rebases, force-pushes, approves and merges, and only stops for a conflict your rules don't cover.
+It uses your project's merge train or merge queue if there is one, or a **GitHub** stack once you've run `gh extension install github/gh-stack`.
+
+### `remote-cleanup`
+
+Deletes the remote branches, tags and releases you name, even protected ones, or suggests the branches that are already merged.
+You approve the list and every protection it has to turn off, which it turns back on right after.
 
 ### `doc`
 
-Writes or corrects a README, a CONTRIBUTING, a docs page or the doc comments of your code.
-It changes only the part you name, and keeps the voice of the author.
+Writes or corrects a README, a CONTRIBUTING, a docs page or the doc comments in your code.
+It touches only the part you name and writes in the author's voice.
 
 ### `agents-doc`
 
-Writes or cleans up AGENTS.md, CLAUDE.md, rule files, skills and agents, or tells you where a new rule belongs, such as in a skill or a hook.
-It keeps a line only if an agent would make a mistake without it, and checks that the named paths and commands exist.
+Writes or cleans up AGENTS.md, CLAUDE.md, rule files, skills and agents, or tells you whether a new rule belongs there or in a hook.
+To stay, a line has to prevent a mistake, and the paths and commands it names have to exist.
 
 ### `retro`
 
-Finds where you corrected the agent since the last retro, and what caused each mistake, such as a skill line, a missing rule or a setting.
+Goes back to each time you corrected the agent since the last retro, and finds the skill line, missing rule or setting behind it.
 You then approve a plan that rewords or removes lines before it adds any.
-To go back to older sessions, give a date, a date range or `all`.
+Type `/retro all`, or give a date or a date range, to look at older sessions.
 
 ## Agents
 
-The main session gives these agents the docs lookups, reviews and long pieces of a build, and asks you only what you alone can decide.
-Where the runtime allows it, most of them run on a cheaper model than the main session.
+The main session hands its docs lookups, its reviews and the long pieces of a build to these agents, and comes back to you for the decisions.
+The model tiers below come from the [`rules`](../rules) plugin, and apply only where the runtime lets the session choose a model.
 
 | Agent                | Role                                                    | Model tier                              |
 | -------------------- | ------------------------------------------------------- | --------------------------------------- |
@@ -88,6 +85,8 @@ Where the runtime allows it, most of them run on a cheaper model than the main s
 | `devkit:executor`    | Applies a piece of the plan exactly as written          | Fastest                                 |
 | `devkit:verifier`    | Checks the finished build against the plan, read-only   | Fastest, mid after an implementer piece |
 | `devkit:reviewer`    | Runs `code-review` read-only                            | Mid, top for wide or security work      |
+
+**Codex** doesn't load agents from a plugin, which you can solve by installing the [**APM** package](#installation) instead.
 
 ## Installation
 
@@ -132,6 +131,6 @@ npx skills add kilianpaquier/reins/plugins/devkit -g
 | **APM**         | `apm.yml`                    |
 | **Antigravity** | `plugin.json`                |
 | **Claude Code** | `.claude-plugin/plugin.json` |
-| **Codex**       | `.claude-plugin/plugin.json` |
+| **Codex**       | `plugin.json`                |
 | **Copilot**     | `plugin.json`                |
 | **Devin**       | `.claude-plugin/plugin.json` |

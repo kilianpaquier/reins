@@ -7,6 +7,8 @@ The plugin comes with a ready-to-use configuration, and adds rules that **dcg** 
 > [!warning]
 > **dcg** must already be installed and available in `PATH`.
 > This plugin only runs it, with its own configuration in place of `~/.config/dcg/config.toml`.
+>
+> On [**Codex**](https://learn.chatgpt.com/docs/hooks) 0.175.0 or later, the plugin blocks nothing until you approve its hook with `/hooks` after each install or update.
 
 ## Hooks
 
@@ -81,18 +83,18 @@ apm install "$(pwd)/reins/plugins/dcg" -g # install the plugin on a machine base
 
 ## Compatibility table
 
-| Agent Runtime   | Manifest                     | Hook configuration                    |
-| --------------- | ---------------------------- | ------------------------------------- |
-| **APM**         | `apm.yml`                    | `.apm/hooks/claude.json`              |
-| **Claude Code** | `.claude-plugin/plugin.json` | `hooks/claude.json`                   |
-| **Codex**       | `.claude-plugin/plugin.json` | `hooks/claude.json`                   |
-| **Copilot**     | `plugin.json`                | `com.github.copilot/hooks/hooks.json` |
-| **VS Code**     | `.plugin/plugin.json`        | `com.github.copilot/hooks/hooks.json` |
+| Agent Runtime   | Manifest                          | Hook configuration                    |
+| --------------- | --------------------------------- | ------------------------------------- |
+| **APM**         | `apm.yml`                         | `.apm/hooks/hooks.json`               |
+| **Antigravity** | `.antigravity-plugin/plugin.json` | `hooks.json`                          |
+| **Claude Code** | `.claude-plugin/plugin.json`      | `claude/hooks.json`                   |
+| **Codex**       | `plugin.json`                     | `com.openai/hooks.json`               |
+| **Copilot**     | `plugin.json`                     | `com.github.copilot/hooks/hooks.json` |
+| **VS Code**     | `.plugin/plugin.json`             | `com.github.copilot/hooks/hooks.json` |
 
 ## Limitations
 
 - **APM** installs the hook only for **Claude Code**, **Codex** and **Copilot**.
 - **APM** needs the `-g` flag, since the packs don't load from a project install.
-- **APM** always uses the `host` profile.
-- **Codex** can't ask you, which turns every `Ask` of the pack table into a denial.
-- On **Windows**, the hook needs **Git Bash** for every runtime but **Copilot**.
+- **Antigravity** and **Codex** can't ask you, which turns every `Ask` of the pack table into a denial and leaves you to run the command yourself.
+- On **Windows**, the hook doesn't run with **Antigravity** and **Codex**, and needs **Git Bash** for the `Monitor` tool of **Claude Code**.

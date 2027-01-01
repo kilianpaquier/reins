@@ -1,0 +1,26 @@
+{
+    "description": "Block destructive shell and git commands before they run",
+    "hooks": {
+        "PreToolUse": [
+            {
+                "matcher": "Bash|Monitor",
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "DCG_CONFIG=\"${CLAUDE_PLUGIN_ROOT}/config/${REINS_DCG_PROFILE:-host}/config.toml\" DCG_CUSTOM_PATHS=\"${CLAUDE_PLUGIN_ROOT}/config/packs/*.yaml,~/.config/dcg/packs/*.yaml\" dcg"
+                    }
+                ]
+            },
+            {
+                "matcher": "PowerShell",
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "$env:DCG_CONFIG = \"${CLAUDE_PLUGIN_ROOT}/config/$(if ($env:REINS_DCG_PROFILE) { $env:REINS_DCG_PROFILE } else { 'host' })/config.toml\"; $env:DCG_CUSTOM_PATHS = \"${CLAUDE_PLUGIN_ROOT}/config/packs/*.yaml,~/.config/dcg/packs/*.yaml\"; dcg; exit $LASTEXITCODE",
+                        "shell": "powershell"
+                    }
+                ]
+            }
+        ]
+    }
+}

@@ -107,6 +107,6 @@ apm install "$(pwd)/reins/plugins/rules" -g --target <claude|copilot|...> # inst
 | **APM**         | `apm.yml`                    | `.apm/instructions/*.instructions.md` |
 | **Antigravity** | `plugin.json`                | `rules/*.md`                          |
 | **Claude Code** | `.claude-plugin/plugin.json` | -                                     |
-| **Codex**       | `.claude-plugin/plugin.json` | -                                     |
+| **Codex**       | `plugin.json`                | -                                     |
 | **Copilot**     | `plugin.json`                | -                                     |
 | **Devin**       | `.claude-plugin/plugin.json` | `rules/*.md`                          |

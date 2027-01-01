@@ -1,0 +1,36 @@
+{
+    "description": "Block destructive shell and git commands before they run",
+    "hooks": {
+        "PreToolUse": [
+            {
+                "matcher": "Bash",
+                "hooks": [
+                    {
+                        "type": "command",
+                        "bash": "export DCG_CONFIG=\"${PLUGIN_ROOT}/config/host/config.toml\"; [ \"$REINS_DCG_PROFILE\" = sandbox ] && DCG_CONFIG=\"${PLUGIN_ROOT}/config/sandbox/config.toml\"; DCG_CUSTOM_PATHS=\"${PLUGIN_ROOT}/config/packs/*.yaml,~/.config/dcg/packs/*.yaml\" dcg",
+                        "powershell": "$env:DCG_CONFIG = \"${PLUGIN_ROOT}/config/host/config.toml\"; $env:REINS_DCG_PROFILE | Where-Object { $_ -eq 'sandbox' } | ForEach-Object { $env:DCG_CONFIG = \"${PLUGIN_ROOT}/config/sandbox/config.toml\" }; $env:DCG_CUSTOM_PATHS = \"${PLUGIN_ROOT}/config/packs/*.yaml,~/.config/dcg/packs/*.yaml\"; dcg; exit $LASTEXITCODE"
+                    }
+                ]
+            },
+            {
+                "matcher": "Monitor",
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "export DCG_CONFIG=\"${PLUGIN_ROOT}/config/host/config.toml\"; [ \"$REINS_DCG_PROFILE\" = sandbox ] && DCG_CONFIG=\"${PLUGIN_ROOT}/config/sandbox/config.toml\"; DCG_CUSTOM_PATHS=\"${PLUGIN_ROOT}/config/packs/*.yaml,~/.config/dcg/packs/*.yaml\" dcg"
+                    }
+                ]
+            },
+            {
+                "matcher": "PowerShell",
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "$env:DCG_CONFIG = \"${PLUGIN_ROOT}/config/host/config.toml\"; $env:REINS_DCG_PROFILE | Where-Object { $_ -eq 'sandbox' } | ForEach-Object { $env:DCG_CONFIG = \"${PLUGIN_ROOT}/config/sandbox/config.toml\" }; $env:DCG_CUSTOM_PATHS = \"${PLUGIN_ROOT}/config/packs/*.yaml,~/.config/dcg/packs/*.yaml\"; dcg; exit $LASTEXITCODE",
+                        "shell": "powershell"
+                    }
+                ]
+            }
+        ]
+    }
+}

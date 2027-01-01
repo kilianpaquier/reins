@@ -3,9 +3,15 @@
 
     "name": "dcg",
     "description": "Block destructive shell and git commands before they run",
-    "version": "0.2.0",
+    "version": "0.3.0",
     "license": "MIT",
 
     "repository": "https://gitlab.com/kilianpaquier/reins",
-    "homepage": "https://gitlab.com/kilianpaquier/reins/-/tree/main/plugins/dcg"
+    "homepage": "https://gitlab.com/kilianpaquier/reins/-/tree/main/plugins/dcg",
+
+    "extensions": {
+        "com.openai": {
+            "hooks": "./com.openai/hooks.json"
+        }
+    }
 }
