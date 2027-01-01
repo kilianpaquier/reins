@@ -8,7 +8,7 @@ The plugin comes with a ready-to-use configuration, and adds rules that **dcg** 
 > **dcg** must already be installed and available in `PATH`.
 > This plugin only runs it, with its own configuration in place of `~/.config/dcg/config.toml`.
 >
-> On [**Codex**](https://learn.chatgpt.com/docs/hooks) 0.175.0 or later, the plugin blocks nothing until you approve its hook with `/hooks` after each install or update.
+> On [**Codex**](https://learn.chatgpt.com/docs/hooks), the plugin blocks nothing until you approve its hook with `/hooks` after each install or update.
 
 ## Hooks
 
@@ -33,7 +33,7 @@ export REINS_DCG_PROFILE=sandbox
 
 ## Packs
 
-The plugin adds five packs that group commands by what they do, whatever the tool, and each profile sets one level per pack:
+The plugin adds six packs that group commands by what they do, whatever the tool, and each profile sets one level per pack:
 
 | Pack       | Commands it guards                                                               | `host` | `sandbox` |
 | ---------- | -------------------------------------------------------------------------------- | ------ | --------- |
@@ -41,6 +41,7 @@ The plugin adds five packs that group commands by what they do, whatever the too
 | `isolated` | `sudo`, `curl`, `npx` and its equivalents, `git -c` overrides and `gopass` reads | Deny   | Log       |
 | `loss`     | Deletions of the whole repository or of its `.git` directory                     | Ask    | Ask       |
 | `remote`   | Pushes, merges and most changes on **GitHub** and **GitLab**                     | Ask    | Ask       |
+| `edits`    | Files changed from the shell, such as with `sed -i`, `>`, `tee` or a script      | Deny   | Deny      |
 | `never`    | Publishing, deployments, token reads, infrastructure changes and `git rm`        | Deny   | Deny      |
 
 A command at the `Ask` level waits for your approval, whereas one at the `Log` level runs without a prompt.

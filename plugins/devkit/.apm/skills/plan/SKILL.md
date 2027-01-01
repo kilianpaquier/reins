@@ -34,7 +34,7 @@ Write the plan in these parts, in this order, and move into them what plan mode 
 3. Show in `Design` the call tree and signatures for code, or the steps in order for the rest, then the code or rules that matter most, in a `diff` block with the old and new lines.
 4. List in `Breaking changes`, only if there are any, what stops working for the users (*e.g.* an old config file, a renamed flag) and what they must do.
 5. List in `Your choices` only what the user asked for, picked or refused, in the user's words.
-6. List in `My guesses` every decision you took for the user, starting with the ones they may refuse, with the reason for each, then one line each on tests, docs and what is left for later.
+6. List in `My guesses` every choice you made for the user, and no unchecked fact, starting with the ones they may refuse, with its reason, then one line each on tests, docs and what is left for later.
 7. Write `Pieces`, only if an agent builds a piece, as a table with the columns `Piece`, `Files`, `Agent`, `Model` and `Waits for`.
 8. Give in `Technical details`, in about 15 lines, only what the agents can't find in the other parts (*e.g.* where a line goes, an easy mistake, the checks to run).
 

@@ -3,8 +3,9 @@
 
     "name": "exam-drill",
     "description": "Endless certification drilling with real exam-format questions built from official documentation",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "license": "MIT",
+    "author": { "name": "Kilian PAQUIER", "url": "https://kilianpaquier.dev" },
 
     "repository": "https://gitlab.com/kilianpaquier/reins",
     "homepage": "https://gitlab.com/kilianpaquier/reins/-/tree/main/plugins/exam-drill"

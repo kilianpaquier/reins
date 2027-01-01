@@ -126,11 +126,11 @@ npx skills add kilianpaquier/reins/plugins/devkit -g
 
 ## Compatibility table
 
-| Agent Runtime   | Manifest                     |
-| --------------- | ---------------------------- |
-| **APM**         | `apm.yml`                    |
-| **Antigravity** | `plugin.json`                |
-| **Claude Code** | `.claude-plugin/plugin.json` |
-| **Codex**       | `plugin.json`                |
-| **Copilot**     | `plugin.json`                |
-| **Devin**       | `.claude-plugin/plugin.json` |
+| Agent Runtime   | Manifest                          |
+| --------------- | --------------------------------- |
+| **APM**         | `apm.yml`                         |
+| **Antigravity** | `.antigravity-plugin/plugin.json` |
+| **Claude Code** | `.claude-plugin/plugin.json`      |
+| **Codex**       | `plugin.json`                     |
+| **Copilot**     | `plugin.json`                     |
+| **Devin**       | `.claude-plugin/plugin.json`      |

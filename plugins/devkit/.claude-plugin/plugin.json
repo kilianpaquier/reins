@@ -3,9 +3,18 @@
 
     "name": "devkit",
     "description": "AI-powered skills and agents for software development, code review, and documentation",
-    "version": "0.20.0",
+    "version": "0.21.0",
     "license": "MIT",
+    "author": { "name": "Kilian PAQUIER", "url": "https://kilianpaquier.dev" },
 
     "repository": "https://gitlab.com/kilianpaquier/reins",
-    "homepage": "https://gitlab.com/kilianpaquier/reins/-/tree/main/plugins/devkit"
+    "homepage": "https://gitlab.com/kilianpaquier/reins/-/tree/main/plugins/devkit",
+
+    "agents": [
+        "./.apm/agents/executor.agent.md",
+        "./.apm/agents/implementer.agent.md",
+        "./.apm/agents/researcher.agent.md",
+        "./.apm/agents/reviewer.agent.md",
+        "./.apm/agents/verifier.agent.md"
+    ]
 }

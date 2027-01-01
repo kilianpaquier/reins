@@ -3,8 +3,9 @@
 
     "name": "schema-converter",
     "description": "A skill suite to transform JSON schemas into their language equivalents",
-    "version": "0.5.0",
+    "version": "0.6.0",
     "license": "MIT",
+    "author": { "name": "Kilian PAQUIER", "url": "https://kilianpaquier.dev" },
 
     "repository": "https://gitlab.com/kilianpaquier/reins",
     "homepage": "https://gitlab.com/kilianpaquier/reins/-/tree/main/plugins/schema-converter"

@@ -76,7 +76,7 @@ Only the following files and directories are required (everything else depends o
 ```tree
 <plugin-name>/
 ├── .antigravity-plugin/
-│   └── plugin.json               # only with Antigravity hooks (Agent Plugins 1.0.0 has none)
+│   └── plugin.json               # only with Antigravity agents or hooks (Agent Plugins 1.0.0 has none)
 ├── .apm/
 │   ├── agents/
 │   │   └── agent-name.agent.md
@@ -93,7 +93,8 @@ Only the following files and directories are required (everything else depends o
 │   └── plugin.json               # only with Devin hooks (skips the hooks.json of Antigravity)
 ├── .plugin/
 │   └── plugin.json               # only with hooks (VS Code Copilot agent host)
-├── agents -> .apm/agents         # symlink, unless an agent needs its own frontmatter (e.g. model)
+├── agents/                       # Antigravity and Devin
+│   └── agent-name.md             # own frontmatter, with the body of .apm/agents/*.agent.md copied by scripts/sh/bump.sh
 ├── claude/                       # Claude Code hooks
 │   └── hooks.json
 ├── com.github.copilot/           # client extension directory (Agent Plugins specification)
@@ -123,18 +124,18 @@ Only the following files and directories are required (everything else depends o
 ```
 
 Each manifest points to its runtime's mirrors, such as `hooks` and `mcpServers` in `.claude-plugin/plugin.json` and `.devin-plugin/plugin.json`,
-`hooks` in `.plugin/plugin.json`, or `extensions."com.openai".hooks` in `plugin.json` for **Codex**.
+`agents` in `.claude-plugin/plugin.json` (one path per file), `hooks` in `.plugin/plugin.json`, or `extensions."com.openai".hooks` in `plugin.json` for **Codex**.
 
 ### Compatibility table
 
 | Agent Runtime   | Manifest                                                   | Agent config                           | Hook config                                 | Rule config                           |
 | --------------- | ---------------------------------------------------------- | -------------------------------------- | ------------------------------------------- | ------------------------------------- |
 | **APM**         | `apm.yml`                                                  | `.apm/agents/*.agent.md`               | `.apm/hooks/hooks.json` (for all runtimes)  | `.apm/instructions/*.instructions.md` |
-| **Antigravity** | `plugin.json` (`.antigravity-plugin/` with hooks)          | `agents/*.agent.md`                    | `hooks.json`                                | `rules/*.md`                          |
-| **Claude Code** | `.claude-plugin/plugin.json`                               | `agents/*.agent.md`                    | `claude/hooks.json`                         | -                                     |
+| **Antigravity** | `plugin.json` (`.antigravity-plugin/` with agents, hooks)  | `agents/*.md`                          | `hooks.json`                                | `rules/*.md`                          |
+| **Claude Code** | `.claude-plugin/plugin.json`                               | `.apm/agents/*.agent.md`               | `claude/hooks.json`                         | -                                     |
 | **Codex**       | `plugin.json`                                              | (no plugin mode)                       | `com.openai/hooks.json`                     | -                                     |
 | **Copilot**     | `plugin.json`                                              | `com.github.copilot/agents/*.agent.md` | `com.github.copilot/hooks/hooks.json`       | -                                     |
-| **Devin**       | `.claude-plugin/plugin.json` (`.devin-plugin/` with hooks) | `agents/*.agent.md`                    | `devin/hooks.json`                          | `rules/*.md`                          |
+| **Devin**       | `.claude-plugin/plugin.json` (`.devin-plugin/` with hooks) | `agents/*.md`                          | `devin/hooks.json`                          | `rules/*.md`                          |
 | **VS Code**     | `.plugin/plugin.json`                                      | (hooks only)                           | `com.github.copilot/hooks/hooks.json`       | -                                     |
 
 Skills are read from the single `skills -> .apm/skills` symlink by every runtime supporting the **Agent Skills** spec, no per-runtime config needed.

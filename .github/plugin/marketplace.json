@@ -11,31 +11,31 @@
     {
       "name": "dcg",
       "description": "Block destructive shell and git commands before they run",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "source": "./plugins/dcg"
     },
     {
       "name": "devkit",
       "description": "AI-powered skills and agents for software development, code review, and documentation",
-      "version": "0.20.0",
+      "version": "0.21.0",
       "source": "./plugins/devkit"
     },
     {
       "name": "exam-drill",
       "description": "Endless certification drilling with real exam-format questions built from official documentation",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "source": "./plugins/exam-drill"
     },
     {
       "name": "rules",
       "description": "Global AI agent behavior rules and per-language coding conventions",
-      "version": "0.21.0",
+      "version": "0.22.0",
       "source": "./plugins/rules"
     },
     {
       "name": "schema-converter",
       "description": "A skill suite to transform JSON schemas into their language equivalents",
-      "version": "0.5.0",
+      "version": "0.6.0",
       "source": "./plugins/schema-converter"
     }
   ]

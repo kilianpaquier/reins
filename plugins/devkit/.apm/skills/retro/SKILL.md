@@ -57,7 +57,7 @@ Find why the user had to correct the agent in past sessions, and plan the fixes.
 | [**Copilot CLI**](https://docs.github.com/en/copilot/how-tos/copilot-cli) | `~/.copilot/session-state/`                                                                       |
 | [**Antigravity**](https://antigravity.google)                             | `~/.gemini/antigravity/`, `~/.gemini/antigravity-ide/`, `~/.gemini/antigravity-cli/`              |
 | [**Devin**](https://devin.ai) CLI                                         | `~/.local/share/devin/` (**Linux**), `~/Library/Application Support/devin/` (**macOS**)           |
-| [**Hermes Agent**](https://hermes-agent.nousresearch.com)                 | `~/.hermes/sessions/` (**Linux** and **macOS**), `~/AppData/Local/hermes/sessions/` (**Windows**) |
+| [**Hermes Agent**](https://hermesagent.com)                               | `~/.hermes/sessions/` (**Linux** and **macOS**), `~/AppData/Local/hermes/sessions/` (**Windows**) |
 
 Done when every session in the range is listed with its prompts.
 

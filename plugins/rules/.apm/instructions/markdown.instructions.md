@@ -12,7 +12,7 @@ Follow the default [**markdownlint** rules](https://github.com/DavidAnson/markdo
 
 ## Human docs
 
-Run the `devkit:doc` skill, where it is available, before every edit of a README, a CONTRIBUTING or a docs page, even to fix one word or the grammar.
+Run the `devkit:doc` skill, where it is available, before every edit of a README, a CONTRIBUTING or a docs page, even for one word, and even if the skill ran for the last request.
 
 - Write an intro or an explanation as paragraphs of connected sentences.
 - Put steps, requirements, limitations and technical facts (paths, limits, defaults, files) in lists, with one sentence per item and a single level.

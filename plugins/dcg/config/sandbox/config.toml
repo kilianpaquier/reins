@@ -42,6 +42,7 @@ enabled = [
 default_mode = "deny" # the level of every pack and rule without a line below
 
 [policy.packs]
+"reins.edits" = "deny"
 "reins.isolated" = "log"
 "reins.local" = "log"
 "reins.loss" = "ask"

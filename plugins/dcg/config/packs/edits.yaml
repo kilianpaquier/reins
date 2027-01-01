@@ -1,0 +1,245 @@
+# Commands that write a file from the shell. Both profiles deny them, since the edit tool is the only way to change a file.
+#
+# Pieces that most regexes share:
+# - (?: ^ | [;&|(){}`\n!] | ... ) \s* (?: ... \s+ )*: the start of a command, after its wrappers, flags and variables
+# - (?: [^\s;&|"'\\] | \\[\s\S] | "[^"]*" | '[^']*' )+: one argument, quoted or not
+# - [\x20\t]+: spaces on the same line, which keeps a long script under the step limit of dcg
+# - [^;&|\n]*: the rest of the same command
+# In the comments, passes means that the rule doesn't match. Another rule may still do.
+
+schema_version: 1
+
+id: reins.edits
+name: edits
+version: 0.0.0
+description: Commands that write a file from the shell, such as redirects, in-place edits and scripts.
+
+# no keywords, which makes dcg check this pack on every command, since a redirect can follow any program
+
+# every rule has the same severity, since the profiles set one level for the whole pack
+destructive_patterns:
+  #############################
+  #         REDIRECTS         #
+  #############################
+  # matches: echo a > b, echo a >> b, echo a >| b, make &> log, cat > b <<EOF, cat <<EOF > b, echo a > /tmp/b
+  # passes: ls > /dev/null, ls 2>&1, jq '.a > 3' f, grep 'a -> b' f, [[ $a > $b ]], diff <(ls) <(ls a)
+  # passes: a heredoc that holds "if a > b"
+  - name: redirect
+    description: Writes the output of a command to a file
+    explanation: Change the file with the edit tool. For a one-off script, use a heredoc that only prints to the terminal.
+    pattern: |-
+      (?x)
+      \A
+      (?! # dcg also gives each line of a heredoc alone, and a line of code isn't a redirect
+          \s*
+          (?:
+              (?:
+                  (?i: and | assert | class | const | def | elif | except | from | having | import | lambda | let | not
+                    | on | or | order | raise | return | throw | var | when | where | with | yield ) \b
+                | (?: for | if | while ) \s* \( (?! \( )
+                | (?: (?: for | if | while ) \s+ )? [\w.$\[\],=:"'-]* [\w\]] \( (?! \) \s* \{ ) # a call
+                | [\w.$\[\]]+ (?: , \s* [\w.*\[\]]+ )* (?: : \s [\w.\[\], |]+? )? \s+ [-+*/%|&]? = \s # an assignment
+                | \w+ = lambda \b
+                | \S+ \s* > \s* \S+ \s+ (?: and | else | if | or ) \b
+                | \w+ \[ | [\])]
+              )
+              [^\n]*
+            | # dcg keeps several lines together when a line has an odd number of quotes
+              (?: (?: class | const | def | from | import | let | return | var ) \s [^\n]*? [(='"]
+                | (?: for | if | while ) \s+ [\w.,\[\]\x20]* [\w\]] \(
+                | [\w.]* [\w\]] \( (?! \) \s* \{ )
+                | [\w.\[\]]+ (?: , \s* [\w.*]+ )* \s+ [-+*/%|&]? = \s
+                | ["'] \s* [),\]] | \[ \^
+              )
+              [\s\S]*
+            |
+              (?: (?: case | else | for | if | select | while ) \b | \} | [^\n;&|]* [:{(,] \s* \z )
+              [^\n;&|]*
+          )
+          \z
+      )
+      (?: # everything before the redirect, without reading quotes, comments, tests and heredocs
+          [^"'\\$<>\#\[(=&\d-]+
+        | \\ (?s: . )
+        | \$? ' [^']* '
+        | " (?: [^"\\$`] | \\ (?s: . ) | \$\( (?: [^()"'] | "[^"]*" | '[^']*' | \( [^()]* \) )* \) | \$ | ` [^`]* ` )* "
+        | (?<! [^\s;&|(] ) \# [^\n]*
+        | \[\[ \s [^\n]*? \s \]\]
+        | \(\( [^\n]*? \)\)
+        | <<<
+        | << -? \s* ["']? (?<tag> \w+ ) ["']?
+          (?> [^\n"'>] | "[^"\n]*" | '[^'\n]*' | [-=]> | >{1,2} \s* (?: & [\d-] | /dev/null \b ) )*
+          \n (?: [^\n]* \n )*? [^\S\n]* \k<tag> (?= \s | \) | \z )
+        | [-=<] > # an arrow or a comparison
+        | < [A-Za-z] (?: [\w/-] | \x20 (?= \w ) )* > # a placeholder or a tag
+        | (?: & | \d+ )? > [>|]? \s*
+          (?:
+              & \s* [\d-]
+            | ["']? /dev/ (?: null | stdout | stderr | tty | fd/\d+ ) (?! [\w./-] ) ["']?
+            | \$null \b
+            | \d* \.? \d+ (?! [\w./-] ) # a number that a script compares
+            | [(=-]
+          )
+        | [^>]
+      )*+
+      > [>|&]? \s* [^\s<>|&();,]
+
+  #############################
+  #           TOOLS           #
+  #############################
+  # matches: sed -i s/a/b/ f, sed -Ei.bak s/a/b/ f, perl -pi -e s/a/b/ f, yq -i .a=1 f, ls | tee f, ls | tee -a f
+  # matches: patch -p1, git apply x.patch, dd if=a of=b, sort -u f -o f, find . -exec sed -i s/a/b/ {} +
+  # matches: awk -i inplace 1 f, ruby -i -pe x f, jq . f | sponge f, sd a b f
+  # passes: sed -n 1p f, yq .a f, sd a b, ls | tee /dev/stderr, patch --dry-run, git apply --check x.patch, sort f
+  - name: in-place
+    description: Changes a file with a shell tool
+    explanation: Change the file with the edit tool. For a one-off script, use a heredoc that only prints to the terminal.
+    pattern: |-
+      (?x)
+      \A \s*
+      (?> # the commands before, one at a time and with their quoted text
+          (?: [^;&|(){}`!\n"'\\] | "(?: [^"\\] | \\[\s\S] )*" | '[^']*' | \\[\s\S] | ["'\\] )+
+          (?: [;&|(){}`!\n]+ \s* | \z )
+        | [;&|(){}`!\n]+ \s*
+      )*?
+      (?= # only saves regex steps on long scripts
+          [^\n]* (?: apply | awk | of= | patch | perl | ruby | sd | sed | sort | sponge | tee | yq )
+      )
+      (?> (?: [^;&|(){}`!\n"'\\] | "[^"]*" | '[^']*' | \\[\s\S] )* \s -(?: exec | ok )(?:dir)? \s+ )?
+      (?: (?: -\S+ | \w+=(?: [^\s"'] | "[^"]*" | '[^']*' )* | \d+[smh]? | bypass | command | do | else | env | exec
+        | if | nohup | rtk | sudo | then | time | timeout | while | xargs | \{\} | % | "[^"]*" | '[^']*' ) \s+ )*
+      (?: [^\s;&|"']* / )?
+      (?:
+          g?sed (?: [\x20\t]+ (?> (?: [^\s;&|"'\\] | \\[\s\S] | "[^"]*" | '[^']*' )+ ) )*? [\x20\t]+
+          (?: -[nrEsuz]*i | --in-place )
+        | [gmn]?awk (?: [\x20\t]+ (?> (?: [^\s;&|"'\\] | \\[\s\S] | "[^"]*" | '[^']*' )+ ) )*? [\x20\t]+
+          (?: -i [\x20\t]* | --include [=\x20\t]+ ) ["']? inplace
+        | (?: perl | ruby ) (?: [\x20\t]+ (?> (?: [^\s;&|"'\\] | \\[\s\S] | "[^"]*" | '[^']*' )+ ) )*? [\x20\t]+
+          -[0-9acflnpstTuUwW]*i
+        | yq (?: [\x20\t]+ (?> (?: [^\s;&|"'\\] | \\[\s\S] | "[^"]*" | '[^']*' )+ ) )*? [\x20\t]+
+          (?: -[A-Za-z]*i | --inplace ) (?! [\w-] )
+        | tee (?: \s+ (?: -\S+ | /dev/ (?: null | stdout | stderr | tty ) (?! [\w./-] ) ) )*
+          \s+ (?! - | \d* [<>] | /dev/ (?: null | stdout | stderr | tty ) (?! [\w./-] ) ) [^\s;&|()=]
+        | sponge (?: \s+ -a )? \s+ (?! - | \d* [<>] ) [^\s;&|()=]
+        | sd (?! [^;&|\n]* \s (?: -[pV] | --(?: help | preview | version ) ) (?! [\w-] ) ) (?! \s* = )
+          (?: [\x20\t]+ (?: -[fn] [\x20\t]+ \w+ | --?[A-Za-z][\w=-]* ) )*
+          (?: # without a file, it only prints
+              (?: [\x20\t]+ (?> (?: [^\s;&|<>"'\\] | \\[\s\S] | "[^"]*" | '[^']*' )+ ) ){3}
+            | (?<= xargs \x20 sd ) \s
+          )
+        | patch (?! [^;&|\n]* \s (?: -C | --(?: check | dry-run | help | version ) ) (?! [\w-] ) )
+          (?: # a script also has variables with this name
+              \s* < | \s+ (?! (?: and | else | for | if | in | is | not | or ) \b ) (?: -[\w-] | [\w./~$"'] )
+            | (?<= \| patch | \| \x20 patch ) \s* (?: [;&|\n] | \z )
+          )
+        | git
+          (?: \s+ (?: # its flags, where the first ones take a value that is never read as the subcommand
+              (?: -[Cc] | --(?: git-dir | namespace | work-tree ) )
+              (?: = | \s+ ) (?: [^\s"'\\] | \\. | "[^"]*" | '[^']*' )+
+            | (?! -[Cc] \s ) -{1,2}[A-Za-z][\w-]* (?: = \S+ )?
+          ) )*
+          \s+ apply (?! [\w-] )
+          (?! [^;&|\n]* \s (?: -h | --(?: check | help | numstat | stat | summary ) ) (?! [\w-] ) )
+        | dd \s (?: [^;&|\n]* \s )? of= (?! /dev/ (?: null | stdout | stderr ) (?! [\w./-] ) )
+        | sort (?: [\x20\t]+ (?> (?: [^\s;&|"'\\] | \\[\s\S] | "[^"]*" | '[^']*' )+ ) )*? [\x20\t]+
+          (?: -[bcCdfghiMmnRrsuVz]*o | --output )
+      )
+
+  #############################
+  #          SCRIPTS          #
+  #############################
+  # matches: python3 -c "open('f', 'w')", python3 - <<EOF with write_text(), node -e "fs.writeFileSync('f', x)"
+  # matches: perl -e "open(F, '>', 'f')", ruby -e "File.write('f', x)", php -r "file_put_contents('f', x);"
+  # matches: bun -e "Bun.write('f', x)", tsx -e "fs.writeFileSync('f', x)", deno eval "Deno.writeTextFile('f', x)"
+  # passes: python3 -c "print(open('f').read())", grep "write_text(" f
+  - name: inline-script
+    description: Writes a file with code that the command holds
+    explanation: Change the file with the edit tool. For a one-off script, use a heredoc that only prints to the terminal.
+    pattern: |-
+      (?xs)
+      (?<! [\w.-] ) # the next group is atomic, which saves regex steps on long scripts
+      (?> python[\d.]* | node(?:js)? | bun | deno | tsx | perl | ruby | php ) (?! [\w./-] )
+      [^\n]*? (?: \s -[A-Za-z]*[ceEpr] (?! [\w-] ) | \s (?: eval | --(?: eval | print | run ) ) \b | << | (?<= \| \s ) | \s - \s )
+      .*?
+      (?:
+          \W (?: f | sys )?open \s* \(
+          (?: [^()\n"'] | "[^"\n]*" | '[^'\n]*' | \( (?: [^()\n] | \( [^()\n]* \) )* \) )*? # the path, up to the mode
+          , \s* (?: mode \s* = \s* )? (?: '\\'' | \\? ["'] ) [rbt]* [wax+] [bt+]* (?: '\\'' | \\? ["'] )
+        | \. open \s* \( \s* (?: mode \s* = \s* )? \\? ["'] [rbt]* [wax+] [bt+]* \\? ["']
+        | \. write_ (?: bytes | text ) \s* \(
+        | \W inplace \s* = \s* (?: True | 1 )
+        | \W (?: append | write ) (?: Text )? File (?: Sync )? \s* \(
+        | \W createWriteStream \s* \(
+        | \W (?: Bun | File | IO ) \. (?: bin )?write [\s(]
+        | \W file_put_contents \s* \(
+        | \W open \W [^;\n]* , \s* \\? ["'] \s* \+? >
+      )
+
+  # matches: python3 /tmp/a.py, bash < /tmp/a.sh, bash "$TMPDIR/a.sh", /tmp/a.sh, cd /tmp/a && node b.mjs, f=/tmp/a.py; python3 $f
+  # passes: scripts/sh/docs.sh, node scripts/check.mjs, python3 scripts/a.py /tmp/b.json, cd /tmp/a && ls
+  - name: scratch-script
+    description: Runs a script saved in the scratch folder
+    explanation: Change the file with the edit tool. For a one-off script, use a heredoc that only prints to the terminal.
+    pattern: |-
+      (?x)
+      \A (?= [\s\S]*? (?: /tmp | \$\{?TMPDIR ) \b ) \s* # only saves regex steps on long scripts
+      (?> # the commands before, one at a time and with their quoted text
+          (?: [^;&|()\n"'\\] | "(?: [^"\\] | \\[\s\S] )*" | '[^']*' | \\[\s\S] | ["'\\] )+ (?: [;&|()\n]+ \s* | \z )
+        | [;&|()\n]+ \s*
+      )*?
+      (?: # the command that names the scratch folder first, then the commands up to the script
+          (?:
+              (?: \{ \s+ )? (?<cd> cd | pushd ) \s+ ["']? (?: (?: /private | /var )? /tmp | \$\{?TMPDIR ) \b
+            | (?: export \s+ )? (?<var> \w+ ) = ["']? (?: (?: /private | /var )? /tmp | \$\{?TMPDIR ) \b
+          )
+          (?> [^;&|()\n]* [;&|()\n]+ \s* )
+          (?> (?! cd \s )
+              (?: [^;&|()\n"'\\] | "(?: [^"\\] | \\[\s\S] )*" | '[^']*' | \\[\s\S] | ["'\\] )+ (?: [;&|()\n]+ \s* | \z )
+          )*?
+      )?
+      (?: (?: -\S+ | \w+=(?: [^\s"'] | "[^"]*" | '[^']*' )* | \d+[smh]? | bypass | command | do | else | env | exec
+        | if | nohup | rtk | sudo | then | time | timeout | while | xargs | [{}!] ) \s+ )*
+      (?:
+          (?: [^\s;&|"']* / )?
+          (?:
+              (?: source | \. | (?: ba | da | z )?sh (?: \s+ -(?! \w*c ) \S+ )* | (?: go | uv ) \s+ run )
+            | (?: python[\d.]* | node(?:js)? | (?: (?: bunx | npx ) \s+ (?: -y \s+ )? )? tsx | perl | ruby | php
+                | (?: bun | deno ) (?= [^;&|\n]* (?: /tmp | \$ | \. [cm]?[jt]sx? \b ) ) (?: \s+ run )? ) # not bun install
+              (?: \s+ -[WX] \s+ \w\S* | \s+ -(?! [A-Za-z]*[cemEpr] \b | -eval | -print ) \S+ )*
+            | (?: powershell | pwsh ) (?: \s+ -(?! [Cc] ) \S+ )*
+          )
+          (?: \s+ | (?: \s+ - )? \s* < \s* ) ["']?
+          (?:
+              (?: (?: /private | /var )? /tmp (?= / ) | \$\{?TMPDIR \b ) [^\s/;]* /
+            | \$\{? \k<var> \b
+            | (?(<cd>) (?! [-/~$<>|&;] ) [^\s;&|] | (?!) )
+          )
+        | ["']?
+          (?:
+              (?: (?: /private | /var )? /tmp (?= / ) | \$\{?TMPDIR \b ) [^\s/;]* /
+            | \$\{? \k<var> \b
+            | (?(<cd>) \./ | (?!) )
+          )
+          [^\s;&|]* \. (?: [cm]?[jt]s | (?: ba | z )?sh | php | pl | ps1 | py | rb ) \b
+      )
+
+  #############################
+  #        POWERSHELL         #
+  #############################
+  # matches: Set-Content f x, ls | Out-File f, ls | Tee-Object f
+  # passes: Get-Content f
+  - name: powershell
+    description: Writes a file with PowerShell
+    explanation: Change the file with the edit tool. For a one-off script, use a heredoc that only prints to the terminal.
+    pattern: '(?i)(?<![\w./-])(?:Add-Content|Out-File|Set-Content|Tee-Object)(?![\w./-])'
+
+safe_patterns:
+  # passes: grep -rn "sed -i" docs
+  - name: data-context
+    description: Reads or prints text that names a guarded command
+    pattern: |-
+      (?x)
+      ^ \s* (?: rtk \s+ )?
+      (?: grep | egrep | fgrep | rg | ag | ack | man | which | type | whereis | apropos | apt-cache
+        | echo | printf | cat | head | tail | less | bat | wc | ls ) \b
+      [^;&|<>`$()\n]* $ # no substitution, redirection or pipe

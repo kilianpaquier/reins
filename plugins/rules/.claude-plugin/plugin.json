@@ -3,8 +3,9 @@
 
     "name": "rules",
     "description": "Global AI agent behavior rules and per-language coding conventions",
-    "version": "0.21.0",
+    "version": "0.22.0",
     "license": "MIT",
+    "author": { "name": "Kilian PAQUIER", "url": "https://kilianpaquier.dev" },
 
     "repository": "https://gitlab.com/kilianpaquier/reins",
     "homepage": "https://gitlab.com/kilianpaquier/reins/-/tree/main/plugins/rules"
