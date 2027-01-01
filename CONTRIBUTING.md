@@ -94,7 +94,7 @@ Only the following files and directories are required (everything else depends o
 ├── .plugin/
 │   └── plugin.json               # only with hooks (VS Code Copilot agent host)
 ├── agents/                       # Antigravity and Devin
-│   └── agent-name.md             # own frontmatter, with the body of .apm/agents/*.agent.md copied by scripts/sh/bump.sh
+│   └── agent-name.md             # own frontmatter, with the body of .apm/agents/*.agent.md copied by scripts/sh/sync.sh
 ├── claude/                       # Claude Code hooks
 │   └── hooks.json
 ├── com.github.copilot/           # client extension directory (Agent Plugins specification)

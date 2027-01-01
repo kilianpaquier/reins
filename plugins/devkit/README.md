@@ -10,6 +10,7 @@ They read the code before they write anything, and ask you before any choice tha
 | `agents-doc`     | `/agents-doc` or automatic     |
 | `change-review`  | `/change-review` or automatic  |
 | `code-review`    | `/code-review` or automatic    |
+| `commit-message` | `/commit-message` or automatic |
 | `delegate`       | Automatic                      |
 | `doc`            | `/doc` or automatic            |
 | `feature`        | `/feature` or automatic        |
@@ -40,6 +41,11 @@ An agent has to read the plan and the files all over again, which isn't worth it
 
 Reviews your local changes, a merge or pull request, a branch, a path, a plan or an instruction file, and never edits any of them.
 Findings are [Conventional Comments](https://conventionalcomments.org/) sorted by severity, each with the case where things go wrong.
+
+### `commit-message`
+
+Reads your staged changes, or all your local changes if nothing is staged, and gives you a commit message ready to copy.
+The message follows your repository's commit rules and the style of its recent commits.
 
 ### `change-review`
 

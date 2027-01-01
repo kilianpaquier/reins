@@ -22,3 +22,12 @@ repos:
         args: [--fix=lf]
       - id: trailing-whitespace
   # END_KICKR_HOOKS
+
+  - repo: local
+    hooks:
+      - id: sync
+        name: sync agents
+        language: unsupported_script
+        entry: scripts/sh/sync.sh
+        files: ^plugins/[^/]+/(\.apm/)?agents/
+        pass_filenames: false
