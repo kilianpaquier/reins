@@ -76,7 +76,7 @@ To stay, a line has to prevent a mistake, and the paths and commands it names ha
 ### `retro`
 
 Goes back to each time you corrected the agent since the last retro, and finds the skill line, missing rule or setting behind it.
-You then approve a plan that rewords or removes lines before it adds any.
+It shows you the diff of each fix, which rewords or removes lines before it adds any, and you choose the ones to apply.
 Type `/retro all`, or give a date or a date range, to look at older sessions.
 
 ## Agents

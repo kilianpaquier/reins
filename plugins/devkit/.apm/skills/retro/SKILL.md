@@ -2,7 +2,7 @@
 argument-hint: "[date, date range or all]"
 description: |
   Use when asked for a retro of past sessions, to find the prompts where the user corrected the agent, trace each to its cause
-  and plan a net-zero rework of rules, skills and config.
+  and show the diff of a net-zero rework of rules, skills and config.
 license: MIT
 name: retro
 user-invocable: true
@@ -10,7 +10,7 @@ user-invocable: true
 
 # Retro
 
-Find why the user had to correct the agent in past sessions, and plan the fixes.
+Find why the user had to correct the agent in past sessions, and show the diff of each fix.
 
 - Read the prompts sent after the previous run of this skill, in the session of that run too, or the prompts of today if this skill never ran before.
 - Read older sessions only if the text after the skill name gives a date, a date range or `all` (every session file).
@@ -85,7 +85,7 @@ Done when each picked prompt has its session, time and text.
 
 Done when every picked prompt has a cause.
 
-## 4. Plan
+## 4. Report
 
 Fix each cause with the first of these that works:
 
@@ -95,9 +95,10 @@ Fix each cause with the first of these that works:
 4. Add a line for a cause no rule covers and at least two sessions show, true in a repository the user has never opened.
 
 - Fix a config cause in the config behind it, and put a domain cause in the AGENTS.md of its repository, or drop it.
-- Check the planned lines with steps 3 and 4 of the `devkit:agents-doc` skill, without editing the files.
-- Give each kind of behaviour one section, with its quoted prompts, its cause and the diff of the lines that fix it.
-- End the plan with the number of lines each file gains or loses, and explain why for every file that grows.
-- Run the `devkit:plan` skill to write the plan, and put the section of each kind of behaviour in its `Design` part, without counting these sections in the length of the plan.
+- Check the lines of each fix with steps 3 and 4 of the `devkit:agents-doc` skill, without editing the files.
+- Give each kind of behaviour one short section in your reply, with its quoted prompts, its cause and the diff of the lines that fix it.
+- List after these sections the prompts you leave without a fix, each with its reason, so that no feedback is lost.
+- Explain why for every file that grows, then ask the user which fixes to apply.
+- Write a plan with the `devkit:plan` skill only in plan mode or at the user's request, and put these sections in its `Design` part, without counting them in its length.
 
-Done when every cause has a fix checked with steps 3 and 4 of the `devkit:agents-doc` skill, or the reason it has none.
+Done when every picked prompt is in the reply or the plan, with the diff of its fix or the reason it has none.

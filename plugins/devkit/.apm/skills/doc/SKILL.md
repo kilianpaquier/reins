@@ -44,7 +44,7 @@ Done when you can name the reader, the job, the generated blocks and the checkli
 Review the existing text in three passes, in this order, so that each sentence is in its place before you polish it.
 
 1. Substance: find what is missing, repeated, outdated or in the wrong place, and any section that mixes two kinds of content.
-   - Cut what the page's job doesn't need, such as internals, a name the reader never types, or what the heading, another page or the tool's own docs already say.
+   - Cut what the page's job doesn't need, such as internals, a name nobody types, the version that added a feature, or what the heading, another page or the tool docs already say.
 2. Accuracy: check every name, default, path, command, version and example you keep against the source code and read-only runs (`--help`, a doctest).
    - Use the code to check a fact you write, and leave out a fact from it that the page's job doesn't need.
    - Give a read across more than about five files you won't change to a read-only explore subagent, where the runtime has one, and check what it says with the language server or code index.
