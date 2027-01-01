@@ -1,7 +1,7 @@
 # devkit
 
 Skills and agents for daily development, from the plan of a change to its merge.
-They read the code before they write anything, and ask you before a choice that would be costly to undo.
+They read the code before they write anything, and ask you before any choice that is hard to undo.
 
 ## Skills
 
@@ -22,26 +22,26 @@ Since **Claude Code** already has its own `/code-review`, type `/devkit:code-rev
 
 ### `feature`
 
-Builds a change, or brings an area of the code to the official standards, from the first read of the code to the final checks.
-A change stays as small as your request allows, whereas for the standards, the skill makes the quick fixes and lists the costly ones.
+Builds the change you ask for, from the first read of the code to the final checks.
+The change stays small, apart from the deprecated code it replaces in the same files.
+If you ask for the official standards instead, it makes the quick fixes and lists the costly ones.
 You answer its questions or approve its plan before the build, then choose whether you want a review.
 
 ### `plan`
 
 Writes a plan for you to approve, with the calls between functions, the new signatures, a short diff and any breaking change.
-The plan for a long change names the agent that builds each piece.
-Your own choices are listed apart from the agent's guesses, which shows you the decisions to check.
+If agents build a part of the change, the plan says which agent builds what.
+It lists your own choices apart from its guesses, which are the decisions to check.
 
 ### `delegate`
 
-Decides which pieces of a change go to the [agents](#agents), and keeps the short ones in the main session.
-The main session loads this skill by itself, and you can't call it.
+Gives the long pieces of a change to the [agents](#agents), and keeps the short ones in the main session.
+It starts by itself, and you can't call it.
 
 ### `change-review`
 
-Reviews the open merge requests or pull requests you name, and posts each finding as a comment on its line.
-The summary then groups the requests by the verdict it proposes, with the state of their checks and what blocks their merge.
-You then name the ones to approve.
+Reviews the open merge requests or pull requests you name, then shows you every finding and a verdict for each request.
+It posts nothing until you choose the findings to send and the requests to approve.
 
 ### `merge-train`
 
@@ -52,8 +52,8 @@ Stacks on **GitHub** need the `gh-stack` extension, which you install with `gh e
 ### `remote-cleanup`
 
 Deletes branches, tags and releases on a remote, even those behind a protection rule.
-You first approve the list of what to delete and each protection to turn off, and every protection comes back right after the deletes.
-If you name nothing, the list holds the branches that are already merged.
+You approve what to delete and each protection to turn off, and it turns the protections back on right after the deletes.
+If you name nothing, it offers to delete the branches that are already merged.
 
 ### `code-review`
 
@@ -63,16 +63,16 @@ Each finding says what goes wrong and in which case, as a [Conventional Comment]
 ### `doc`
 
 Writes or corrects a README, a CONTRIBUTING, a docs page or the doc comments of your code.
-Only the part you name changes, and the new text follows the voice of the page's author.
+It changes only the part you name, and keeps the voice of the author.
 
 ### `agents-doc`
 
 Writes or cleans up AGENTS.md, CLAUDE.md, rule files, skills and agents, or tells you where a new rule belongs, such as in a skill or a hook.
-A line stays only if an agent would make a mistake without it, and only if the paths and commands it names exist.
+It keeps a line only if an agent would make a mistake without it, and checks that the named paths and commands exist.
 
 ### `retro`
 
-Finds the prompts where you corrected the agent since the last retro, and what caused each correction, such as a skill line, a missing rule or a setting.
+Finds where you corrected the agent since the last retro, and what caused each mistake, such as a skill line, a missing rule or a setting.
 You then approve a plan that rewords or removes lines before it adds any.
 To go back to older sessions, give a date, a date range or `all`.
 

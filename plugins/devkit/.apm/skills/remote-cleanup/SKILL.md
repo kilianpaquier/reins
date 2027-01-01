@@ -18,7 +18,8 @@ Delete branches, tags and releases on a remote, and turn off each **guard** that
 ## 1. Inventory
 
 - List the **targets**, which are the refs the user names, with the release of each named tag.
-- Take as targets, for a request that names no ref, the merged branches of `git branch -r --merged origin/<default>` after `git fetch --prune`, without `origin/HEAD`.
+- Take as targets, for a request that names no ref, the merged branches of `git branch -r --merged origin/<default>` after `git fetch --prune`.
+- Remove `origin/HEAD`, the default branch and each branch with an open change request from the list of branches to delete.
 - List every guard on the targets as the forge section says, [**GitLab**](#gitlab) or [**GitHub**](#github), and write down its current value, so that you can restore it.
 
 Done when each target and each guard is listed with its current value.
@@ -34,7 +35,8 @@ Done when the user approved the targets and each guard to turn off, and chose ho
 ## 3. Delete
 
 - Turn off one guard per call, through the forge API, once the user approved turning off that guard.
-- Delete the releases first, then all the targets in one `git push origin --delete <refs>` or one API call per ref, always in calls that only delete.
+- Delete the tags and the branches in one `git push origin --delete <refs>` or one API call per ref, always in calls that only delete.
+- Delete a release only after its tag, so that the release isn't lost if the forge refuses to delete the tag.
 - Restore each guard right after the deletes, even after a failed one, and report the command and the message of a refused delete.
 
 Done when every target is deleted or its refusal reported, and every guard is restored.
@@ -58,11 +60,12 @@ Done when every target is gone or its refusal is reported, and every guard has t
 - Turn off the push rule with `glab api -X PUT projects/:id/push_rule -F deny_delete_tag=false`, and restore it with the value it had.
 - Turn off a mirror with `glab api -X PUT projects/:id/remote_mirrors/<mirror id> -F enabled=false`, and restore it with the value it had.
 - Delete by API with `glab api -X DELETE projects/:id/repository/branches/<branch>` or `glab api -X DELETE projects/:id/repository/tags/<tag>`, with URL-encoded names.
-- Delete a release with `glab release delete <tag> -y`.
+- Release: **GitLab** deletes a release along with its tag.
 
 ### GitHub
 
 - Guards: the rulesets of target `tag` and `branch` with a `deletion` rule, from `gh api repos/{owner}/{repo}/rulesets`, then `rulesets/<id>` for the rules of each.
+- Show the user each ruleset of the organization (`source_type` is `Organization`), and never turn it off, since it protects other repositories too.
 - Branch protections: read every rule and its branches with this command, and count as a guard each rule that matches a target and has `allowsDeletions` at `false`:
 
   ```sh

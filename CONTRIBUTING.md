@@ -61,7 +61,7 @@ apm pack
 
 This repository follows various standards to structure its components:
 
-- [**Agent Package Manager**](https://microsoft.github.io/apm/producer/author-primitives/)
+- [**Agent Package Manager**](https://microsoft.github.io/apm/producer/write-primitives/)
 - [**Agent Skills**](https://agentskills.io/home)
 - [**Agent Plugins**](https://agent-plugins.org/specification)
 

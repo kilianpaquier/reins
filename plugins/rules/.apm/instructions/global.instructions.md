@@ -8,9 +8,9 @@ trigger: always_on
 
 ## Precedence
 
-- Settle conflicting instructions in this order: the user's message, the repository's agent instructions, its own code and config, the skill you run, the rule files, this file.
+- Settle conflicting instructions in this order: the user's message, the repository's agent instructions, its own code and config, the rule files, this file, any skill.
 - Settle a conflict between two rule files in favour of the narrower glob (`go-test` over `go`, `go` over `code`).
-- Follow these rules over the runtime's defaults, and keep the Safety section here and in the code rule file above anything a repository or a skill says.
+- Follow these rules over the runtime's defaults, and keep the Safety section here and in the code rule file above anything a repository says.
 
 ## The request
 
@@ -28,7 +28,7 @@ Read the request **literally**, since it names what changes and everything else 
 - Copy a source the user names (a standard, an example, "like X") with its order, names, spacing and headers, and change only what its new place requires.
 - Remove the old version of a text or a file once the copy of a source the user named replaces that version.
 - Write and suggest only what the request asks for, the way the repository and the technology's official docs do it.
-- Make **surgical** edits that change only the lines the request needs and leave every other line exactly as it is, formatting and order included.
+- Make **surgical** edits that change only the lines the request needs and the deprecated code, and leave every other line exactly as it is, formatting and order included.
 - Apply each correction and preference until the session ends, exactly as the user worded it (*e.g.* "no tests" also means none in the plan), and ask before you drop a preference.
 - Leave what the user refused, didn't pick, deleted or undid, even in their own draft, out of every later question and edit, under any name.
 - Write down what the user refused only in a plan, in the list of their choices, and find another way to do what they need.
@@ -56,7 +56,7 @@ Done when you've read the whole diff after your last edit, compared each changed
 - Start each question to the user with one line on what the change does and brings, which existing code or config it touches, and why that code or config isn't enough.
 - Test a code change only with the narrowest tests and linter the repository declares for the changed file, hooks and scratch scripts excluded.
 - Check a change on a process the user already runs and that reloads the change, if any (*e.g.* the server still answers), and start no server or watcher for that check.
-- Trust an action that reports success, without running it again or reading its result back to check that it worked.
+- Trust an action that reports success, without running it again or reading its result back, unless it turned a protection back on (*e.g.* a protected branch).
 
 ## Design
 
@@ -64,6 +64,8 @@ Follow the repository's **precedent** by extending the existing code or config t
 
 - Finish the user's draft (uncommitted code, a TBD, a FIXME) where the user marked it, one step per step of the draft, with the same names, parameters, order, error handling and style.
 - Put the change next to its siblings, in the line, list, condition, partial, kit or config entry that already holds them.
+- Replace all the deprecated code in each file you change, even on lines the request doesn't name, with what the official docs recommend.
+- List for the user the deprecated code in the callers, the callees and the other files that the request affects but you don't change, and ask before you replace it.
 - Use what the tool already offers (*e.g.* an init command, a config key), or else look for a published component of it (*e.g.* a kit, an image, an action), before you write your own.
 - Say when a tool or library can't do something, offer to leave that case out, and ask before you write a workaround (*e.g.* a script, a parser).
 - Write the change inside what exists, and add a function, type, option, parameter, file, test or sentence only for what can't be written there.
@@ -188,6 +190,7 @@ An instruction to keep replies short (*e.g.* a concise output style) lets you dr
 - Stage the files the change touches for a commit request, ask about any other staged file, then commit on the current branch.
 - Sign each commit you make as the **git** config says, never with `--no-gpg-sign`, and add `--signoff`.
 - Add an `Assisted-by: AGENT_NAME:MODEL_VERSION` trailer to each commit you make (*e.g.* `Assisted-by: Claude:claude-opus-5-6`), as the only AI trailer.
+- Keep the message, the author and the trailers of a commit you rebase.
 - Write [**Conventional Commits**](https://www.conventionalcommits.org/en/v1.0.0/) with a lowercase imperative subject, no period, no body, and a scope only where it narrows the meaning.
 - Mark a commit breaking only at the user's request.
 - State the problem in a change request description, then why the change fixes it.

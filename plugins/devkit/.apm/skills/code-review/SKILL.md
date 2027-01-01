@@ -20,7 +20,7 @@ Review a change without editing it, and report only the defects for which you ca
 Take the target from the argument, in its narrowest meaning if it's unclear.
 The rest of the argument can hold:
 
-- Exclusions (*e.g.* "except `<path>`"), which you leave out of the target, and whose callers you read only for the trace.
+- Exclusions (*e.g.* "except `<path>`", the changes made before the task), which you leave out of the target, and whose callers you read only for the trace.
 - Prior findings from an earlier review, which step 4 uses to skip what someone already reported.
 - Any other check (*e.g.* "clarity", "does it respect the doc skill?"), which is one more criterion on top of these rules.
 
@@ -51,7 +51,8 @@ Done when you've read every changed file whole and traced every changed symbol.
 - Use the angles of [references/angles-code.md](references/angles-code.md) for code, config and CI.
 - Use the angles of [references/angles-plans.md](references/angles-plans.md) for a plan, an instruction file or human docs.
 - Apply the code angles and the plan angles each to its own part of a target that holds both code and prose.
-- Apply every criterion of [references/criteria.md](references/criteria.md), except the code-only ones on a plan or instruction file, and `reversibility` unless the argument names it.
+- Apply every criterion of [references/criteria.md](references/criteria.md), except `reversibility` unless the argument names it.
+- Skip the criteria marked "Code only" for a plan, an instruction file or human docs.
 - Read the files once for all angles and criteria, and reuse the trace of step 2.
 - Apply to test files the angles and criteria of the code they test, plus the test conventions of the instruction files.
 - Write down each **candidate**, a possible finding, with its file, line, angle or criterion, a one-line summary and its failure scenario (the case where it goes wrong).

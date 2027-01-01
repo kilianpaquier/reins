@@ -30,6 +30,7 @@ Done when each open change request is listed as to merge or as skipped with the 
 - Test the order with `git merge-tree --write-tree`, by merging each branch onto the previous result, which you first turn into a commit with `git commit-tree`.
 - Use the user's merge order, or else propose the order with the fewest conflicts, name each conflict with its file and lines, and wait for the reply.
 - Ask for the conflict rules along with the merge order (*e.g.* "keep the latest tag and sha"), and ask at the first conflict, resolving none yourself, if the user gives no rule.
+- Ask for the merge method (merge, squash or rebase) along with the merge order, on **GitHub** without a merge queue.
 - Tell the user that a yes to the merge order also covers the rebases, force-pushes, approvals and merges, which you then run without stopping.
 - Wait for the user's yes to the merge order before the first rebase, even for an order the user gave.
 
@@ -37,8 +38,9 @@ Done when the user chose the order and the conflict rules, and you've named each
 
 ## 3. Prepare
 
-- Rebase each branch onto its base, in a worktree and in the chosen order.
-- Take as the base of a branch the branch before it for a chain or a stack, and the default branch for a train, a queue or a plain order.
+- Rebase each branch with `git rebase --onto <new base> <old base> <branch>`, which moves only its own commits, in a worktree and in the chosen order.
+- Rebase a branch of a chain or a stack onto the branch before it, or onto the default branch once the branch before it is merged.
+- Rebase a branch of a train, a queue or a plain order onto the default branch.
 - Hold back, on a train, a queue or a plain order, a branch that conflicts with one before it, and every branch after it.
 - Resolve each conflict with the user's rules, and ask about a conflict no rule covers.
 - Commit each resolved rebase step with `git commit -C REBASE_HEAD`, which keeps its message and author, then run `git rebase --continue`.
@@ -46,7 +48,7 @@ Done when the user chose the order and the conflict rules, and you've named each
 - Set up the merge path and the removal of the source branch as the forge section says: [**GitLab**](#gitlab) or [**GitHub**](#github).
 - Approve each change request that needs an approval and that you may approve, as its forge section says, and wait for the checks of each branch to pass after its push.
 
-Done when every change request to merge is held back, or is approved where needed, without conflicts and set up on the merge path, with its checks passed or their failure reported.
+Done when each change request to merge is held back, ready on its merge path, or reported with what it lacks (*e.g.* an approval, a passing check).
 
 ## 4. Merge
 
@@ -89,5 +91,5 @@ Done when every listed change request is merged or reported, and the branches le
 - Stack limits: the stack needs every branch in this repository.
 - Queue: merge each change request with `gh pr merge <n>`, in order, without `-d`, since `gh` refuses that flag with a queue, and wait for each merge before the next.
 - Plain order: merge each change request with `gh pr merge <n> -d`, in order, and wait for each merge before the next.
-- Merge method: let the merge queue of the base branch choose the method, or ask the user once, without a queue, for the flag `gh pr merge` needs (`--merge`, `--squash` or `--rebase`).
+- Merge method: let the merge queue choose the method, or without a queue, pass the user's choice to the merge command (`--merge`, `--squash` or `--rebase`).
 - Branch removal: step 5 lists the branches left by a stack or a queue, since neither merge command says it deletes them.

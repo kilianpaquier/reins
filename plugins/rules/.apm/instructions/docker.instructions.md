@@ -29,8 +29,9 @@ FROM golang:1.23.4 AS build
 - Build on the image of the language.
 - Run on the smallest image that works, the first that fits in this order:
   1. `scratch`: a static binary that needs no shared libs or CA certs.
-  2. `gcr.io/distroless/static-debian12:nonroot`: a binary that needs CA certs or a minimal libc (*e.g.* a static binary making HTTPS calls).
-  3. `alpine`: a program that needs a runtime environment (*e.g.* a JRE for Java).
+  2. `gcr.io/distroless/static-debian12:nonroot`: a static binary that needs CA certs (*e.g.* to make HTTPS calls).
+  3. `gcr.io/distroless/base-debian12:nonroot`: a binary that needs glibc (*e.g.* a Go binary built with CGO).
+  4. `alpine`: a program that needs a runtime environment (*e.g.* a JRE for Java).
 
 ## Instructions
 

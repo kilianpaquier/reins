@@ -30,7 +30,7 @@ Once an hour, any command you run downloads the latest release in the background
 A doc for people says what the reader sees and the steps they take, and leaves out how the tool works inside.
 
 - Name a thing or a result as the reader sees it ("uploads are retried") rather than by how it works ("a backoff loop wraps the transport").
-- Keep a fact only if the reader does something with it, and leave out what stays the same and how the tool works inside (*e.g.* libraries, config keys, internal paths).
+- Say directly what the reader needs to know or do, in as few words as possible, and leave out how the tool works inside (*e.g.* libraries, config keys, internal paths).
 - Keep the internals the reader must act on or choose from, and the internals the doc's job is to explain.
 - Give a new feature one sentence and one example, and keep its section no longer than its siblings.
 - Propose moving cases beyond the reader's job to a reference section or page.

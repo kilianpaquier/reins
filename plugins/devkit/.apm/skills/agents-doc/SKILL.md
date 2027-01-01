@@ -19,7 +19,7 @@ Read the reference for what you touch:
 
 ## 1. Discover
 
-- Read only the files the request touches for a narrow request (*e.g.* "add this rule"), search the other instruction files for the subject of the request, then go to step 4.
+- Read only the files the request touches for a narrow request (*e.g.* "add this rule"), search the other instruction files for the subject of the request, then go to step 3.
 - List every instruction file of the repository, at the root and in subdirectories.
 - Read what the agent learns from anyway: the README, CONTRIBUTING, manifests, task runners, CI config and layout.
 - Look in `git log` for fixes and reverts that show a trap.

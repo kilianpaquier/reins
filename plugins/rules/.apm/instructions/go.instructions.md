@@ -126,7 +126,7 @@ func writeJSON(path string, data any) error {
 
 - Wrap the error of a call with what failed and on which item (*e.g.* `"unmarshal '%s': %w"` for `json.Unmarshal`), unless that call is all the func or method does.
 - Wrap an error without the name of the item if the error already gives that name, as most errors of the standard library do (*e.g.* `"write file: %w"` for `os.WriteFile`).
-- Write the errors of a func or method without the name of the item it works on (*e.g.* a question, a file), since the caller adds the name once to every error.
+- Leave the name of the item a func or method works on (*e.g.* a file) out of all its errors, even the wrapped ones, since the caller adds the name once.
 - Return the error of a func or method of the project as it is if the caller has no name to add.
 - Quote a value in an error or a log line with `'%s'` for a text and `'%v'` for any other value, and never with `%q`, since JSON logs escape double quotes.
 - Handle an expected error (*e.g.* `errors.Is(err, fs.ErrNotExist)`) with a second `if` and an early `return` inside the `if err != nil` block, unless `&&` is easier to read.

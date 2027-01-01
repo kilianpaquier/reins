@@ -19,7 +19,7 @@ Find why the user had to correct the agent in past sessions, and plan the fixes.
 ## 1. Collect
 
 - Search the session files for the name of this skill, to find the previous run of this skill on a runtime other than **Claude Code**.
-- Find the previous run of this skill on **Claude Code** with this command, which prints the time of the previous run, then the time of the current run:
+- Find the previous run of this skill on **Claude Code** with this command, which prints the times of the previous run and of the current one, or only the current one on a first run:
 
   ```sh
   grep -rlE --include='*.jsonl' 'retro</command-message>|"skill":"(devkit:)?retro"' "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/projects" | xargs -r jq -r '
@@ -42,8 +42,9 @@ Find why the user had to correct the agent in past sessions, and plan the fixes.
     | select((.isMeta | not) and (.origin == null or .origin.kind == "human"))
     | .timestamp as $t
     | .message.content
-    | if type == "string" then select(startswith("<command-message>") or (startswith("<") | not))
-      else .[] | (.text // (.content | tostring)) | select(startswith("[Request interrupted by user") or (startswith("The user doesn") and contains("the user said:")))
+    | if type == "string" then {type: "text", text: .} else .[] end
+    | if .type == "text" then .text | select(startswith("<command-message>") or (startswith("<") | not))
+      else .content | tostring | select(startswith("The user doesn") and contains("the user said:"))
       end
     | {timestamp: $t, text: .}
   ' <session>.jsonl

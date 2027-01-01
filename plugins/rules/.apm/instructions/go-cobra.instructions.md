@@ -13,7 +13,7 @@ Follow the [**Cobra** user guide](https://github.com/spf13/cobra/blob/main/site/
 ## Structure
 
 - Keep CLI code in its own package (*e.g.* `internal/cobra/`), with one file per command and its `_test.go`.
-- Write a command's test in the same package (*e.g.* `package cobra`) only where the test needs a private name, and in the external package otherwise.
+- Test a command from the external package (*e.g.* `package cobra_test`), unless the existing tests use `package cobra` or the test needs a private name.
 - Name constructors `{name}Cmd() *cobra.Command`, and pass shared state as parameters.
 - Add all the subcommands in a single top-level `Execute()`.
 
@@ -50,7 +50,7 @@ func Execute() {
 func rootCmd() *cobra.Command {
 	logLevel := "info"
 	cmd := &cobra.Command{ /* ... */ }
-	cmd.PersistentFlags().StringVar(&logLevel, flagLogLevel, coalesce(getenv(flagLogLevel), logLevel), "set logging level")
+	cmd.PersistentFlags().StringVar(&logLevel, flagLogLevel, coalesce(getenv(flagLogLevel), logLevel), "Set the logging level")
 	return cmd
 }
 

@@ -1,31 +1,31 @@
 # rules
 
-Global AI agent behavior rules and per-language coding conventions, shipped as a plugin for several agent runtimes
-and as an [**Agent Package Manager**](https://microsoft.github.io/apm/producer/author-primitives/) package.
+Rules that tell AI agents how to work with you and how to write code in each language.
+They install on several agent runtimes, as a plugin or as an [**Agent Package Manager**](https://microsoft.github.io/apm/producer/write-primitives/) (**APM**) package.
 
 ## Instructions
 
-- Global AI agent behavior (precedence, request, investigation, design, dependencies, safety, plans, delegation, review, corrections, replies, prose, git, files and environment)
-- Code and config (design, safety, bug fixes, comments)
-- Agent docs (AGENTS.md, rule files, skills)
-- Docker
-- Docker Compose
-- GitLab CI
-- Go
-- Go Cobra CLI
-- Go tests
-- Java
-- Java tests
-- Markdown
-- Shell
-- Shell CLI
-- Terraform / OpenTofu
-- Tests (cases, layout)
-- TypeScript / JavaScript
+- How an agent works with you, from your request to its reply, with its plans, its reviews, its use of **git** and its safety limits
+- Code and config in any language
+- Agent docs, such as AGENTS.md, rule files and skills
+- **Docker**
+- **Docker Compose**
+- **GitLab** CI
+- **Go**
+- **Go** CLIs built with [**Cobra**](https://github.com/spf13/cobra)
+- **Go** tests
+- **Java**
+- **Java** tests
+- **Markdown**
+- Shell scripts
+- Shell CLIs
+- [**Terraform**](https://developer.hashicorp.com/terraform) and [**OpenTofu**](https://opentofu.org)
+- Tests in any language
+- **TypeScript** and **JavaScript**
 
 ## Precedence
 
-A rule file that extends another one completes it, and overrides it where they conflict:
+Each rule file adds to the one its arrow points to, and wins when the two disagree:
 
 ```mermaid
 flowchart BT
@@ -98,9 +98,9 @@ apm install "$(pwd)/reins/plugins/rules" -g --target <claude|copilot|...> # inst
 ## Compatibility table
 
 > [!note]
-> A plugin's `rules/` component is only defined in the **Antigravity** and **Devin** formats.
+> The plugin loads these rules only on **Antigravity** and **Devin**.
 >
-> Use the **APM package** install for the other runtimes instead, it writes each runtime's own instruction file(s) in the right place.
+> On any other runtime, install the **APM package**, which puts the rules where the runtime reads them.
 
 | Agent Runtime   | Manifest                     | Native `rules/` component             |
 | --------------- | ---------------------------- | ------------------------------------- |

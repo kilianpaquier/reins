@@ -20,7 +20,7 @@ Use a [**To Be Continuous**](https://gitlab.com/to-be-continuous) component for 
    - Clouds and infrastructure: `ansible`, `aws`, `azure`, `docker`, `gcloud`, `helm`, `terraform`.
    - Workflows: `pre-commit`, `renovate`, `semantic-release`, `sonar`.
 2. Take the `{template}` of the component, which is the component name, or `semrel` for `semantic-release`.
-3. Read the `inputs` of the component in `https://gitlab.com/to-be-continuous/{component}/-/raw/main/templates/gitlab-ci-{template}.yml`.
+3. Take the latest release tag of the component, and read its `inputs` in `https://gitlab.com/to-be-continuous/{component}/-/raw/<tag>/templates/gitlab-ci-{template}.yml`.
 4. Include the component as `$CI_SERVER_FQDN/to-be-continuous/{component}/gitlab-ci-{template}@<tag>`.
 
 ## Includes

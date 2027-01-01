@@ -19,7 +19,7 @@ Run the `devkit:agents-doc` skill, where the skill is available, before you plan
 - Add a new fact to the line that already covers the subject, and add a line only if it helps more than the words and time it costs in each session.
 - Propose a deletion that goes beyond the request, and wait for the user's approval.
 - End each step of a procedure by saying when the step is done (*e.g.* "Done when ...").
-- Test a changed rule or skill by giving its text to a fresh subagent, since your own session still runs the installed version.
+- Test a new rule that has several steps or an exception by giving its text to a fresh subagent, since your own session still runs the installed version.
 - Write one idea per bullet, a rule and its exception together, and number the steps of a procedure that run in order.
 - Write a command so that it runs as is, and note any flag or odd behaviour that would make an agent misread its result.
 - Reword what the user wrote so that it fits the file.

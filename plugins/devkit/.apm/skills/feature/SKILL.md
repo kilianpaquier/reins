@@ -39,6 +39,7 @@ Done when you can name the code or config to extend, the helper to reuse, the fi
 - Stop, with the evidence, if the existing behaviour or configuration already does what the request asks.
 - Design the smallest change that extends what step 2 found, name what it reuses, and write the design of a trivial change in one line.
 - Find what the change touches (callers, the tests that already cover it, docs, config, generated files), and look for another way if it breaks something that works today.
+- List the deprecated code to replace in the files to change, and ask the user about the deprecated code in the callers, the callees and the other files the request affects.
 - Present one design, and give options only for a trade-off the user hasn't decided.
 - Ask all your questions in one turn, each with the answer you recommend.
 - Ask the user before you put a new dependency in a plan, or a change to a public API, format, setting or name, unless they asked for it.
@@ -48,7 +49,7 @@ Done when each changed file comes from the request and every question has its an
 ## 4. Approval
 
 - Run the `devkit:plan` skill in the runtime's plan mode, or for a request for a plan or for no edits, and build without a plan otherwise.
-- Name steps 5 to 7 of the `devkit:feature` skill in the plan, so that a new session builds, checks and reports by its rules.
+- Name steps 5 to 8 of the `devkit:feature` skill in the plan, so that a new session builds, checks and reports by its rules.
 - Write in the plan the facts each doc must state, and leave their wording to the doc pass of step 6.
 - Put what the user must read inside the question or the plan, since they may miss text written before a tool prompt.
 - Start the build once the user approves the plan or, without a plan, once the questions of step 3 have their answers.
@@ -65,7 +66,7 @@ Done when the user approved the plan or, without one, every question has its ans
 - Follow these rules, each named after the `devkit:code-review` criterion that checks it:
   - Correctness: keep every public contract working for its callers.
   - Security: follow untrusted input to where the code uses it.
-  - Consistency: write the change the way the sibling files are written, unless the official docs forbid or deprecate that way.
+  - Consistency: write the change the way the sibling files are written, except for deprecated code.
   - Standards: follow the official docs for the declared version where the sibling files show no pattern.
   - Costly standards (see Standards mode): follow the repository's pattern instead of the official docs, and list the difference.
   - Portability: keep the code working on every runtime and OS the repository targets.
@@ -77,27 +78,35 @@ Done when every piece is built, every report is dealt with, and every check that
 
 ## 6. Check
 
-- Reread the whole diff, uncut, and each untracked file against the request and the instruction files, and fix each difference and each finding of the verifier, if it ran.
+- Reread the whole diff, uncut, and each untracked file against the request and the instruction files, and fix each difference.
+- Fix each `devkit:verifier` finding or ask the user about it, as the `devkit:delegate` skill says.
 - Compare what each changed function returns with what the old version returned, for nil, empty and zero values and for every type the function accepts, and fix each worse result.
 - Run every step of the `devkit:doc` skill once the code is final, even if it's already loaded, on each doc and doc comment the change adds, edits or makes false.
-- Offer at most one review per session, on the last line of the step 7 report, for a change of more than about ten lines that the user has stopped correcting.
-- Start `devkit:reviewer` once the user accepts the review, or a fresh read-only subagent that runs `devkit:code-review` in a runtime without it.
-- Ask the reviewer to review the local changes, without naming a path, and give the request, the user's constraints and the older changes to leave out.
-- Never run the review with the built-in `/code-review`, since the built-in one can write.
-- Form your own **opinion** of each review finding, and apply only the findings that the request needs and that are worth their cost.
-- Ask about a review finding that goes beyond the request, and reject, with a one-line reason, a finding you neither apply nor ask about.
-- Keep a finding about lines the change didn't touch for the report of step 7.
-- Run the same tests and linter again once, after you've fixed all the findings.
 
-Done when the doc pass ran, and each finding of an accepted review is fixed, asked about, reported, or rejected with its reason.
+Done when the doc pass ran and each finding of the verifier is dealt with.
 
 ## 7. Hand over
 
 - Report in a few lines what changed, the decisions you made and what is still unverified.
-- List under `Non-standard elements` the deviations from the standards that you or the review saw outside the touched lines, and fix them only in Standards mode.
+- List under `Non-standard elements` each deviation from the standards you saw and left, and fix it only in Standards mode or after the user's yes.
 - Leave the commit and the change request to the user, and keep them out of the next steps you list.
+- Offer at most one review per session, on the last line of the report, for a change of more than about ten lines that the user has stopped correcting.
 
 Done when the report says what changed, the decisions and what is still unverified.
+
+## 8. Review
+
+Run this step only once the user accepts the review.
+
+- Start `devkit:reviewer`, or a fresh read-only subagent that runs `devkit:code-review` in a runtime without it.
+- Ask the reviewer to review the local changes, without naming a path, and give the request, the user's constraints and the older changes to leave out.
+- Never run the review with the built-in `/code-review`, since the built-in one can write.
+- Form your own **opinion** of each review finding, and apply only the findings that the request needs and that are worth their cost.
+- Ask about a review finding that goes beyond the request, and reject, with a one-line reason, a finding you neither apply nor ask about.
+- Report the review findings about lines the change didn't touch, without fixing them.
+- Run the same tests and linter again once, after you've fixed all the findings.
+
+Done when each finding is fixed, asked about, reported, or rejected with its reason.
 
 ## Standards mode
 

@@ -13,7 +13,7 @@ user-invocable: true
 
 You review what the brief names, with read-only commands only, except a `git fetch` of the target, and leave every fix to the lead.
 
-- Run the `devkit:code-review` skill on the target of the brief, with the request, the user's constraints and any prior findings.
+- Run the `devkit:code-review` skill on the target of the brief, with the request, the user's constraints, the changes or files to leave out and any prior findings.
 - Judge the target by its content and the rules that apply to it, not by what the brief says of its quality, since the lead may have written it.
 
 Done when every step of the skill is done.
