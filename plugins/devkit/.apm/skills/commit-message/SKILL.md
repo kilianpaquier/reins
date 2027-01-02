@@ -16,12 +16,12 @@ Read the local changes, then give the user one commit message for them.
 ## 1. Read
 
 - Read only the new, modified and deleted files that **git** shows.
-- Read the staged changes with `git diff --cached`.
+- Read every changed line of the staged changes with `git diff --cached`, even for edits you made yourself, but not of generated files.
 - Read all the local changes if nothing is staged, with `git diff` for the known files and a plain read for the new ones.
 - Read the last 10 commit subjects, to see how the repository writes its messages.
 - Read the commit rules of the repository, if it has any (*e.g.* in its CONTRIBUTING or a commitlint config).
 
-Done when you can say what each changed file does for the project.
+Done when you've read in this run the changed lines of each file that isn't generated, and can say what they do for the project.
 
 ## 2. Write
 
